@@ -24858,11 +24858,11 @@
   "len": 8,
   "kind": "msg",
   "jp": "はっ！？",
-  "en": "",
+  "en": "Huh?!",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 1,
   "face": -1

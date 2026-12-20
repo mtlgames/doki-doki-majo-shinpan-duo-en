@@ -24140,11 +24140,11 @@
   "len": 16,
   "kind": "msg",
   "jp": "昼寝日和の空だ。",
-  "en": "",
+  "en": "Perfect napping weather.",
   "max": 210,
   "box": "script_msg",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 0,
   "face": -1
