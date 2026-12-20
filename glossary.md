@@ -133,6 +133,33 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 天桜守学園 | Tenoumori Academy | | the school (reading unconfirmed) | |
 | 星嶺街 | Seirei | | Akuji's home town | |
 | ライ太 | Raita | 82 | | |
+| 大吉 | Great Blessing | | fortune slip | |
+| 中吉 | Middle Blessing | | fortune slip | |
+| 小吉 | Small Blessing | | fortune slip | |
+| 大凶 | Great Curse | | fortune slip (凶 alone: Curse) | |
+| 探索キャラクタ切替 | Switch Search Character | | tutorial / menu | |
+| パタータ | Patata | | 喫茶パタータ Cafe Patata | |
+| エンゼ | Ange | | currency | |
+| エグザメン | Examen | | | |
+| 否人検査 | Inhuman Exam | | | |
+| カルマレーザー | Karma Laser | | | |
+| 学園防衛隊 | School Defense Force | | | |
+| エンゼル３分カメラ | Angel 3-Minute Camera | | | |
+| エンゼル日光カメラ | Angel Sunlight Camera | | | |
+| デビルデカヤモリ | Devil Giant Gecko | | | |
+| 天使界スタッフサービス | Angel World Staff Service | | | |
+| 金ぷに | Gold Puni | | | |
+| ラムーメン | Ramunemen | | | |
+| ネオジオＣＤ | Neo Geo CD | | | |
+| 鬼河原 | Onigawara | | Kureha's family servant | |
+| ジョニ吉 | Johnnykichi | | | |
+| 魔解液 | demon solvent | | Kuro's dissolve-anything liquid | |
+| 天使剣イビルブレード | Angel Sword Evil Blade | | | |
+| 邪聖銃ネクラアクマー | Unholy Gun Gloomy Demon | | | |
+| 雑巾がけ部 | Floor-Scrubbing Club | | | |
+| 万年桜 | eternal sakura | | | |
+| 風船おばさん | Balloon Lady | | | |
+| お悩みスクランボー | Trouble Scrambooo | | radio show; DJs ○Ａ/○Ｂ -> ○A/○B | |
 
 ## Not enforced (common words; use these forms where they are names or nameplates)
 - Nameplates: おっちゃん Old Man, おばちゃん Old Lady, 店員 Clerk, 声 Voice, みんな Everyone, 男子生徒 Male Student, 女子生徒 Female Student.
@@ -142,3 +169,8 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 
 ## Decisions from earlier batches
 - <batch> <JP> -> <EN> (reason)
+- b049 魅力 (the trained stat) -> charm, lowercase (matches b024; not a table row: 魅力的 etc. are common words).
+- b049 取る / 調べる (tutorial command words) -> Take / Examine; 【調べる】 -> [Examine].
+- b061-b080 names (enforce if they recur): 鬼河原 Onigawara (Kureha's servant), ジョニ吉 Johnnykichi, ボロ剣 Junk Sword, インディコ・ショーン Indico Shawn, ホールキン Hollkin, カバ太郎君 Kabataro-kun (M Mask's mistake), ショーユおばさん Auntie Soy Sauce, 名探偵コロムズ Great detective Koronlock, 大樹様 Great Tree-sama (Sophy's sakura), ほげ族/もげ族 Hoge/Moge tribe.
+- 旧校舎 -> old school building (also "old building" in b001-b048); 教頭 -> vice principal; 善人/超善人 (Akuji's fear) -> saint / super-saint; ルルちん/クロちん (Maria) -> Lulu-chin / Kuro-chin.
+- 玉 (Kuro's lost item) -> ball; 珠 (the gargoyle's) -> orb. 怨みメモ -> grudge notebook. マジョノカクリツ (Marlowe) -> WITCH PROBABILITY.
