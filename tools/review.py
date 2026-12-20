@@ -1,0 +1,89 @@
+"""Independent per-batch review through the review agent (docs/decisions.md D8, via the skill's review_agent.py).
+
+    python -X utf8 tools/review.py NAME bNNN [bNNN ...] [--spec antigravity:gemini-4-neon-high] [--no-fix]
+
+1. `batches.py pairs` -> work/review/NAME.txt (merged batches: the English comes from script/).
+2. Prompt = docs/reviewer-brief.md + the pairs path -> review_agent.py -> work/review/NAME.report.md.
+3. `FIX<TAB>id<TAB>English` lines -> work/review/NAME.fix.tsv -> `batches.py fix ... --since work/review/NAME.txt`.
+4. Minor issues -> docs/polish.md (`- [ ] id - note`, deferred to the polish pass).
+5. work/review/NAME.verdict: `BATCHES ...`, `OPEN n` (Critical/Important not fixed: fix failed its checks or the
+   reviewer gave no FIX line). tools/check_phase6.py needs `OPEN 0` for every batch.
+Exit 0 when OPEN is 0.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.append(str(ROOT / "tools"))
+from skill import SKILL  # noqa: E402
+
+PY = [sys.executable, "-X", "utf8"]
+
+
+def section(report, name):
+    m = re.search(rf"^#+\s*{name}\b.*?$(.*?)(?=^#+\s|\Z)", report, re.M | re.S)
+    return m.group(1) if m else ""
+
+
+def issue_ids(text):
+    return [m.group(1) for m in re.finditer(
+        r"^\s*[-*\d.]*\s*\**`?([^\s`|*]+\.dat:[0-9A-Fa-f]+:\w+|arm9\.bin:0x[0-9A-Fa-f]+)`?\**\s*[-:—]", text, re.M)]
+
+
+def main(argv):
+    spec = "antigravity:gemini-4-neon-high"
+    if "--spec" in argv:
+        i = argv.index("--spec")
+        spec = argv[i + 1]
+        del argv[i:i + 2]
+    nofix = "--no-fix" in argv
+    argv = [a for a in argv if a != "--no-fix"]
+    name, batches = argv[0], argv[1:]
+    rev = ROOT / "work/review"
+    rev.mkdir(parents=True, exist_ok=True)
+    pairs = rev / f"{name}.txt"
+    if subprocess.run(PY + ["tools/batches.py", "pairs", *batches, "--out", f"work/review/{name}.txt"], cwd=ROOT).returncode:
+        return 2
+    brief = (ROOT / "docs/reviewer-brief.md").read_text(encoding="utf-8")
+    prompt = (f"{brief}\n\n## Dispatch\nRepository root: {ROOT.as_posix()}\n"
+              f"Pairs file: {pairs.as_posix()} (read ALL of it, in parts, to its `## END` line)\n"
+              f"Also read: {ROOT.as_posix()}/glossary.md and {ROOT.as_posix()}/docs/style-reference.md\n"
+              "Reply with only the report in the format above (Issues / Assessment / Fixes).\n")
+    report = rev / f"{name}.report.md"
+    r = subprocess.run(PY + [str(Path(SKILL) / "scripts/review_agent.py"), spec, "--out", str(report)],
+                       input=prompt.encode("utf-8"), cwd=ROOT)
+    if r.returncode or not report.exists():
+        print(f"{name}: review failed (exit {r.returncode})")
+        return 2
+    text = report.read_text(encoding="utf-8")
+    fixes = [line.split("\t", 2)[1:] for line in text.splitlines() if line.startswith("FIX\t") and line.count("\t") >= 2]
+    serious = set(issue_ids(section(text, "Critical")) + issue_ids(section(text, "Important")))
+    fixed_ids = {f[0].strip() for f in fixes}
+    open_ = len(serious - fixed_ids)
+    if fixes and not nofix:
+        fix_tsv = rev / f"{name}.fix.tsv"
+        fix_tsv.write_text("".join(f"{i.strip()}\t{e.strip()}\n" for i, e in fixes), encoding="utf-8", newline="\n")
+        r = subprocess.run(PY + ["tools/batches.py", "fix", f"work/review/{name}.fix.tsv", "--since", f"work/review/{name}.txt"],
+                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+        print(r.stdout[-3000:])
+        if r.returncode:
+            bad = {line.split(":", 1)[0].strip() for line in r.stdout.splitlines() if line.startswith("  ")}
+            open_ += len(bad & fixed_ids) or len(fixed_ids)
+    elif fixes:
+        open_ += len(fixed_ids)
+    minors = [m for m in issue_ids(section(text, "Minor"))]
+    if minors:
+        lines = [ln.strip() for ln in section(text, "Minor").splitlines() if ln.strip().lstrip("-* ").split(" ", 1)[0].strip("`") in minors]
+        with open(ROOT / "docs/polish.md", "a", encoding="utf-8", newline="\n") as f:
+            for ln in lines:
+                f.write(f"- [ ] {ln.lstrip('-* ').strip()} ({name})\n")
+    (rev / f"{name}.verdict").write_text(f"BATCHES {' '.join(batches)}\nOPEN {open_}\n", encoding="utf-8", newline="\n")
+    print(f"{name}: {len(fixes)} fixes, {len(minors)} minors, OPEN {open_}")
+    return 0 if open_ == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.exit(main(sys.argv[1:]))

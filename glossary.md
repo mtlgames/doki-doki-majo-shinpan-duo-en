@@ -1,29 +1,93 @@
 # Glossary - Doki Doki Majo Shinpan! 2 Duo
 
 Binding for every translator and reviewer. Agents propose additions in reports; only the controller edits this file.
+`tools/batches.py check` enforces every table row: where the JP column's term appears, one of the EN forms (split on `/`) must appear; Avoid spellings fail.
 
 ## Rulings (asked of the user once; options and reasons in docs/decisions.md)
-- Honorifics: kept, hyphenated (Johannes-san). Name order: Western (given name first).
-- Romanisation source: official English names where they exist, else an earlier fan patch, else Hepburn without macrons.
+- Honorifics: kept, hyphenated (Akuji-kun, Kureha-sama, Homa-san, Lulu-sama). Name order: Western (given name first): 羽織くれは -> Kureha Haori.
+- Romanisation source: official English names where they exist (none for this game), else an earlier fan patch / fan wiki usage (Lulu, Sophy, Kamome Tomozato), else Hepburn without macrons (Mido not Midou, Yuma not Yuuma). Readings of names come from the game's own ASR word list (`script/tables/WordData.json` `reading`).
 - Credits: English.
-- Register / flavour: <set in phase 6>. Sound effects: <set in phase 6>.
+- Register / flavour (D10): natural, lively modern English with the comedy intact; each character keeps a distinct voice (docs/style-reference.md). Akuji is a self-styled bad boy: cocky, rude, blunt, not vulgar beyond the JP. Kuro is bossy and theatrical. Keep Japanese-school flavour (homeroom, student council, cultural festival); no Americanising of places or food (onigiri stays onigiri, but explain nothing in brackets).
+- Sound effects and interjections (D10): English onomatopoeia where one exists (ドキッ -> *ba-dump*, ガラッ -> *slide*... use asterisks only for sounds, not actions); drawn-out cries stay drawn out ("Kyaaah!").
 - Abbreviations: full names and terms everywhere, prefer engine changes over shortening.
 
 ## Style rules
-- Punctuation map: 「」 -> "...", 『』 -> '...', ・・・ -> ..., ！？ -> !?, <more>.
-- <voice notes per character, or point to docs/style-reference.md>
+- Punctuation map: 「」 -> "...", 『』 -> '...' (titles of things may also be plain), ・・・ / …… -> "..." or "…" (`…` is one 12 px glyph: use "..." where width is tight), ！？ -> "!?", ！！ -> "!!", ～ at a line end -> "~" (playful drawl), ♪ stays ♪.
+- Full-width digits and letters become ASCII (３－Ａ -> 3-A).
+- Line breaks: write `{nl}` only where a line must break; the box is 210 px wide (about 40 average characters) and holds 3 lines (Trial: 216 px, 2 lines). Check with `batches.py fit`.
+- Em-dash codes `{dash_l}{dash_mid}{dash_r}` may be kept (they draw a long dash) or replaced by "--" / "..."; they are free codes.
+- `{c2}...{c1}` colour highlights: keep them around the English words that carry the same meaning.
+- Voice notes per character: docs/style-reference.md.
 
 ## Characters
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| 西村アクジ | Akuji Nishimura | 82 | protagonist, boy; self-styled "bad boy" (see synopsis) | Akuji Nishimra |
+| アクジ | Akuji | | | Akuzi |
+| 黒アクジ | Black Akuji | 82 | Akuji's devilish inner self | |
+| 白アクジ | White Akuji | 82 | Akuji's angelic inner self | |
+| 小アクジ | Little Akuji | 82 | | |
+| 天使ルル / ルル | Lulu | 82 | apprentice angel, Akuji's guide from game 1 (nameplate: Angel Lulu) | Ruru, LuLu |
+| 悪魔クロ / クロ | Kuro | 82 | Akuji's guide this game; fallen angel (nameplate: Demon Kuro) | |
+| 天使サノメ / サノメ | Sanome | 82 | angel (nameplate: Angel Sanome) | |
+| 神洲セイジ / セイジ | Seiji / Kamisu | 82 | | |
+| 赤井まほ / まほ | Maho | 82 | Maho Akai | |
+| 安倍マリア / マリア | Maria | 82 | Maria Abe | |
+| 小田れんげ / れんげ | Renge | 82 | Renge Oda | |
+| 御堂あやめ / あやめ | Ayame | 82 | Ayame Mido | Midou |
+| 望月ゆーま / ゆーま | Yuma | 82 | Yuma Mochizuki | Yuuma |
+| 綿引メリー / メリー | Merry | 82 | Merry Watabiki | Mary |
+| 聖夜イブ / イブ | Eve | 82 | Eve Seiya | |
+| 聖夜ノエル / ノエル | Noel | 82 | Noel Seiya | |
+| 聖花ころん / ころん | Koron | 82 | Koron Seika | Coron |
+| 羽織くれは / くれは | Kureha | 82 | Kureha Haori, student council president | |
+| 比路ソフィ / ソフィ | Sophy | 82 | Sophy Hiro | Sophie |
+| 友里かもめ / かもめ | Kamome | 82 | Kamome Tomozato | Yuri |
+| 双葉なみ | Nami Futaba | 82 | twin | |
+| 双葉なぎ | Nagi Futaba | 82 | twin | |
+| なみ＆なぎ | Nami & Nagi | 82 | | |
+| 渚烈火 / 渚　烈火 / 烈火 | Rekka | 82 | Rekka Nagisa | |
+| 理澄ねおん / ねおん | Neon | 82 | Neon Rizumi | |
+| 桜ひめき / ひめき | Himeki | 82 | Himeki Sakura | |
+| 穂真あかり | Akari Homa | 82 | | |
+| 代千ちよ | Chiyo Daisen | 82 | | |
+| 紫仔ゆかり | Yukari Yukarishi | 82 | | |
+| 長南みなみ | Minami Osanami | 82 | | |
+| 狩枝えりか | Erika Karieda | 82 | | |
+| 浪丘オミナ | Omina Namioka | 82 | | |
+| 柾楽マサル | Masaru Masara | 82 | | |
+| 瑞井いずみ | Izumi Mizui | 82 | | |
+| 日麻里まり | Mari Himari | 82 | | |
+| 木崎さき | Saki Kisaki | 82 | | |
+| 三鬼松まきみ | Makimi Mikimatsu | 82 | | |
+| 山田喜一郎 | Kiichiro Yamada | 82 | | |
+| 武藤トム | Tom Muto | 82 | | |
+| シャオマオ | Xiaomao | 82 | | Shaomao |
+| マーローくん | Marlowe-kun | 82 | | |
+| ねおぽけくん | Neopoke-kun | 82 | | |
+| 逆パンダ | Reverse Panda | 82 | the black-white-swapped panda creatures Akuji catches | |
+| うさ丸 | Usamaru | 82 | | |
+| マッホマン | Mahho Man | 82 | | |
+| パティシエル | Patissiel | 82 | | |
+| 幻妖斎 | Gen'yosai | 82 | | |
+| 担任の先生 | Homeroom Teacher | 82 | nameplate | |
+| 校内放送 | PA Announcement | 82 | nameplate | |
+| 男子生徒 | Male Student | 82 | nameplate | |
+| 女子生徒 | Female Student | 82 | nameplate | |
+| ナレーション | Narration | 82 | nameplate | |
+| 愚民シモベ | Peasant Shimobe | | what Kuro calls Akuji (愚民 "peasant" + シモベ "servant", used as a name) | |
 
 ## Places
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| 天使界 | Angel World | | | |
+| 魔界 | Demon World | | | |
 
 ## Items / skills / terms
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
+| 魔女チェック | Witch Check | | the stylus touch-check minigame | |
+| 魔女審判 | Witch Trial | | | Witch Judgment |
 
 ## Decisions from earlier batches
 - <batch> <JP> -> <EN> (reason)
