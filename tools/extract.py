@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import boxes_data  # noqa: E402
 import ndspy.rom  # noqa: E402
 import scriptio  # noqa: E402
 from tbl import Table  # noqa: E402
@@ -194,6 +195,14 @@ def extract(names, files, arm9, jp, jp_text, chara_names):
             e["notes"] = "symbol/punctuation table; keep as-is"
         add(span, e)
 
+    # Apply Phase 5 measured box groups and pixel budgets to all translatable entries.
+    for entries in docs.values():
+        for e in entries:
+            if e["status"] != "data":
+                box, max_px = boxes_data.classify_entry(e)
+                e["box"] = box
+                e["max"] = max_px
+
     # Stable source order within every output file.
     for rel, entries in docs.items():
         entries.sort(key=lambda e: (e["file"], e["offset"]))
@@ -218,9 +227,9 @@ def write_docs(docs):
                 if o.get("en"):
                     e["en"] = o["en"]
                     e["status"] = o.get("status", "done")
-                if o.get("max"):
+                if o.get("max") and not e.get("max"):
                     e["max"] = o["max"]
-                if o.get("box"):
+                if o.get("box") and not e.get("box"):
                     e["box"] = o["box"]
                 if o.get("notes"):
                     e["notes"] = o["notes"]

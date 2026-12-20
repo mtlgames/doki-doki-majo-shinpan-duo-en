@@ -5,5 +5,4 @@ per file; a font with no known licence doesn't go into a release.
 
 | File | Source (URL, version) | Licence | Redistributable in a patch | Used for | Changes made |
 |---|---|---|---|---|---|
-| <fonts/vwf_8px.png> | <drawn for this project> | <MIT, same as repo> | yes | <dialogue VWF> | <-> |
-| <fonts/Title.ttf> | <url, v1.2> | <OFL 1.1> | <yes, as rendered glyphs> | <typeset.py title cards> | <-> |
+| `tools/font.py` | Drawn for this project (95 ASCII 1bpp 12x11 VWF glyphs) | MIT (same as repo) | yes | Native `CGLP`/`CWDH` VWF patched into `_Data/font/font.NFTR` | Replaces ASCII `0x20..0x7E` bitmaps and widths; leaves all Japanese/symbol glyphs intact |

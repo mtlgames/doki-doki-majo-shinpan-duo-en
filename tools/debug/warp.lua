@@ -330,6 +330,103 @@ local SCENES = {
     proc = PROC.STAFF_ROLL,
     writes = { [SLOT_CHAPTER] = 7 },
   },
+
+  -- Phase 5 box-measuring / UI popup scenes
+  save_confirm = {
+    proc = PROC.SAVE,
+    writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0 },
+    route = { { 180, "-" }, { 6, "a" }, { 90, "-" } },
+  },
+  system_unlock = {
+    proc = PROC.SYSTEM_SAVE,
+    writes = { [SLOT_CHAPTER] = 7, [SLOT_CLEAR_FLG] = 1 },
+    unlock_flag_off = 0xC53C,
+  },
+  trial_msg = {
+    proc = PROC.TRIAL,
+    writes = { [SLOT_CHAPTER] = 0, [GD_TRIAL_CHARA] = 0 },
+    fn = function() give_sample_items() end,
+    route = {
+      { 220, "-" },
+      { 8, "t46,176" }, { 20, "-" },
+      { 8, "t128,70" }, { 40, "-" },
+      { 8, "t128,120" }, { 40, "-" },
+      { 8, "t16,176" }, { 20, "-" },
+      { 30, "t128,100" }, { 40, "-" },
+    },
+  },
+  summon_examen = {
+    proc = PROC.ADV_MOVE,
+    writes = {
+      [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0,
+      [GD_MOVE_AREA] = 5, [GD_MOVE_ROOM] = 0,
+    },
+    fn = function() unlock_all_sys() end,
+  },
+  summon_battle = {
+    proc = PROC.ADV_MOVE,
+    writes = {
+      [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0,
+      [GD_MOVE_AREA] = 6, [GD_MOVE_ROOM] = 0,
+    },
+    fn = function() unlock_all_sys() end,
+  },
+  adv_choice_backlog = {
+    proc = PROC.ADV_TALK,
+    writes = {
+      [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0,
+      [GD_SCRIPT_TYPE] = 0, [SLOT_LOC] = 14, [GD_SCRIPT_SUB] = 3,
+      [GD_SCENE_A] = 0, [GD_SCENE_B] = 0, [GD_SCENE_C] = 0,
+    },
+    fn = function()
+      poke32(GD_SCRIPT_DIR, 0)
+      poke32(GD_LOAD_FLAG, 1)
+      poke16(GD_SCRIPT_ID, 0)
+    end,
+    route = {
+      { 220, "-" }, { 6, "a" }, { 60, "-" },
+      { 6, "down" }, { 20, "-" }, { 6, "a" }, { 60, "-" },
+      { 6, "a" }, { 60, "-" }, { 6, "start" }, { 60, "-" },
+    },
+  },
+  free_battle_select = {
+    proc = PROC.ADV_TALK,
+    writes = {
+      [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 3,
+      [GD_SCRIPT_TYPE] = 0, [SLOT_LOC] = 90, [GD_SCRIPT_SUB] = 3,
+      [GD_SCENE_A] = 0, [GD_SCENE_B] = 0, [GD_SCENE_C] = 0,
+    },
+    fn = function()
+      unlock_all_sys()
+      poke32(GD_SCRIPT_DIR, 0)
+      poke32(GD_LOAD_FLAG, 1)
+      poke16(GD_SCRIPT_ID, 0)
+    end,
+    route = { { 240, "-" }, { 6, "a" }, { 60, "-" }, { 6, "a" }, { 90, "-" } },
+  },
+  examen_select = {
+    proc = PROC.ADV_TALK,
+    writes = {
+      [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 3,
+      [GD_SCRIPT_TYPE] = 0, [SLOT_LOC] = 91, [GD_SCRIPT_SUB] = 3,
+      [GD_SCENE_A] = 0, [GD_SCENE_B] = 0, [GD_SCENE_C] = 0,
+    },
+    fn = function()
+      unlock_all_sys()
+      poke32(GD_SCRIPT_DIR, 0)
+      poke32(GD_LOAD_FLAG, 1)
+      poke16(GD_SCRIPT_ID, 0)
+    end,
+    route = { { 240, "-" }, { 6, "a" }, { 60, "-" }, { 6, "a" }, { 90, "-" } },
+  },
+  prologue_custom = {
+    proc = PROC.LOGUE,
+    writes = { [SLOT_CHAPTER] = 0, [GD_LOGUE_ID] = 0 },
+    route = {
+      { 260, "-" }, { 6, "a" }, { 60, "-" }, { 6, "a" }, { 60, "-" },
+      { 6, "a" }, { 60, "-" }, { 6, "a" }, { 60, "-" }, { 6, "a" }, { 60, "-" },
+    },
+  },
 }
 
 -- PROJECT 3: Trigger a clean native CProc transition
@@ -387,6 +484,7 @@ local warp_frame = nil
 local last
 local last_pid = -1
 local wait_title_settle = 0
+local unlock_poked = false
 
 L.on_frame(function(n)
   cheats()
@@ -394,6 +492,15 @@ L.on_frame(function(n)
   if pid ~= last_pid then
     L.log(string.format("PROC 0x%02X frame %d", pid, n))
     last_pid = pid
+  end
+  if warped and not unlock_poked and SCENE and SCENES[SCENE] and SCENES[SCENE].unlock_flag_off then
+    if pid == SCENES[SCENE].proc then
+      local cur = peek32(CUR_PROC_PTR)
+      if cur ~= 0 then
+        poke32(cur + SCENES[SCENE].unlock_flag_off, 1)
+        unlock_poked = true
+      end
+    end
   end
   if not warped and pid == SAFE_VAL then
     wait_title_settle = wait_title_settle + 1

@@ -10,7 +10,7 @@ import build  # noqa: E402
 
 def test_identity_repack(tmp_path):
     out = tmp_path / "majo_duo_en.nds"
-    new = build.build(out=out)
+    new, _stats = build.build(out=out, mode="identity")
     orig = build.ORIG.read_bytes()
     assert out.read_bytes() == orig
     assert len(new) == len(orig)

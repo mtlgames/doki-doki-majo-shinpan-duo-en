@@ -108,3 +108,23 @@
   - ARM9: **87** referenced `.rodata` strings (derived from 4-aligned 32-bit literal-pool pointers into `0x02108000..0x02122780`); 53 translatable UI/system prompts and 34 marked `data` (30 full-width digit table cells `０..９`, 3 `．`, 1 `★`).
   - Excluded by design (documented in recon): 8 unused Doki Majo 1 legacy scripts under `ScriptSceneData/Chapter01/03_05/00_006..013.dat`; 12 unused ASR dev-test `.dat` files under `_Data/ASRData/` (0 ARM9 refs). Tile-drawn graphics text (pixel data, not SJIS) is covered by the Phase 1 survey in `docs/re/graphics.md` and redrawn in Phase 6.
 - **Coverage check:** `python -X utf8 -m pytest -q tests/test_extract.py` verifies `tbl.encode(tbl.decode(raw)) == raw` for every extracted string against the original ROM, exact JSON/source offset sets for all script/table/ARM9 entries, source counts above, strict EOF/padding consumption, and a sweep of all non-source `.dat` files for Japanese runs (only the 12 excluded unused ASR test files match). It does not cover tile-drawn graphics text or reinterpret other binary formats.
+
+## Phase 5 Engine Spike, VWF, Hooks & Measured Boxes (**verified** by `tools/check_phase5.py` + marker ROM warps)
+- **Native VWF (`tools/font.py` -> `_Data/font/font.NFTR`):**
+  - All 16 `NNS_G2dTextCanvas` init sites (`0x02087EF8` callers) set `hSpace = 0`, `vSpace = 2`, so `NNS_G2dTextCanvasDrawString` (`0x020DFE4C`) and `NNS_G2dTextCanvasDrawTaggedText` (`0x020E018C`) advance X by exact `CWDH.char_width` px.
+  - Replaced ASCII `0x20..0x7E` (glyphs `0..94`) with a custom 1bpp proportional `12×11` VWF pixel font (9 px caps `y=0..8`, 6 px x-height `y=3..8`, 2 px descenders `y=9..10`, `left=0`, `char_width = gw + 1` for 1 px drop-shadow / outline clearance; tabular 6 px digits `0..9`). Non-ASCII/symbol glyphs kept untouched. Verified on a 2× zoomed all-ASCII + symbols + color-tag torture sheet (`work/qa/shots/torture_sheet.png`).
+- **ARM9 `Autoload[2]` & hooks (`tools/arm9patch.py`):**
+  - Appends a 32-byte-aligned resident `Autoload[2]` block at `0x02240860` (immediately past static BSS end; updates `ModuleParams` at `0x02000BA0` to a 3-entry autoload list and raises `OS_GetInitArenaLo` at `0x02005FFC` past `Autoload[2]`).
+  - `0x0206496C` (`hook_typewriter_step` -> returns to `0x020649EC`): steps 1-byte ASCII `+1`, 2-byte Shift-JIS (`0x81..0x9F`, `0xE0..0xFF`) `+2`, `1B 14 1B <spd>` `+4`, `1B 1E 1B <t> <id>` `+5`, and all other `1B xx` `+2`.
+  - `0x020646DC`: default typewriter delay changed `2 -> 1` frame/char so 1-byte English types at the same reading pace as 2-byte Japanese.
+  - `0x0206EFDC` (`hook_nametag_center` -> returns to `0x0206F070`): replaces manual `x = 0x35 - (strlen * 12) / 4` centering for both `CharaName.dat` and custom `0x03` speaker names with exact VWF width via `NNSi_G2dTextCanvasGetStringWidth` (`0x020DEDB8`), centered around `x = 53` clamped `>= 8`.
+  - `0x0203BFB4` / `0x0203BFD0`: switches `CProcSystemSave` unlock banner from manual `strlen`-centering (`H_LEFT = 0x209`) to native NitroSystem `H_CENTER` (`0x411`).
+  - Relocates all 53 translatable ARM9 `.rodata` strings into `Autoload[2]`, updates every literal-pool / `.rodata` pointer, and zeroes vacated original bytes.
+- **Hard engine buffer limits (**verified** via ARM9 disassembly):**
+  - `script_msg` / `trial_msg`: `127` bytes (`CMsgWindow` src/dst buffers `0x80` at `+0x04`/`+0x84` and `CLogMsg` buffer `0x80` at `+0x228`).
+  - `chara_name` / `script_name` / `arm9_choice_hdr`: `31` bytes (`CLogMsg` speaker buffer `0x20` at `+0x0C`).
+  - `script_choice`: all options of one `0x3A` opcode concatenated with `1B 05`/`1B 06` + `1B 01` into a `0x80` stack buffer at `0x020686C0` (`sum(len(opt)+2) + 2*(n-1) <= 127` bytes).
+  - `arm9_unlock`: `63` bytes (`0x40` buffer at `+0x2C`, `0x0203BCBC`); `arm9_save_slot` `sprintf` buffers: `35` bytes (`0x24` stack buffers at `0x020397C8` / `0x02039890`).
+  - `MenuCaption_00..01`: native horizontal scrolling marquee (`0x0203EE80` / `0x020C1320`, width measured via `0x020DEE64`).
+- **20 measured box groups (`docs/boxes.tsv`, `tools/boxes_data.py`):** split `Trial/PackScript` (`trial_msg`, **2 lines max**, 216 px) from `script_msg` (**3 lines max**, 210 px — ruler verified 4 px clear of `▼` arrow at `x=234`) and split `arm9` into 8 screen-layout groups (`arm9_yesno`, `arm9_save_slot`, `arm9_dialog`, `arm9_unlock`, `arm9_choice_hdr`, `arm9_bubble`, `arm9_summon_bubble`, `arm9_summon_confirm`). All 20 groups have in-game proof shots in `work/qa/shots/box_*.png` and pass `boxes.py` with 0 problems.
+
