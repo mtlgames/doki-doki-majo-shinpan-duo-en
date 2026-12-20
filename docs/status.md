@@ -9,10 +9,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - 362 batches `work/tl/b001..b362.tsv` (50,932 unique lines). `docs/translator-brief.md`, `docs/reviewer-brief.md`, `docs/story-reviewer-brief.md`, `docs/synopsis.md` (with `scripts:` lines: 52 story-pass parts via `batches.py chapters`), `docs/style-reference.md`, `glossary.md` seeded (names from the game's ASR readings).
   - Review: `tools/review.py NAME bNNN..` runs pairs -> review agent (antigravity:gemini-4-neon-high via the skill's `review_agent.py`, which needed an `antigravity` spec: see docs/skill-gotchas.md) -> applies `FIX` lines -> Minors to `docs/polish.md` -> `work/review/NAME.verdict` (`OPEN 0` closes the batches).
   - Phase 6 check: `tools/check_phase6.py` (lint + story pass + every batch reviewed with OPEN 0 + `docs/graphics-rows.tsv` all redrawn/kept).
-- **Translation progress (end of session 1):**
-  - Merged + propagated: b001-b024, b029-b032 (plus ~3,000 repeats). Reviews: r009 closed (OPEN 0); r001, r005, r013, r017, r021, r029 were running in the background at hand-off: their `work/review/rNNN.verdict` + `.report.md` exist if they finished (fixes already applied to script/); re-run `tools/review.py rNNN <its 4 batches>` for any without a verdict.
-  - Dispatched but not landed at hand-off: b025-b028, b033-b048. Their `work/tl/bNNN.out.tsv` may exist: run `batches.py check bNNN`; merge those that pass, re-dispatch the rest (a translator agent per 4 batches).
-  - Not started: b049-b362.
+- **Translation progress (end of session 1, context limit):**
+  - Merged + propagated: b001-b048 (all of them; ~8,900 repeats filled by propagate). Lint of shipped English: 0 problems.
+  - Reviews closed (OPEN 0): r005, r009, r013, r017, r021, r025, r037. Running in the background at hand-off: r001, r029, r045 (retries) and r033, r041. Each group of 4 is `rNNN` = bNNN..bNNN+3. First thing next session: `git status` (a finished review applies fixes to script/: commit them), then for every group without `work/review/rNNN.verdict` holding `OPEN 0`, re-run `python -X utf8 tools/review.py rNNN bA bB bC bD`.
+  - Not started: b049-b362 (b049 onward = rest of Chapter00 scenes, then CharaData Chapter00, then Chapter01...).
   - `work/` is gitignored: batch TSVs, outputs and reviews live only on this machine; script/ holds the merged English.
   - Landing recipe: `batches.py merge bA bB ..` -> `batches.py propagate` -> `tools/review.py rA bA bB bC bD` (background, parallel ok) -> commit.
   - Translators' NEW TERM reports go into glossary.md between waves (then `batches.py terms-refresh`). Rows must not fire on common words (has_term matches any kana run).

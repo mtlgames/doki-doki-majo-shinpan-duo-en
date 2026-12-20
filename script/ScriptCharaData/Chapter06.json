@@ -13612,11 +13612,11 @@
   "len": 12,
   "kind": "msg",
   "jp": "シモベ様…。",
-  "en": "",
+  "en": "Servant-sama...",
   "max": 210,
   "box": "script_msg",
   "speaker": "悪魔クロ",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 22,
   "face": -1
