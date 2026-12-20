@@ -1,6 +1,7 @@
 """Story pass (phase 6): one review per chapter file through the review agent, fixes applied, verdicts for qa_gate.
 
     python -X utf8 tools/story.py run PART.txt [PART.txt ...] [--spec codex] [--jobs 4]
+    python -X utf8 tools/story.py rescore     rewrite results from the existing reports (no agent run)
     python -X utf8 tools/story.py finish
 
 run: for each chapter file under work/qa/story/chapters (name or path): prompt = docs/story-reviewer-brief.md + the
@@ -20,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
 from skill import SKILL  # noqa: E402
-from review import issue_ids, section  # noqa: E402
+from review import issue_ids, section, unfixed  # noqa: E402
 
 PY = [sys.executable, "-X", "utf8"]
 STORY = ROOT / "work/qa/story"
@@ -77,13 +78,35 @@ def review_part(path, spec):
             ln = ln.strip().lstrip("-* ").strip()
             if ln and re.match(r"`?\S+\.dat:[0-9A-Fa-f]+:\w+", ln):
                 f.write(f"- [ ] {ln} (story {name})\n")
-    open_ = serious - fixed
+    return write_result(name, serious, fixed)
+
+
+def write_result(name, serious, fixed):
+    open_ = unfixed(serious, fixed)  # issue ids are often shortened; FIX ids are full
     verdict = "ok" if not serious else "fixed" if not open_ else "issue"
     note = f"{len(serious)} serious, {len(fixed)} fixed" + (f", open: {' '.join(sorted(open_))}" if open_ else "")
     results = STORY / "results"
     results.mkdir(parents=True, exist_ok=True)
     (results / f"{name}.tsv").write_text(f"{name}\t{verdict}\t{note}\n", encoding="utf-8", newline="\n")
     return name, verdict, note
+
+
+def rescore():
+    """Rewrite every result from its report without an agent run: a FIX row counts as fixed when script/ holds
+    exactly its English (after fixing a failed row by hand with other wording, edit the result instead)."""
+    import batches as B
+    idx = B.index()
+    for report in sorted((STORY / "reports").glob("*.md")):
+        if report.name.endswith(".prompt.md"):
+            continue
+        text = report.read_text(encoding="utf-8")
+        if not text.strip():  # still running (review_agent writes the report at the end)
+            continue
+        serious = set(issue_ids(section(text, "Critical")) + issue_ids(section(text, "Important")))
+        fixes = [ln.split("\t", 2)[1:] for ln in text.splitlines() if ln.startswith("FIX\t") and ln.count("\t") >= 2]
+        fixed = {i.strip() for i, e in fixes if (idx.get(i.strip()) or {}).get("en") == e.rstrip("\r\n")}
+        print("\t".join(write_result(report.stem, serious, fixed)))
+    return 0
 
 
 def finish():
@@ -104,9 +127,11 @@ def finish():
 
 
 def main(argv):
-    if not argv or argv[0] not in ("run", "finish"):
+    if not argv or argv[0] not in ("run", "finish", "rescore"):
         print(__doc__)
         return 2
+    if argv[0] == "rescore":
+        return rescore()
     if argv[0] == "finish":
         return finish()
     spec, jobs = "codex", 4

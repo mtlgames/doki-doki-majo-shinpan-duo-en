@@ -2486,7 +2486,7 @@
   "len": 40,
   "kind": "msg",
   "jp": "おや？{nl}シモベはなにが好きなのですかー？",
-  "en": "Oh?{nl}What is it you love, Servant~?",
+  "en": "Oh?{nl}And who was that for, Servant~?",
   "max": 210,
   "box": "script_msg",
   "speaker": "",

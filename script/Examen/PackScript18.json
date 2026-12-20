@@ -1574,7 +1574,7 @@
   "len": 80,
   "kind": "msg",
   "jp": "そうだね…。それは少年かな。{nl}どんなふうに成長していくのか…{nl}目が離せないのさ。",
-  "en": "Let's see... that'd be you, kid.{nl}How you'll grow up...{nl}I can't take my eyes off it.",
+  "en": "You, kid. I can't take my eyes off you.{nl}I'm too curious to see{nl}how you'll turn out.",
   "max": 210,
   "box": "script_msg",
   "speaker": "",

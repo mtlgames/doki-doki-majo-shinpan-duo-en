@@ -31,7 +31,7 @@ def section(report, name):
 
 def issue_ids(text):
     return [m.group(1) for m in re.finditer(
-        r"^\s*[-*\d.]*\s*\**`?([^\s`|*]+\.dat:[0-9A-Fa-f]+:\w+|arm9\.bin:0x[0-9A-Fa-f]+)`?\**\s*[-:—]", text, re.M)]
+        r"^\s*[-*\d.|]*\s*\**`?([^\s`|*]+\.dat:[0-9A-Fa-f]+:\w+|arm9\.bin:0x[0-9A-Fa-f]+)`?\**\s*[-:—|]", text, re.M)]
 
 
 def unfixed(serious, fixed_ids):

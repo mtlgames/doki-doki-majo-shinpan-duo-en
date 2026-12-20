@@ -3078,7 +3078,7 @@
   "len": 52,
   "kind": "msg",
   "jp": "なんだ？　冥土の土産に{nl}ネコミミでも送ってやろうか？",
-  "en": "A maid, eh? Shall I pack you cat ears{nl}for your trip to the afterlife?",
+  "en": "Shall I have a pair of cat ears{nl}custom-maid for your funeral?",
   "max": 210,
   "box": "script_msg",
   "speaker": "",

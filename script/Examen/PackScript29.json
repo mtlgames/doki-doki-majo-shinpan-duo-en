@@ -1910,7 +1910,7 @@
   "len": 92,
   "kind": "msg",
   "jp": "お兄ちゃん、まかせてちょうだい！{nl}と、言ってほしかったのだろう？{nl}なかなかマニアックですな！",
-  "en": "You wanted me to say \"Leave it{nl}to me, big brother!\", didn't you?{nl}How very niche of you!",
+  "en": "Big brother! Leave it to me!{nl}That's what you wanted me to say, hm?{nl}Very specific tastes, I must say!",
   "max": 210,
   "box": "script_msg",
   "speaker": "",

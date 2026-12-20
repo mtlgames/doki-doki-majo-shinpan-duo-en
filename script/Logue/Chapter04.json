@@ -950,7 +950,7 @@
   "len": 76,
   "kind": "msg",
   "jp": "どうでもいいわ。{nl}とにかく、そんなことができるなら、{nl}さっさと始めましょう。",
-  "en": "Whatever.{nl}If you can do that,{nl}let's just get on with it.",
+  "en": "That's quite beside the point.{nl}If you can do that, then let's{nl}get on with it, shall we?",
   "max": 210,
   "box": "script_msg",
   "speaker": "羽織くれは",
