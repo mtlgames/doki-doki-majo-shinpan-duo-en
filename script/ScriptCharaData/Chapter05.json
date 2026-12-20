@@ -16518,11 +16518,11 @@
   "len": 10,
   "kind": "msg",
   "jp": "うわっ！？",
-  "en": "",
+  "en": "Whoa!?",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 1,
   "face": -1

@@ -34,6 +34,9 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | クローディア・リバルディア | Claudia Rivaldia | | Kuro's real name (fallen angel) | Livalti |
 | クローディア | Claudia | | | |
 | ジョー | Joe | 82 | | |
+| みぅ | Miu | 82 | Mari Himari's radio persona (みぅのときどきラジオ Miu's Sometimes Radio) | |
+| 東郷 | Togo | | | |
+| 希鈴 | Kirin | | | |
 | ハヤブサ | Hayabusa | 82 | | |
 | ペロケ | Peroke | 82 | | |
 | 天使サノメ | Angel Sanome / Sanome | 82 | nameplate form "Angel Sanome" | |
