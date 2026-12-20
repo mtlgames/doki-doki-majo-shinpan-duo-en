@@ -1,0 +1,95 @@
+# Text Engine, Font, Script Bytecode, and Text Tables
+
+## Encoding & Font (`_Data/font/font.NFTR`) (**verified** via NFTR parse + ARM9 disassembly)
+- **Encoding:** Standard Shift-JIS (`cp932`) with native **1-byte ASCII (`0x20..0x7E`)** support.
+  - Verified in NitroSystem's `NNSi_G2dGetNextCharSJIS` at `0x020E0590`: lead bytes `0x81..0x9F` and `0xE0..0xFF` consume 2 bytes; all other bytes (`0x00..0x80`, `0xA0..0xDF`) consume 1 byte.
+  - Original game strings already mix 1-byte ASCII (`VS`, `Myself? Yourself?`, `1`, `2`, `(`, `)`, `=`, `!`, `,`) with 2-byte Shift-JIS.
+- **Font file:** `_Data/font/font.NFTR` (150,100 bytes, `RTFN` v1.0, loaded from 17 sites in ARM9 via `0x020E0440`).
+  - `FINF`: `encoding=2` (SJIS), `linefeed=11`, `default_width=12`.
+  - `CGLP`: `12×11` px cell, `1 bpp`, `17` bytes/glyph, `baseline=10`, `max_w=12`, **7,111 glyphs**.
+  - `CWDH`: per-glyph `(left, glyph_width, char_width)` for all 7,111 glyphs (`0..7110`).
+    - Glyphs `0..94` (`CMAP` block 3: `0x0020..0x007E`) are half-width ASCII with `char_width = 6` (`glyph_width` 1..5).
+    - Japanese glyphs (e.g. `0x829F..0x82F1` at glyph `367..`) have `char_width = 12`.
+- **Native VWF (**verified** at `0x020DFE4C` `NNS_G2dTextCanvasDrawString`):**
+  - Calls `NNS_G2dCharCanvasDrawChar` (`0x020DFBF0`), which returns the glyph's `char_width` from `CWDH` in `r0`, adds `hSpace` (`[fp, #8]`), and advances the X cursor by `char_width + hSpace`.
+  - Editing `CGLP` and `CWDH` in `_Data/font/font.NFTR` yields crisp proportional English VWF natively without replacing the renderer.
+
+## Critical Engine Findings for Phase 5 (Engine Spike) (**verified** via ARM9 disassembly)
+1. **Dialogue typewriter stepper assumes 2-byte characters (`0x02064914`):**
+   - At `0x02064988..0x020649DC`, each typewriter tick skips `0x1B` by `+2`, `0x0D` by `+2`, `0x0A` by `+1`, and **all other characters by `+2` (`0x020649CC`)**.
+   - With 1-byte ASCII in dialogue, stepping `+2` can land mid-tag on a `0x1B` control code at an odd byte offset.
+   - **Required Phase 5 hook:** Patch `0x020649CC` to check Shift-JIS lead bytes (`0x81..0x9F` or `>=0xE0` -> `+2`, else `+1`) and handle 4-byte `0x1B 0x14 0x1B <spd>` and 5-byte `0x1B 0x1E 0x1B <t> <id>` cleanly.
+2. **Dialogue message buffer limit (`0x02064820` & `0x02064914`):**
+   - Source buffer at `[msg_obj + 0x04 .. +0x83]` and display buffer at `[msg_obj + 0x84 .. +0x103]` are **128 bytes (`0x80`) each** (127 bytes + NUL).
+   - `CScriptMsg` reads a `u8` length (max 255 bytes), and `CLogMsg` backlog expansion buffer (`0x02063980`) is `0x100` (256 bytes).
+   - Max original JP dialogue entry across all 68,621 script strings is 114 bytes. Enforce `<= 127` bytes per `CScriptMsg`/`CScriptSubMsg` (or split long lines into an extra `CScriptMsg` + `0x06`/`0x05` page if ever needed).
+
+## Inline Text Control Codes (`0x1B` escapes) (**verified** via `0x02064BC8`, `0x0206345C`, `0x020639B8`, `0x020342AC` + full-script scan)
+
+### Dialogue / Script Text (`0x02064BC8` TagCallback)
+| Bytes | Length | Meaning | Occurrences in scripts |
+|---|---:|---|---:|
+| `1B 01` | 2 | Newline (`x = start_x`, `y += 14`) | 55,357 |
+| `1B 02` | 2 | Text color 1 (default) | 2,762 |
+| `1B 03` | 2 | Text color 2 (highlight) | 2,614 |
+| `1B 04` | 2 | Text color 3 (highlight 2) | 36 |
+| `1B 14 1B <spd>` | 4 | Set typewriter frame delay to `<spd>` (`0x02..0x0F`) | 463 |
+| `1B 15` | 2 | Horizontal dash segment — middle (`w=12`, `y+5`, `x+=12`) | 2,904 |
+| `1B 16` | 2 | Horizontal dash segment — left end (`x+2`, `w=10`, `x+=12`) | 2,061 |
+| `1B 17` | 2 | Horizontal dash segment — right end (`x+0`, `w=10`, `x+=12`) | 351 |
+| `1B 1E 1B <type> <id>` | 5 | Print integer game variable (full-width digits, 12 px/digit) | 47 |
+
+- Note on `1B 15`/`1B 16`/`1B 17`: rendered via `0x02064A64..0x02064AF0` as 1px-tall centered horizontal lines forming seamless Japanese em-dashes (`──`, `───`).
+
+### Item Caption Text (`_Data/ItemData/Data/ItemCaption_*.dat`, `0x020342AC` TagCallback)
+- `0x0A` (`\n`): Newline.
+- `1B 01`: Text color 1 (body).
+- `1B 02`: Text color 2 (item title header).
+
+## Script Bytecode Format (`_Data/Script/`) (**verified** via ARM9 disassembly + 100% parse of all 3,288 live files)
+- **Script loader:** `0x0206DC44`; **opcode factory switch (`0x00..0xC4`):** `0x0206BD14` (197 opcodes total: 183 fixed-size, 5 unused returning NULL: `0x43, 0x44, 0x7B, 0x7C, 0xA5`, and 9 variable-size). Full opcode table exported during recon from ARM9 `vt[3]` (`ReadFromStream`) methods.
+- **Single-script binary layout** (`Logue`, `ScriptCharaData`, `ScriptCommonData`, `ScriptSceneData`):
+  - `u16 op_count` (little-endian)
+  - `op_count` sequential opcodes: `u8 opcode_id` + opcode payload.
+  - **Jumps use label IDs (`0x00 CScriptLabel` / `0x01 CScriptJump`), NOT byte offsets.** Resizing strings inside a script requires zero offset recalculation.
+  - Note: `_Data/Script/ScriptCharaData/Chapter06/36/01_2_020.dat` has trailing all-zero padding (`514` live bytes in an `8192`-byte file).
+- **`PackScript` container layout** (`_Data/Script/Examen/PackScript00..33.dat` at `0x020932A4` and `_Data/Script/Trial/PackScript00..09.dat` at `0x0204D788`):
+  - `u16 sub_count` (loop counter masked `& 0xFF`, max 255)
+  - `sub_count` sequential entries: `u16 byte_size`, `u16 script_id`, `byte_size` bytes of standard single-script bytecode.
+  - Note: all 10 `Trial/PackScript00..09.dat` files are zero-padded to fixed `46,080` (`0xB400`) bytes; all trailing bytes past the last entry were verified to be `0x00`.
+- **Variable-size opcodes (all 9 verified from ARM9 `vt[3]`):**
+  - `0x02 CScriptIf` (`0x02069B90`): `3` header bytes + recursive `CScriptIfData` tree (`u8 n`, `n-1` operator bytes if `n>1`, then `n` nodes of `kind=0` nested `CScriptIfData` or `kind=1` 7-byte leaf condition `0x02069FF4`).
+  - `0x03 CScriptMsg` & `0x1E CScriptSubMsg` (`0x0206F500`) — **TEXT OPCODES:**
+    - `u8 chara_id` (`0` = narration/no name tag, `>=1` = `CharaName.dat[chara_id - 1]`)
+    - `s8 face_id` (`0xFF` = none)
+    - `u8 has_custom_name` (`1` -> `u8 name_len` + `name_len` SJIS bytes follow; `0` -> none)
+    - `u8 msg_len` + `msg_len` SJIS bytes
+  - `0x3A CScriptChoice` (`0x02068584`) — **TEXT OPCODE:**
+    - `u8 count`, `u8 label_id[count]`, then `count` entries of `u8 str_len` + `str_len` SJIS bytes.
+  - `0x3C CScriptRandJump`, `0x8D CScriptChangeReaction`, `0xA2 CScriptSetSearchCharaIcon`: `u8 count` + `u8[count]`.
+  - `0x8A CScriptCalculate` (`0x02091134`): `u8`, `u8`, `u8 count` + `count × 7` bytes.
+  - `0x8C CScriptSwitch` (`0x020916CC`): `u8`, `u16`, `u8 count` + `count × 4` bytes.
+- **Script corpus totals (verified across 3,288 live files = 9,062 scripts/sub-scripts):**
+  - `64,812` `CScriptMsg` lines + `1,623` custom speaker names + `2,186` `CScriptChoice` options = **68,621 strings** (2,960,046 raw bytes; max single string = 114 bytes).
+- **Unused legacy files (**verified**):**
+  - `_Data/Script/ScriptSceneData/Chapter01/03_05/00_006..013.dat` (8 files): older Doki Majo 1 format (missing the `has_custom_name` byte in `0x03`). Confirmed 0 references to `03_05` in ARM9; leave untouched.
+
+## Non-Script Text `.dat` Tables (**verified** — 100% parsed to exact EOF)
+| File(s) | Entries | Binary Format | Notes |
+|---|---:|---|---|
+| `_Data/Talk/CharaName.dat` | 75 | `u8 count`; per entry: `u8 len`, `char[len]`, `6` metadata bytes | Speaker name tags |
+| `_Data/AdvMove/MenuData/MenuCaption_00..01.dat` | 5 + 2 = 7 | `u8 count`; per entry: `u16 len`, `char[len]` | Menu & option help captions |
+| `_Data/ItemData/Data/ItemCaption_00..09.dat` | 34 | `u32 count`; per entry: `u32 id`, `u32 len`, `char[len]` | Evidence names + descriptions (`1B 02`/`1B 01`/`\n`) |
+| `_Data/ExtraMode/SetExtraData.dat` | 18 | `u8 count`; per entry: `u8 len`, `char[len]`, `8` metadata bytes | Extra Episode titles (entry 4 is already ASCII `Myself? Yourself?`) |
+| `_Data/Boss/FreeBattleData/SetData/FreeBattleMember.dat` | 17 | `u8 count`; per entry: `u8 len`, `char[len]` | Free Battle opponent list |
+| `_Data/WitchCheck/SetData/ExamenMember.dat` | 35 | `u8 count`; per entry: `u8 len`, `char[len]` | Free Witch Check character list |
+| `_Data/WitchCheck/ASRWordData/DicData/DicData00..33.dat` | 215 | `u8 count`; per entry: `u8 len`, `char[len]` | Witch Check topic/dictionary categories |
+| `_Data/WitchCheck/ASRWordData/WordData/WordData00..33.dat` | 1,196 | `u8 count`; per entry: `u8 disp_len`, `disp[disp_len]`, `u8 cat`, `u8 flag`, `u8 nread`, `nread × (u8 rlen, reading[rlen])`, `u8 nscr`, `u16 scr_id[nscr]` | **CRITICAL:** Translate ONLY `disp` (on-screen prompt); **keep `reading` katakana unchanged** so the Japanese microphone ASR model (`_Data/ASRData/Lang/`) does not break! |
+
+- **Unused ASR test files (**verified** 0 ARM9 refs):** `_Data/ASRData/DicData/{CheckASRWord00,test}.dat` and `_Data/ASRData/WordData/WordData00..02/*` are unused dev test data; skip.
+
+## ARM9 Embedded Strings (**verified** via 32-bit pointer/xref scan of `.rodata` `0x02108000..0x02122780`)
+- **87 referenced NUL-terminated Shift-JIS strings** in `arm9.bin` `.rodata` (every one has a verified 32-bit literal pool pointer in `.text`):
+  - **UI / system prompts (~54 strings):** Save/Load/Init/Error messages (`セーブしてもよろしいですか？`, `ロード中です`, `データを書けませんでした。\n...`, etc.), Yes/No (`はい`/`いいえ` × 3 copies at `0x021118B8`, `0x0211FA80`, `0x021219AC`), unlock notifications (`サバイバルモードが追加されました`, etc.), Save slot labels (`クリアデータ`, `最終話`, `第%s話`, `%s%s日目`, `終了`, `午前`, `午後`, `放課後`, `★`), Choice header (`選択肢`), Extra/Gallery/FreeCheck/Boss prompts (`どのお話をお選びで…？`, `中断してもよろしいですか？`, `回想シーンに移りますか？`, `%s を` / `呼び出しますですか？`, `%s で` / `ございますですか？`, etc.).
+  - **Full-width digit tables (3 × 10 = 30 strings):** `０`..`９` at `0x021121F8`, `0x02115140`, `0x021151FC` (plus `．` at `0x02111FCC`, `0x02112074`, `0x021126EC`).
+  - **Warning:** In Metrowerks `.rodata`, vtable words often immediately precede 4-byte-aligned strings with no separating NUL byte (`はい` at `0x021118B8`, `セーブしてもよろしいですか？` at `0x02111F08`). Always extract/repoint ARM9 strings by their exact literal-pool pointer table, relocating longer English strings into the new `Autoload[2]` block.
