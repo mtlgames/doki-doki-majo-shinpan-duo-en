@@ -314,6 +314,11 @@ def patch_arm9(arm9_orig, relocated_strings=None, zero_vacated=True):
     )
     assert_and_put(SITE_UNLOCK_FLAGS, ORIG_UNLOCK_FLAGS, NEW_UNLOCK_FLAGS, "arm9:unlock_hcenter_flags")
     assert_and_put(SITE_UNLOCK_SHIFT, ORIG_UNLOCK_SHIFT, NEW_UNLOCK_SHIFT, "arm9:unlock_hcenter_shift")
+    # Day banner layout tables (English cells "Day 01 Morning"; tools/gfx_dayinfo.py, gfx/dayinfo.json)
+    import gfx_dayinfo
+    if gfx_dayinfo.DATA.exists():
+        for va, orig, new, label in gfx_dayinfo.arm9_writes():
+            assert_and_put(va, orig, new, label)
 
     # Repoint all ARM9 string references and zero vacated .rodata bytes
     # First check that no 4-aligned word in arm9 points strictly inside any vacated string

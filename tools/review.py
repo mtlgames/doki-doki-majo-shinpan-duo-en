@@ -1,6 +1,8 @@
 """Independent per-batch review through the review agent (docs/decisions.md D8, via the skill's review_agent.py).
 
     python -X utf8 tools/review.py NAME bNNN [bNNN ...] [--spec codex] [--no-fix]
+    python -X utf8 tools/review.py NAME bNNN [bNNN ...] --verdict-only   rewrite the verdict from the existing report
+                                                     (after fixing failed FIX rows by hand; no agent run)
 
 1. `batches.py pairs` -> work/review/NAME.txt (merged batches: the English comes from script/).
 2. Prompt = docs/reviewer-brief.md + the pairs path -> review_agent.py -> work/review/NAME.report.md.
@@ -32,7 +34,15 @@ def issue_ids(text):
         r"^\s*[-*\d.]*\s*\**`?([^\s`|*]+\.dat:[0-9A-Fa-f]+:\w+|arm9\.bin:0x[0-9A-Fa-f]+)`?\**\s*[-:—]", text, re.M)]
 
 
+def unfixed(serious, fixed_ids):
+    """Serious issue ids with no FIX row. Reviewers shorten ids in the issue list (codex: `17/03_2_000.dat:00F9:msg`
+    for `Script/ScriptCharaData/Chapter05/17/03_2_000.dat:00F9:msg`), so a FIX id ending in /<issue id> counts."""
+    return {s for s in serious if not any(f == s or f.endswith("/" + s) for f in fixed_ids)}
+
+
 def main(argv):
+    verdict_only = "--verdict-only" in argv
+    argv = [a for a in argv if a != "--verdict-only"]
     spec = "codex"
     if "--spec" in argv:
         i = argv.index("--spec")
@@ -44,19 +54,20 @@ def main(argv):
     rev = ROOT / "work/review"
     rev.mkdir(parents=True, exist_ok=True)
     pairs = rev / f"{name}.txt"
-    if subprocess.run(PY + ["tools/batches.py", "pairs", *batches, "--out", f"work/review/{name}.txt"], cwd=ROOT).returncode:
-        return 2
-    brief = (ROOT / "docs/reviewer-brief.md").read_text(encoding="utf-8")
-    prompt = (f"{brief}\n\n## Dispatch\nRepository root: {ROOT.as_posix()}\n"
-              f"Pairs file: {pairs.as_posix()} (read ALL of it, in parts, to its `## END` line)\n"
-              f"Also read: {ROOT.as_posix()}/glossary.md and {ROOT.as_posix()}/docs/style-reference.md\n"
-              "Reply with only the report in the format above (Issues / Assessment / Fixes).\n")
     report = rev / f"{name}.report.md"
-    r = subprocess.run(PY + [str(Path(SKILL) / "scripts/review_agent.py"), spec, "--out", str(report)],
-                       input=prompt.encode("utf-8"), cwd=ROOT)
-    if r.returncode or not report.exists():
-        print(f"{name}: review failed (exit {r.returncode})")
-        return 2
+    if not verdict_only:
+        if subprocess.run(PY + ["tools/batches.py", "pairs", *batches, "--out", f"work/review/{name}.txt"], cwd=ROOT).returncode:
+            return 2
+        brief = (ROOT / "docs/reviewer-brief.md").read_text(encoding="utf-8")
+        prompt = (f"{brief}\n\n## Dispatch\nRepository root: {ROOT.as_posix()}\n"
+                  f"Pairs file: {pairs.as_posix()} (read ALL of it, in parts, to its `## END` line)\n"
+                  f"Also read: {ROOT.as_posix()}/glossary.md and {ROOT.as_posix()}/docs/style-reference.md\n"
+                  "Reply with only the report in the format above (Issues / Assessment / Fixes).\n")
+        r = subprocess.run(PY + [str(Path(SKILL) / "scripts/review_agent.py"), spec, "--out", str(report)],
+                           input=prompt.encode("utf-8"), cwd=ROOT)
+        if r.returncode or not report.exists():
+            print(f"{name}: review failed (exit {r.returncode})")
+            return 2
     text = report.read_text(encoding="utf-8")
     fixes = [line.split("\t", 2)[1:] for line in text.splitlines() if line.startswith("FIX\t") and line.count("\t") >= 2]
     # reviewers sometimes drop the entry kind (":msg") from an id
@@ -64,7 +75,18 @@ def main(argv):
              for i, e in fixes]
     serious = set(issue_ids(section(text, "Critical")) + issue_ids(section(text, "Important")))
     fixed_ids = {f[0].strip() for f in fixes}
-    open_ = len(serious - fixed_ids)
+    open_ = len(unfixed(serious, fixed_ids))
+    if verdict_only:  # report already applied: open = serious issues with no FIX row + FIX rows not in script/
+        sys.path.append(str(ROOT / "tools"))
+        import batches as B
+        idx = B.index()
+        missing = [i for i, e in fixes if (idx.get(i.strip()) or {}).get("en", "") != e.rstrip("\r\n")]
+        open_ += len(missing)
+        if missing:
+            print(f"{name}: FIX rows not in script/: {' '.join(i.strip() for i in missing)}")
+        (rev / f"{name}.verdict").write_text(f"BATCHES {' '.join(batches)}\nOPEN {open_}\n", encoding="utf-8", newline="\n")
+        print(f"{name}: OPEN {open_} (verdict only)")
+        return 0 if open_ == 0 else 1
     if fixes and not nofix:
         fix_tsv = rev / f"{name}.fix.tsv"
         fix_tsv.write_text("".join(f"{i.strip()}\t{e.rstrip(chr(13) + chr(10))}\n" for i, e in fixes), encoding="utf-8", newline="\n")

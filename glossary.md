@@ -242,9 +242,66 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | ノォトデス | Note Death | | Death Note parody | |
 | りずむ・ぷりずむ・ふぁんたずむ | Rhythm Prism Phantasm | | Neon's 1st album | |
 | テンター試験 | Angel SAT | | 天使対抗試験 Angel Standard Test | |
+| チア部員 | Cheerleader | | name plate | |
+| なのなの密判８分の１～リターンズ～ / なの密 | Nano Nano Mitsuban 1/8 ~Returns~ / Nano-Mitsu | | manga parody of this game | |
+| バキュームくん３代目 | Vacuum-kun the Third | | Kuro's vacuum | |
+| 鳥人くノ一ビビリンビー | Bird-Kunoichi Bibirinbee | | Ninja Combat | |
+| クロアタマ | Kuro-noggin | | | |
+| ＭＭＳ | MMS | | 町立防衛組織ＭＭＳ Town Defense Force MMS | |
+| 天使迎撃班 | Angel Interception Squad | | Himeki's unit | |
+| ちびまほ | Mini Maho | | | |
+| ピピプルテクシャランパ | Pipipuru Tecsharampa | | Maho's chant | |
+| ＺＯＯＤ | ZOOD | | 珍走隊 Joyride Gang | |
+| ズード | Zood | | | |
+| ズード様 | Lord Zood | | title, not Zood-sama | |
+| ニンジャタワー | Ninja Tower | | | |
+| ジュウドレス | Juudress | | Academy City | |
+| アイドルシェスター | Idol Schwester | | idol group | |
+| パックパクン | Chomp-Chomp | | flower shop | |
+| ノーブルメイデン | Noble Maiden | | ojou-sama cafe | |
+| 天使界全書 | Angel World Codex | | | |
+| モリサキ | Morisaki | | gate angel | |
+| マカイヘルトロール | Demon World Hell Troll | | Kuro's name for Masaru | |
+| マル秘忍法帳 | Top-Secret Ninja Scroll | | Kamome's notebook | |
+| 幻源斎 | Gengensai | | Ninja Combat villain | |
+| ルーフータン | Rufutan | | doll | |
+| 大自然のおしおき | Nature's Punishment | | password | |
+| 終焉の書 | Book of the End | | item | |
+| ルル様写真集 | Lulu-sama Photo Book | | item | |
+| 地獄亭 | Hell's Diner | | Demon World restaurant | |
+| ニテンジャネーゾ | Nintendon't | | Xiaomao's fake DS | |
+| 悪太郎 | Akutaro | | hero of My Bad Boy | |
+| とっとと戦えクマ太郎 | Hurry Up and Fight, Kumataro | | anime | |
+| 真空投げ | Vacuum Throw | | | |
+| 天界樹 | Heaven Tree | | Angel World plant | |
+| ニンコンワールド | Ninja Combat World | | | |
+| 万引屋 | Five-Finger Fruit Parlor | | Senbikiya parody | |
+| 超級裸王幻影弾 | Ultimate Naked King Phantom Shot | | Akuji's move | |
+| アクマジェネラル | Demon General | | | |
+| 忍法みじん隠れの術 | Ninja Art: Smithereens Vanish | | | |
+| 百劣拳 | Hundred Feeble Fists | | | |
+| シノビパワー | Shinobi Power | | | |
+| 謎の声 | Mystery Voice | | name plate | |
+| 神刀 | sacred blade | | Rekka's | |
+| 天使狩り | angel hunt | | | |
+| 命力点 | Life Points / Life Point / Life | | gamebook stat; "Life [n]" in stat lines | |
+| 技能点 | Skill Points / Skill Point / Skill | | gamebook stat; "Skill [n]" in stat lines | |
+| 峠山の魔導師 | The Warlock of Ridgetop Mountain | | | |
+| カンカンダート | Kankandart | | | |
+| 魔女捜索人 | witch hunter | | | |
+| イブローニュ | Ivrogne | | Lulu's drink | |
+| うんじゃろー | Unjarooo | | Kuro's chant | |
+| フトル君 | Futoru-kun | | | |
+| ウッキーくん | Ukki-kun | | Lulu's bonsai | |
+| 白豚野郎 | pasty pig / white pig | | Lulu insult (a child repeating it: white pig) | |
+| チョコグローブ | Choco Glove | | | |
+| 腐女子 | fujoshi | | | |
+| 聖印 | holy mark | | | |
+| 神の間 | God's Chamber | | | |
 
 ## Not enforced (common words; use these forms where they are names or nameplates)
-- Nameplates: おっちゃん Old Man, おばちゃん Old Lady, 店員 Clerk, 声 Voice, みんな Everyone, 男子生徒 Male Student, 女子生徒 Female Student.
+- Nameplates: おっちゃん Old Man, おばちゃん Old Lady, 店員 Clerk, 声 Voice, みんな Everyone, 男子生徒 Male Student, 女子生徒 Female Student, 実況 Announcer, 小鳥 Little Bird.
+- Common words with a preferred form (not enforced: earlier lines vary): 学園長 headmaster (principal also seen), 司書さん the librarian, 昇降口 Shoe Lockers (the room), 通学路 School Route (the room), 大富豪 Tycoon (the card game), 空気男 Air Guy (radio Mega Man parody; "Air Man" where the song is quoted), 悪のカリスマ Charisma of Evil, オカ研天桜守支部 Tenoumori Branch (of the Occult Club).
 - ちょい悪 -> bad boy (Akuji's self-image; ちょい悪道 the bad-boy path; チョイワル as a taunt: wannabe bad boy).
 - Akuji's nicknames: あーたん A-tan (Renge), ジョーさん Joe-san (Kamome), アクジ殿 Akuji-dono (Makimi), 少年 kiddo (Himeki), オニーサン Mister (Xiaomao), ストーカーセンパイ Stalker-senpai (Chiyo). Self-names: れんげどん Renge-don, メリィたん Merry-tan. Renge's tic うに -> "uni".
 - Kuro: センエツながら "If I may be so bold...", キョウシュク "Begging your pardon", 死んでオワビ "atone with my life", ククッ "Heh heh...". マーローくん speaks katakana robot-speech -> ALL CAPS.

@@ -65,3 +65,13 @@ Per Decision D5: translate all Japanese graphics text; keep the main title logo 
 - **Already English:** `_Data/Logo/{SnkLogoBg,criware256x192sw}.NCGR`, `_Data/Boss/BossDirect/Interface_04_00_m.NCBR` (`PERFECT!!`, `BARELY REVIVED!!`), `_Data/Trial/TrialEffect/TrialInterFace_00.NCBR` (`GOOD`, `EXCELLENT`, `HEAVENLY`), `_Data/FreeTrial/OBJData/Interface_14_01_s.NCGR` (`WIN`, `LOSE`, `RANKING`, `TIME`, `CHAIN`, `RANK`), `_Data/GameOver/BG/Interface_05_00_m.NCGR` (`GAME OVER`), `_Data/SurvivalRank/Interface_07_00_00_s.NCGR` (`RANKING`), `_Data/StaffRoll/StaffImage_00..14,16.NCBR`.
 - **Unused Doki Majo 1 leftovers (**verified** 0 ARM9 references):** `_Data/Scene/ChapterTitle/Object/TitleString_00..07.*`, `_Data/Bg/Field/Field00..01.*`.
 - **Follow-up in Phase 5/8:** Re-check all marker-build tour screens and warped mid-game screens (chapter cards, game over, boss, trial, survival, gallery, extra mode, credits) for any missed tile-drawn Japanese and append any hit here before redrawing.
+
+## Day banner (`_Data/AdvMove/DayInfo/Interface_00_04_m`)
+The "01日目 午前" banner on the adventure sub screen is composed at run time from atlas cells (code 0x0203F9D8):
+digits = cell d (back layer, pal 1) + d+10 (front, pal 3); 日目 = cells 25, 26 (+7 front); the time-of-day label =
+3 cells per time from the arm9 table 0x021078BC (back b, front b+7; times 0 午前, 1 午後, 2 放課後, 3 unused).
+Each cell is drawn centred at x from 0x021078C8 (7 s32 per layout: digit1, digit2, 日, 目, t1, t2, t3; layout 1
+when time == 2). The .dat holds 50 rects `x0 y0 x1 y1 pal` (inclusive) after a count byte, then 2 swoosh animations.
+English ("Day 01 Morning / Afternoon / After School"): `tools/gfx_dayinfo.py` draws the cells, writes
+`gfx/dayinfo.json` (rects, time table, x table); the build patches the .dat rects (insert.py) and both tables
+(arm9patch.py). Verified in-game for "Day 01 Morning" (warp ch1_card, frame ~1530).

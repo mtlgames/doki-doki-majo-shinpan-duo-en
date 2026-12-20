@@ -433,6 +433,9 @@ def apply_all(rom, lang="en", marker=False, overrides=None, apply_engine=True):
     # Graphics text redrawn in English (gfx/out/**/*.json manifests + PNGs, tools/gfx.py)
     import gfx
     gfx_files = 0 if marker else gfx.apply_all(rom)
+    if not marker:  # Day banner cell rects (its arm9 tables are in arm9patch)
+        import gfx_dayinfo
+        gfx_dayinfo.apply(rom)
 
     return {
         "gfx_files_patched": gfx_files,
