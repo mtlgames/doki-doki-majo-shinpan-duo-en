@@ -15,7 +15,7 @@ Source for D1-D8: the owner's standing answers in the one-shot harness prompt (i
 | D5 | 2026-12-20 | Graphics text left in Japanese | none (default), list | Translate all of it (titles, menus, banners, cards); keep the original Japanese logo only if it has no official English version. |
 | D6 | 2026-12-20 | Specs and plans | need approval, pre-approved | Pre-approved: keep going through checkpoints, report at the end. |
 | D7 | 2026-12-20 | Existing saves / savestates | user provides, none | None provided; build the debug tool as usual. |
-| D8 | 2026-12-20 | Review agent for independent reviews | this agent, other agent:model | antigravity:gemini-4-neon-high, via `scripts/review_agent.py` (harness setting; wins over anything else here). |
+| D8 | 2026-12-20 | Review agent for independent reviews | this agent, other agent:model | codex (from 2026-12-21; before that antigravity:gemini-4-neon-high, which reviewed b001-b196), via `scripts/review_agent.py` (harness setting; wins over anything else here). |
 | D9 | 2026-12-20 | Git identity | ask, keep | Already set by the harness (minhnhattonthat); do not change it. |
 | D10 | 2026-12-20 | Register, sound effects (unattended run: controller's default under D6) | literal/stiff, natural lively English; romanized SFX, English SFX | Natural, lively modern English keeping the comedy and each voice; English onomatopoeia. Japanese-school setting kept. |
 | D11 | 2026-12-20 | Name romanization details (controller default under D2) | Hepburn throughout, fan-wiki forms | Readings from the game's ASR word list; fan-wiki forms where they exist (Lulu not Ruru, Sophy, Kamome Tomozato); Hepburn without macrons otherwise. Nameplates with titles: Angel Lulu, Demon Kuro, Angel Sanome. |

@@ -1,6 +1,6 @@
 """Independent per-batch review through the review agent (docs/decisions.md D8, via the skill's review_agent.py).
 
-    python -X utf8 tools/review.py NAME bNNN [bNNN ...] [--spec antigravity:gemini-4-neon-high] [--no-fix]
+    python -X utf8 tools/review.py NAME bNNN [bNNN ...] [--spec codex] [--no-fix]
 
 1. `batches.py pairs` -> work/review/NAME.txt (merged batches: the English comes from script/).
 2. Prompt = docs/reviewer-brief.md + the pairs path -> review_agent.py -> work/review/NAME.report.md.
@@ -33,7 +33,7 @@ def issue_ids(text):
 
 
 def main(argv):
-    spec = "antigravity:gemini-4-neon-high"
+    spec = "codex"
     if "--spec" in argv:
         i = argv.index("--spec")
         spec = argv[i + 1]

@@ -1683,11 +1683,11 @@
   "len": 14,
   "kind": "msg",
   "jp": "…悪かったな。",
-  "en": "",
+  "en": "...Well, excuse me.",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 1,
   "face": -1

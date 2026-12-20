@@ -156,8 +156,8 @@ def do_28():
     img = load("28")
     # title
     erase(img, (66, 11, 176, 33), lambda r, g, b: (r > 120) & (g < 90) & (b < 90), dil=1, radius=3)
-    st = {"font": "sans-cond-b", "size": 19, "min_size": 10, "fill": [176, 24, 36], "stroke": [1, [176, 24, 36]], "aa": True}
-    letter(img, "COS-SHOW MEMENTO", st, 66, 10, 110, 24)
+    st = {"font": "sans-cond-b", "size": 19, "min_size": 10, "fill": [176, 24, 36], "aa": True}
+    letter(img, "COSSHOP MEMENTO", st, 66, 10, 110, 24)
     # shelf strip caption (black on white)
     erase(img, (3, 119, 70, 136), lambda r, g, b: (r < 120) & (g < 120) & (b < 120), dil=1, radius=2)
     paste_layer(img, tiny_layer(["ALL SNK GOODS!", "HUGE SALES SPACE"], (20, 20, 20)), 37, 127.5, rot=2)
@@ -273,9 +273,9 @@ def do_39():
     img = load("39")
     orig = img.copy()
     # logo (red NINCON + blue DOT COM), tagline plate
-    erase(img, (14, 0, 170, 21), lambda r, g, b: ((r > 150) & (g < 110)) | ((b > 200) & (r < 100) & (g > 70))
-          | (np.minimum(np.minimum(r, g), b) > 140), dil=1, radius=3)
-    base = {"font": "sans-b", "size": 18, "min_size": 10, "stroke": [1, [255, 255, 255]], "outline": [1, [110, 110, 120]],
+    erase(img, (14, 0, 170, 22), lambda r, g, b: ((r > 130) & (g < 110)) | ((b > 170) & (r < 110) & (g > 60))
+          | (np.minimum(np.minimum(r, g), b) > 110), dil=2, radius=4)
+    base = {"font": "sans-b", "size": 24, "min_size": 10, "stroke": [1, [255, 255, 255]], "outline": [1, [110, 110, 120]],
             "aa": True}
     letter(img, "NINCON", dict(base, fill=[238, 24, 24]), 14, 0, 82, 21)
     letter(img, "DOT COM", dict(base, fill=[24, 112, 255]), 98, 0, 70, 21)
@@ -283,20 +283,21 @@ def do_39():
     st = {"font": "sans-cond", "size": 8, "min_size": 6, "fill": [235, 235, 235], "aa": True}
     letter(img, "Let's think about Joe x Hayabusa", st, 33, 24, 131, 10)
     # sidebar headers on blue plates
-    erase_rows(img, (38, 65, 72, 74), lambda r, g, b: r > 225 and b > 225)
-    st = {"font": "sans-b", "size": 8, "min_size": 6, "fill": [255, 255, 255], "aa": True}
-    letter(img, "Profile", st, 38, 65, 34, 10)
-    erase_rows(img, (38, 175, 76, 183), lambda r, g, b: r > 225 and b > 225)
-    letter(img, "Feb 2008", st, 38, 174, 38, 10)
-    # profile bullets
-    erase_rows(img, (24, 138, 90, 170), lambda r, g, b: r < 225 and abs(r - b) < 40 and r > 90)
+    img.paste((115, 156, 246, 255), (37, 64, 73, 74))
+    st = {"font": "sans-b", "size": 9, "min_size": 6, "fill": [255, 255, 255], "aa": True}
+    letter(img, "Profile", st, 37, 64, 36, 10)
+    img.paste((115, 156, 246, 255), (37, 174, 77, 185))
+    letter(img, "Feb 2008", st, 37, 174, 40, 11)
+    # profile bullets (lines at y 142-148, 149-155, ...)
+    erase_rows(img, (24, 141, 92, 170), lambda r, g, b: r < 232 and abs(r - b) < 40 and r > 60)
     gray = [128, 128, 128]
     st = {"font": "sans-cond", "size": 8, "min_size": 6, "fill": gray, "aa": True}
-    for y, t in ((138, "Pyokotasu"), (145, "Born on the 1st"), (152, "Type A"), (159, "Joe x Hayabusa (^Y^)b")):
+    for y, t in ((141, "Pyokotasu"), (148, "Born on the 1st"), (155, "Type A"), (162, "Joe x Hayabusa (^Y^)b")):
         letter(img, t, st, 26, y, 64, 8, align="l")
     # weekday row (cut off by the bottom edge)
-    erase_rows(img, (20, 187, 90, 192), lambda r, g, b: r < 225 and abs(r - b) < 40)
-    tiny_text(img, "S   M   T   W   T   F   S", (140, 140, 140), 22, 187)
+    erase_rows(img, (18, 187, 90, 192), lambda r, g, b: r < 232 and abs(r - b) < 40)
+    for cx, ch in zip((21, 32, 43, 54, 64, 75, 85), "SMTWTFS"):
+        tiny_text(img, ch, (140, 140, 140), cx - 1, 187)
     # diary titles, body, links, buttons
     pink = (255, 150, 180)
     erase_rows(img, (96, 66, 128, 74), lambda r, g, b: r - g > 20)
@@ -317,6 +318,82 @@ def do_39():
     erase_rows(img, (204, 155, 220, 161), lambda r, g, b: r < 225)
     tiny_text(img, "BY:", (110, 110, 120), 205, 156)
     save(img, "39")
+
+
+def erase_poly(img, poly, pred, dil=1, radius=3):
+    """Inpaint ink (pred true) inside polygon `poly` only."""
+    a = np.array(img.convert("RGBA"))
+    pm = np.zeros(a.shape[:2], np.uint8)
+    cv2.fillPoly(pm, [np.int32(poly)], 255)
+    ink = pred(a[..., 0].astype(int), a[..., 1].astype(int), a[..., 2].astype(int)) & (pm > 0)
+    ink = grow(ink, dil) & (pm > 0)
+    rgb = cv2.inpaint(np.ascontiguousarray(a[..., :3]), ink.astype(np.uint8) * 255, radius, cv2.INPAINT_TELEA)
+    a[..., :3] = rgb
+    img.paste(Image.fromarray(a), (0, 0))
+
+
+def slant_line(img, text, p0, p1, h, style, pred):
+    """Replace one slanted Japanese line: erase its swath (p0->p1, h px tall), letter English along the same
+    baseline slope (vertical shear warp), fitted to the swath."""
+    (x0, y0), (x1, y1) = p0, p1
+    L = float(np.hypot(x1 - x0, y1 - y0))
+    erase_poly(img, [(x0, y0 - 6), (x1, y1 - 6), (x1, y1 + h), (x0, y0 + h)], pred, dil=2)
+    lay, size = gfx.text_layer(text, style, int(L), h + 6)
+    w, hh = lay.size
+    slope = (y1 - y0) / (x1 - x0)
+    ex = x0 + w
+    ey = y0 + slope * w
+    oy = (h - hh) / 2.0
+    quad = [(x0, y0 + oy), (ex, ey + oy), (ex, ey + oy + hh), (x0, y0 + oy + hh)]
+    sw, sh = lay.size
+    src = np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]])
+    M = cv2.getPerspectiveTransform(src, np.float32(quad))
+    big = np.array(lay).astype(np.float32)
+    big[..., :3] *= big[..., 3:4] / 255.0
+    warped = cv2.warpPerspective(big, M, img.size, flags=cv2.INTER_LINEAR)
+    al = warped[..., 3:4] / 255.0
+    base = np.array(img).astype(np.float32)
+    rgb = base[..., :3] * (1 - al) + warped[..., :3]
+    img.paste(Image.fromarray(np.clip(np.concatenate([rgb, np.full_like(al, 255)], axis=2), 0, 255).astype(np.uint8)), (0, 0))
+    return size
+
+
+def do_32():
+    """Chapter-3 tablet: the two readable Japanese lines (the angel script stays)."""
+    img = load("32")
+    ink = lambda r, g, b: (r < 185) & (b > r)  # noqa: E731
+    st = {"font": "sans-cond-b", "size": 10, "min_size": 6, "fill": [44, 72, 120], "aa": True}
+    print("32 J1", slant_line(img, "A precious new meeting", (107, 22), (186, 59), 11, st, ink))
+    print("32 J2", slant_line(img, "Time to act, finally.", (82, 47), (155, 85), 11, st, ink))
+    save(img, "32")
+
+
+def do_31():
+    """Kamome's dossier tablet: only the legible name and 'ability unknown' lines (the rest is angel script)."""
+    img = load("31")
+    erase(img, (54, 57, 121, 80), lambda r, g, b: (b - r > 40) & (r < 185), dil=1, radius=3)
+    st = {"font": "sans-cond-b", "size": 14, "min_size": 7, "fill": [24, 150, 205], "aa": True}
+    letter(img, "Kamome Tomozato", st, 0, 0, 70, 14, quad=[(55, 55), (119, 65), (118, 76), (55, 66)])
+    st = {"font": "sans-cond", "size": 10, "min_size": 6, "fill": [24, 150, 205], "aa": True}
+    letter(img, "Ability unknown", st, 0, 0, 40, 9, quad=[(78, 71), (111, 77), (111, 85), (78, 79)])
+    save(img, "31")
+
+
+def do_36():
+    """Himeki's dossier tablet: the name plate (the body lines are mostly angel script)."""
+    img = load("36")
+    from PIL import ImageDraw
+    ImageDraw.Draw(img).polygon([(141, 38), (182, 49), (178, 65), (139, 55)], fill=(232, 238, 248, 255))
+    st = {"font": "sans-b", "size": 12, "min_size": 7, "fill": [40, 66, 118], "aa": True}
+    letter(img, "Himeki", st, 0, 0, 34, 12, quad=[(143, 43), (178, 52), (177, 63), (142, 54)])
+    ink = lambda r, g, b: (r < 150) & (b > r)  # noqa: E731
+    st = {"font": "sans-cond-b", "size": 10, "min_size": 6, "fill": [48, 76, 122], "aa": True}
+    for text, p0, p1 in (("Suspect", (105, 22), (141, 38)),
+                         ("Posing as a reporter at the academy", (77, 42), (196, 110)),
+                         ("Infiltrated. She may be a witch,", (54, 69), (172, 130)),
+                         ("so use caution when capturing her.", (27, 91), (160, 142))):
+        print("36", text, slant_line(img, text, p0, p1, 11, st, ink))
+    save(img, "36")
 
 
 def do_33():
@@ -348,7 +425,7 @@ def do_55():
     save(img, "55")
 
 
-ALL = {"28": do_28, "33": do_33, "39": do_39, "41": do_41, "46": do_46, "50": do_50, "53": do_53, "54": do_54, "55": do_55, "57": do_57}
+ALL = {"28": do_28, "31": do_31, "32": do_32, "33": do_33, "36": do_36, "39": do_39, "41": do_41, "46": do_46, "50": do_50, "53": do_53, "54": do_54, "55": do_55, "57": do_57}
 
 if __name__ == "__main__":
     for n in (sys.argv[1:] or sorted(ALL)):

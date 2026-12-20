@@ -25,6 +25,7 @@
  "srs_row_90": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [255, 255, 255], "stroke": [1, [131, 115, 255]], "aa": false, "xscale": 0.9},
  "srs_cell": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [123, 230, 222], "stroke": [1, [255, 82, 197]], "aa": false},
  "srs_cell_90": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [123, 230, 222], "stroke": [1, [255, 82, 197]], "aa": false, "xscale": 0.9},
+ "boss_sub_plate": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [255, 255, 255], "stroke": [1, [255, 74, 189]], "clear": [255, 213, 148], "aa": false},
  "srs_cell_85": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [123, 230, 222], "stroke": [1, [255, 82, 197]], "aa": false, "xscale": 0.85},
  "ui_misc_plate": {"font": "sans-cond", "size": 12, "min_size": 12, "fill": [255, 255, 255], "stroke": [1, [255, 74, 189]], "aa": true, "clear": [255, 213, 148]},
  "ui_misc_big": {"font": "sans-cond-b", "size": 13, "min_size": 13, "fill": [255, 255, 255], "stroke": [1, [255, 74, 189]], "aa": true, "clear": [255, 213, 148]},

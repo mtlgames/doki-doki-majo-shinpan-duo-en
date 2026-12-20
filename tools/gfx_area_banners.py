@@ -18,9 +18,7 @@ def text_mask(a, rect):
     """Pixels of the original label: white, lavender stroke and its anti-aliased blends."""
     x, y, w, h = rect
     r, g, b = (a[..., i].astype(int) for i in range(3))
-    white = (r > 235) & (g > 235) & (b > 235)
-    lav = (b > 245) & (r > 110) & (r < 215) & (g > 90) & (g < 215) & (b - g > 25) & (b - r > 25)
-    m = white | lav
+    m = (b >= 240) & (r >= 110) & (g >= 90)  # white, lavender stroke and the shades between
     box = np.zeros_like(m)
     box[y:y + h, x:x + w] = True
     return m & box

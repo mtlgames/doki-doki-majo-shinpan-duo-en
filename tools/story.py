@@ -1,6 +1,6 @@
 """Story pass (phase 6): one review per chapter file through the review agent, fixes applied, verdicts for qa_gate.
 
-    python -X utf8 tools/story.py run PART.txt [PART.txt ...] [--spec antigravity:gemini-4-neon-high] [--jobs 4]
+    python -X utf8 tools/story.py run PART.txt [PART.txt ...] [--spec codex] [--jobs 4]
     python -X utf8 tools/story.py finish
 
 run: for each chapter file under work/qa/story/chapters (name or path): prompt = docs/story-reviewer-brief.md + the
@@ -109,7 +109,7 @@ def main(argv):
         return 2
     if argv[0] == "finish":
         return finish()
-    spec, jobs = "antigravity:gemini-4-neon-high", 4
+    spec, jobs = "codex", 4
     if "--spec" in argv:
         spec = argv[argv.index("--spec") + 1]
     if "--jobs" in argv:

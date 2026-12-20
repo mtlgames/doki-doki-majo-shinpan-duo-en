@@ -15,8 +15,8 @@ TalkBg_01_00_s.png	24,71,208,37	Class 2-A Hallway	room_banners	26,73,203,34
 TalkBg_01_01_s.png	24,71,208,37	Class 2-B Hallway	room_banners	28,73,200,34
 TalkBg_01_02_s.png	24,71,208,37	Class 3-A Hallway	room_banners	26,73,204,34
 TalkBg_01_06_s.png	24,71,208,37	Student Council Hallway	room_banners	28,73,200,34
-TalkBg_01_13_s.png	24,71,208,37	Girls' Changing Room Hallway	room_banners	14,70,228,37
-TalkBg_02_01_s.png	36,73,184,54	School{nl}Entrance	room_banners_2	50,73,156,56
+TalkBg_01_13_s.png	24,71,208,37	Girls' Changing Room Hallway	room_banners	14,73,228,34
+TalkBg_02_01_s.png	36,78,184,58	School{nl}Entrance	room_banners_2	47,73,161,67
 TalkBg_02_02_s.png	36,71,184,37	Shoe Lockers	room_banners	84,73,87,34
 TalkBg_02_04_s.png	24,71,208,37	Connecting Corridor	room_banners	72,73,112,34
 TalkBg_02_05_s.png	36,71,184,37	Corridor Benches	room_banners	31,73,194,34
@@ -31,22 +31,22 @@ TalkBg_02_14_s.png	36,71,184,37	Courtyard	room_banners	99,73,59,34
 TalkBg_02_15_s.png	36,71,184,37	Cafeteria	room_banners	97,73,62,34
 TalkBg_02_18_s.png	36,71,184,37	School Store	room_banners	84,73,88,34
 TalkBg_03_00_s.png	24,71,208,37	Old Building Exterior	room_banners	55,73,147,34
-TalkBg_03_01_s.png	36,73,184,54	Old Building{nl}Entrance	room_banners_2	50,73,156,56
+TalkBg_03_01_s.png	36,78,184,58	Old Building{nl}Entrance	room_banners_2	47,73,161,67
 TalkBg_03_02_s.png	36,71,184,37	Old Building 1F	room_banners	59,73,138,34
-TalkBg_03_03_s.png	36,73,184,54	Old Building 1F{nl}Hallway	room_banners_2	59,73,138,56
+TalkBg_03_03_s.png	36,78,184,58	Old Building 1F{nl}Hallway	room_banners_2	59,73,138,68
 TalkBg_03_04_s.png	36,71,184,37	Old Building 2F	room_banners	57,73,142,34
-TalkBg_03_06_s.png	36,73,184,54	Old Building 2F{nl}Magic Control Room	room_banners_2	56,70,145,59
-TalkBg_03_07_s.png	36,73,184,54	Old Building 1F{nl}Secret Passage	room_banners_2	59,73,138,56
-TalkBg_03_08_s.png	36,73,184,54	Old Building 1F{nl}Archive	room_banners_2	59,73,138,56
-TalkBg_03_09_s.png	36,73,184,54	Old Building{nl}Basement Passage	room_banners_2	70,73,117,56
-TalkBg_03_10_s.png	36,73,184,54	Old Building Basement{nl}Chamber of Awe	room_banners_2	55,73,146,56
-TalkBg_03_12_s.png	36,73,184,54	Old Building Basement{nl}Chamber of Admiration	room_banners_2	55,73,146,56
-TalkBg_03_13_s.png	36,73,184,54	Old Building Basement{nl}Chamber of the Split Sky	room_banners_2	55,73,146,56
-TalkBg_03_14_s.png	36,73,184,54	Old Building Basement{nl}Flame Serpent Path	room_banners_2	55,73,146,56
-TalkBg_03_15_s.png	36,73,184,54	Old Building Basement{nl}Flame Serpent Path	room_banners_2	55,73,146,56
-TalkBg_03_16_s.png	36,73,184,54	Old Building Basement{nl}Chamber of Fiction	room_banners_2	55,73,146,56
-TalkBg_03_17_s.png	36,73,184,54	Old Building Basement{nl}Chamber of Flux	room_banners_2	55,73,146,56
-TalkBg_03_18_s.png	36,73,184,54	Old Building Basement{nl}Chamber of the Far Shore	room_banners_2	55,73,146,56
+TalkBg_03_06_s.png	36,78,184,58	Old Building 2F{nl}Magic Control Room	room_banners_2	55,70,146,71
+TalkBg_03_07_s.png	36,78,184,58	Old Building 1F{nl}Secret Passage	room_banners_2	59,73,138,68
+TalkBg_03_08_s.png	36,78,184,58	Old Building 1F{nl}Archive	room_banners_2	59,73,138,66
+TalkBg_03_09_s.png	36,78,184,58	Old Building{nl}Basement Passage	room_banners_2	69,73,118,66
+TalkBg_03_10_s.png	36,78,184,58	Old Building Basement{nl}Chamber of Awe	room_banners_2	55,73,146,66
+TalkBg_03_12_s.png	36,78,184,58	Old Building Basement{nl}Chamber of Admiration	room_banners_2	55,73,146,66
+TalkBg_03_13_s.png	36,78,184,58	Old Building Basement{nl}Chamber of the Split Sky	room_banners_2	55,73,146,66
+TalkBg_03_14_s.png	36,78,184,58	Old Building Basement{nl}Flame Serpent Path	room_banners_2	55,73,146,66
+TalkBg_03_15_s.png	36,78,184,58	Old Building Basement{nl}Flame Serpent Path	room_banners_2	55,73,146,66
+TalkBg_03_16_s.png	36,78,184,58	Old Building Basement{nl}Chamber of Fiction	room_banners_2	55,73,146,66
+TalkBg_03_17_s.png	36,78,184,58	Old Building Basement{nl}Chamber of Flux	room_banners_2	55,73,146,66
+TalkBg_03_18_s.png	36,78,184,58	Old Building Basement{nl}Chamber of the Far Shore	room_banners_2	55,73,146,66
 TalkBg_03_19_s.png	24,71,208,37	Path to God's Chamber	room_banners	42,73,172,34
 TalkBg_03_20_s.png	24,71,208,37	Path to God's Chamber	room_banners	42,73,172,34
 TalkBg_03_21_s.png	36,71,184,37	God's Chamber	room_banners	84,73,88,34
@@ -54,12 +54,12 @@ TalkBg_04_00_s.png	36,71,184,37	Akuji's House	room_banners	58,73,141,34
 TalkBg_04_01_s.png	36,71,184,37	Cafe Patata	room_banners	43,73,169,34
 TalkBg_04_02_s.png	36,71,184,37	School Route	room_banners	83,73,90,34
 TalkBg_04_03_s.png	36,71,184,37	Shopping District	room_banners	84,73,89,34
-TalkBg_04_04_s.png	24,71,208,37	Cos Shoment	room_banners	24,70,208,52
-TalkBg_04_05_s.png	36,73,184,54	ComiCosPa Venue{nl}Entrance	room_banners_2	45,73,167,56
-TalkBg_04_06_s.png	36,73,184,54	ComiCosPa Venue{nl}Event Stage	room_banners_2	20,73,216,56
+TalkBg_04_04_s.png	24,71,208,37	CosShop Memento	room_banners	24,73,208,34
+TalkBg_04_05_s.png	36,78,184,58	ComiCosPa Venue{nl}Entrance	room_banners_2	45,73,167,67
+TalkBg_04_06_s.png	36,78,184,58	ComiCosPa Venue{nl}Event Stage	room_banners_2	20,73,216,67
 TalkBg_04_07_s.png	36,71,184,37	Park	room_banners	97,73,62,33
 TalkBg_04_08_s.png	24,71,208,37	Outside Cafe Patata	room_banners	29,73,198,34
-TalkBg_04_09_s.png	36,73,184,54	ComiCosPa Venue{nl}Event Stage	room_banners_2	20,73,216,56
+TalkBg_04_09_s.png	36,78,184,58	ComiCosPa Venue{nl}Event Stage	room_banners_2	20,73,216,67
 TalkBg_10_00_s.png	36,71,184,37	Main Building 2F	room_banners	43,73,171,34
 TalkBg_10_01_s.png	36,71,184,37	Main Building 3F	room_banners	42,73,172,34
 TalkBg_10_02_s.png	36,71,184,37	Main Building 4F	room_banners	42,73,172,34

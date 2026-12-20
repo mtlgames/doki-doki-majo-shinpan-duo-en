@@ -1,0 +1,10 @@
+# png	rect x,y,w,h	English	style (boss_sub: name plates; the hint bubbles are drawn by tools/gfx_boss_sub.py)
+Interface_04_00_s_c24.png	0,4,94,15	Akuji Nishimura	boss_sub_plate
+Interface_04_00_s_c25.png	0,4,94,15	Demon Kuro	boss_sub_plate
+Interface_04_00_s_c26.png	0,4,94,15	Kureha Haori	boss_sub_plate
+Interface_04_00_s_c27.png	0,4,94,15	Sophy Hiro	boss_sub_plate
+Interface_04_00_s_c28.png	0,4,94,15	Kamome Tomozato	boss_sub_plate
+Interface_04_00_s_c29.png	0,4,94,15	Nagi & Nami Futaba	boss_sub_plate
+Interface_04_00_s_c30.png	0,4,94,15	Rekka Nagisa	boss_sub_plate
+Interface_04_00_s_c31.png	0,4,94,15	Neon Rizumi	boss_sub_plate
+Interface_04_00_s_c32.png	0,4,94,15	Himeki Sakura	boss_sub_plate

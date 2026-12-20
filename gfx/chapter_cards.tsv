@@ -17,7 +17,7 @@ ChapterTitleObject_01_03_c02.png	0,0,232,88	A Budding Twin{nl}Witch Uproar	chapt
 ChapterTitleObject_01_03_c03.png	0,0,232,88	-	mask:ChapterTitleObject_01_03_c02.png:255,255,255
 ChapterTitleObject_01_04_c00.png	0,0,112,40	Chapter 5	chapter_cards_num
 ChapterTitleObject_01_04_c01.png	0,0,112,40	-	mask:ChapterTitleObject_01_04_c00.png:255,255,255
-ChapterTitleObject_01_04_c02.png	0,0,232,88	The Witch Warrior{nl}of the Red Night	chapter_cards_title
+ChapterTitleObject_01_04_c02.png	0,0,232,88	The Witch Swordswoman{nl}of the Red Night	chapter_cards_title
 ChapterTitleObject_01_04_c03.png	0,0,232,88	-	mask:ChapterTitleObject_01_04_c02.png:255,255,255
 ChapterTitleObject_01_05_c00.png	0,0,112,40	Chapter 6	chapter_cards_num
 ChapterTitleObject_01_05_c01.png	0,0,112,40	-	mask:ChapterTitleObject_01_05_c00.png:255,255,255
