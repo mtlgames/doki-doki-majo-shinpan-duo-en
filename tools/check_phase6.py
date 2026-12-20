@@ -1,7 +1,9 @@
 """Phase 6 (Translate) done-when, one command (exit 0 only when all hold):
 
-1. `tools/batches.py lint`: every JP entry has English that passes every check (or a script/keep_jp.txt reason).
-2. Story pass: `qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts` (every chapter ok/fixed, current).
+1. `tools/batches.py lint`: every JP entry has English that passes every check (or a script/keep_jp.txt reason),
+   D12 repeats match; `batches.py final`: every batch's shipped English passes the per-batch check.
+2. Story pass: `qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts` (every chapter has a clean
+   review of its current text: `tools/story.py finish` writes verdicts only for those).
 3. Reviewer pass: every batch in work/tl has a review report work/review/<pairs>.txt.verdict with no open
    Critical/Important (file holds the line `OPEN 0`).
 4. Graphics: docs/graphics-rows.tsv lists every survey row of docs/re/graphics.md with status `redrawn` or `kept`.
@@ -26,6 +28,8 @@ def main():
     failed = []
     if run(["tools/batches.py", "lint"]):
         failed.append("batches.py lint")
+    if run(["tools/batches.py", "final"]):
+        failed.append("batches.py final (each batch's shipped English, checked per batch)")
     manifest = ROOT / "work/qa/story/manifest.tsv"
     if not manifest.exists() or run([Path(SKILL) / "scripts/qa_gate.py", "check", manifest, ROOT / "work/qa/story/verdicts"]):
         failed.append("story pass (qa_gate.py check work/qa/story)")

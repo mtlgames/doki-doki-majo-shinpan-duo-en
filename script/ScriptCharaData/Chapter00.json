@@ -14160,7 +14160,7 @@
   "len": 76,
   "kind": "msg",
   "jp": "こちらのアイコンでは、{nl}シモベ様のシモベ様自身の息を{nl}吹きかけることにより、",
-  "en": "With this icon, Servant-sama,{nl}and a puff of Servant-sama's{nl}very own breath,",
+  "en": "With this icon and a puff of breath{nl}from Servant-sama's very own{nl}Servant-sama,",
   "max": 210,
   "box": "script_msg",
   "speaker": "悪魔クロ",

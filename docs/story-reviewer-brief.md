@@ -17,6 +17,10 @@ Read-only: no edits, no git, no subagents. Return the report as your final messa
   register, how they address others. Name the line where a voice drifts or goes neutral.
 - Emotion: anger, fear, grief and comedy beats are as strong as the Japanese; a running gag keeps its punchline.
 - Accuracy only where a line breaks one of the above; single-line accuracy was reviewed already.
+- The speaker column is the nameplate the game itself shows (a chara id in the script). A few original lines carry
+  the wrong nameplate (Kuro's words under Akuji's plate in Chapter04/24/01_1_000.dat:0D5E; Akuji's question under
+  Sophy's in Chapter05/02_14/00_003.dat:0194). That is the original game's bug: translate what the Japanese says,
+  don't move text between boxes or rewrite a line to fit the wrong plate, and don't report these as issues.
 
 ## Report
 ### Issues

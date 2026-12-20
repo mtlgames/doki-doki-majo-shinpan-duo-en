@@ -11,6 +11,9 @@
                                                           pairs file. Each fixed line's D12 copies (same JP, box,
                                                           speaker) still holding its old English get the fix too, and
                                                           copies that already differ are listed; --only: no copies
+    python -X utf8 tools/batches.py final [--out work/tl/final]   each batch's shipped English (from script/) as
+                                                          bNNN.out.tsv, checked like `check bNNN`; the translators'
+                                                          bNNN.out.tsv stay untouched as the review inputs
     python -X utf8 tools/batches.py repeats               D12 repeats whose copies differ (check and lint fail on them;
                                                           a context-bound copy goes in script/repeat_keep.txt "id reason")
     python -X utf8 tools/batches.py lint                  whole script: check, and every JP line has English or a
@@ -656,6 +659,21 @@ def check_all(entries, terms, strict):
     return 1 if bad else 0
 
 
+def final(out):
+    """bNNN.out.tsv per batch from the merged script (out/), every batch checked as `check bNNN` would: the
+    translators' work/tl/bNNN.out.tsv stay as the review inputs they were, and these show the English that ships."""
+    entries, terms_ = index(), glossary()
+    out.mkdir(parents=True, exist_ok=True)
+    bad = []
+    for p in existing():
+        rows = [(r[0], entries[r[0]].get("en", "")) for r in read_tsv(p) if r[0] in entries]
+        (out / f"{p.stem}.out.tsv").write_text("".join(f"{i}\t{e}\n" for i, e in rows), encoding="utf-8", newline="\n")
+        bad += [f"{p.stem}: {i}: {pr}: {en!r}" for i, en in rows for pr in problems(entries[i], en, terms_)]
+        bad += [f"{p.stem}: {b}" for b in group_problems(rows, entries)]
+    print(f"{len(existing())} final batch outputs in {out}, {len(bad)} problems" + "".join(f"\n  {b}" for b in bad[:100]))
+    return 1 if bad else 0
+
+
 def overflow(path, rows, entries):
     """id, limit, problem, JP, English for each line over its box: the fit agent's whole input, nothing that fits."""
     out = [f"{i}\t{limit_label(entries[i])}\t{'; '.join(w)}\t{entries[i]['jp']}\t{en}" for i, en in rows
@@ -792,6 +810,8 @@ def main(argv):
         return terms()
     if cmd == "propagate":
         return propagate()
+    if cmd == "final":
+        return final(ROOT / opt(args, "--out", "work/tl/final"))
     if cmd == "repeats":
         bad = repeat_problems(index())
         print(f"{len(bad)} repeats differ" + "".join(f"\n{b}" for b in bad))

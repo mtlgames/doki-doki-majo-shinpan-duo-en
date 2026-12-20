@@ -25578,7 +25578,7 @@
   "len": 46,
   "kind": "msg",
   "jp": "に、西村さん？{nl}無言で近づかれるとちょっと…。",
-  "en": "N-Nishimura-san?{nl}Say something... Y-You're so close...",
+  "en": "N-Nishimura-san?{nl}P-Please say something...{nl}You're getting so close...",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",
