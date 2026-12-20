@@ -40751,11 +40751,11 @@
   "len": 8,
   "kind": "msg",
   "jp": "グホァ。",
-  "en": "",
+  "en": "Gwaugh.",
   "max": 210,
   "box": "script_msg",
   "speaker": "○Ｂ",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 49,
   "face": -1

@@ -16682,11 +16682,11 @@
   "len": 12,
   "kind": "msg",
   "jp": "知らねぇよ！",
-  "en": "",
+  "en": "How should I know!",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 1,
   "face": -1

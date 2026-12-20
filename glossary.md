@@ -160,6 +160,13 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 万年桜 | eternal sakura | | | |
 | 風船おばさん | Balloon Lady | | | |
 | お悩みスクランボー | Trouble Scrambooo | | radio show; DJs ○Ａ/○Ｂ -> ○A/○B | |
+| 魔女界 | Witch World | | | |
+| エンゼルカメラ | Angel Camera | | | |
+| デビルカメラ | Devil Camera | | | |
+| ヒンズーロープ | Hindu Rope | | | |
+| オヤジ天使 | Old-Man Angel / geezer angel | | Lulu (as an insult) | |
+| 火炎龍 | Flame Dragon | | Ninja Combat pose | |
+| えびぞりアタック | Back-Arch Attack | | Joe's move | |
 
 ## Not enforced (common words; use these forms where they are names or nameplates)
 - Nameplates: おっちゃん Old Man, おばちゃん Old Lady, 店員 Clerk, 声 Voice, みんな Everyone, 男子生徒 Male Student, 女子生徒 Female Student.
@@ -173,4 +180,5 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 - b049 取る / 調べる (tutorial command words) -> Take / Examine; 【調べる】 -> [Examine].
 - b061-b080 names (enforce if they recur): 鬼河原 Onigawara (Kureha's servant), ジョニ吉 Johnnykichi, ボロ剣 Junk Sword, インディコ・ショーン Indico Shawn, ホールキン Hollkin, カバ太郎君 Kabataro-kun (M Mask's mistake), ショーユおばさん Auntie Soy Sauce, 名探偵コロムズ Great detective Koronlock, 大樹様 Great Tree-sama (Sophy's sakura), ほげ族/もげ族 Hoge/Moge tribe.
 - 旧校舎 -> old school building (also "old building" in b001-b048); 教頭 -> vice principal; 善人/超善人 (Akuji's fear) -> saint / super-saint; ルルちん/クロちん (Maria) -> Lulu-chin / Kuro-chin.
+- b081-b096: ころんちん (Maria) Koron-chin; マユゲ / マユ娘 (Lulu's names for Kureha) Eyebrows / Eyebrow Girl; ムサシ (Ninja Combat) Musashi; まかせてちょうだい！ (Joe's catchphrase) Leave it to me!; ござる (as a word) forsooth; アイラ・メバ Aira Meba; エグザメンの玉 Examen ball.
 - 玉 (Kuro's lost item) -> ball; 珠 (the gargoyle's) -> orb. 怨みメモ -> grudge notebook. マジョノカクリツ (Marlowe) -> WITCH PROBABILITY.

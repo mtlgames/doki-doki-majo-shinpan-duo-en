@@ -40,6 +40,8 @@ Read files over ~4 KB in parts (Read with offset/limit); a whole read of a big f
 ## Validate
 Run `python -X utf8 tools/batches.py check <batch>` from the repo root and fix every reported id until it prints OK.
 Run python with `-X utf8`.
+Your file tools strip trailing spaces; where `check` wants trailing blanks (a Japanese line ending in spaces), pad
+those lines with a tiny one-off script in your scratchpad as the last step.
 
 ## Style
 - Faithful: keep the information and order of ideas; adapt idiom, not meaning; add nothing, skip nothing. Adapt
