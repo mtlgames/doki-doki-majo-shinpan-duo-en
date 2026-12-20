@@ -6,7 +6,8 @@ Skill: translate-retro-game; `python tools/skill.py` prints its folder. Read its
 - Build:    `python -X utf8 build.py`        -> build/majo_duo_en.nds (checks the dump against `rom.sha1` first; written in phase 3)
 - Check:    `python -X utf8 tools/check.py`  (tests + lint; the pre-commit hook runs this)
 - Smoke:    `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/majo_duo_en.nds --out work/qa/smoke --route tools/routes/boot.txt --smoke`
-- Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/majo_duo_en.nds --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 900 --sheet` (scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
+- Warp:     `python -X utf8 "$(python tools/skill.py)/scripts/emu.py" build/majo_duo_en.nds --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 1050 --sheet` (scenes: `tools/debug/scenes.tsv`; never ask the user to play to a scene)
+- Debug:    `python -X utf8 tools/debug/check_debug.py` (regenerates all 40 states via `scene_states.py regen`, verifies edited saves via `tools/debug/save.py`, and runs the string viewer `tools/debug/viewer.py`)
 - Release:  `python -X utf8 tools/release.py --version X.Y` (xdelta patch + verify; never publish without the user)
 - Clean:    `python -X utf8 tools/clean.py` (lists rebuildable/downloadable files; `--yes` deletes)
 

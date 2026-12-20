@@ -1,0 +1,53 @@
+# Doki Doki Majo Shinpan! 2 Duo (NDS, YUOJ) debug-tool scene list
+# Format: scene<TAB>addr=val[<TAB>frames]
+# 0x0212C6B4 = current_proc_id (0x00..0x1D)
+
+# Title & System Menus
+title	0x0212C6B4=0x03	900
+option	0x0212C6B4=0x1D	900
+option_sound	0x0212C6B4=0x1D	1000
+title_load	0x0212C6B4=0x0C	900
+save_menu	0x0212C6B4=0x09	900
+load_menu	0x0212C6B4=0x0B	900
+ch_end_save	0x0212C6B4=0x0A	900
+clear_save	0x0212C6B4=0x16	900
+
+# Prologue & Chapter Title Cards (all 8 chapters, framed when card text is visible)
+prologue	0x0212C6B4=0x0D	1050
+ch1_card	0x0212C6B4=0x0E	1320
+ch2_card	0x0212C6B4=0x0E	1320
+ch3_card	0x0212C6B4=0x0E	1320
+ch4_card	0x0212C6B4=0x0E	1320
+ch5_card	0x0212C6B4=0x0E	1320
+ch6_card	0x0212C6B4=0x0E	1320
+ch7_card	0x0212C6B4=0x0E	1320
+ch8_card	0x0212C6B4=0x0E	1320
+
+# Adventure Dialogue, Choice Box, Backlog, Room Search, Area Map, Menus & Items
+adv_talk	0x0212C6B4=0x04	1050
+adv_choice	0x0212C6B4=0x04	960
+adv_backlog	0x0212C6B4=0x04	1150
+adv_search	0x0212C6B4=0x04	1050
+adv_map	0x0212C6B4=0x05	1050
+adv_menu	0x0212C6B4=0x05	1050
+adv_item	0x0212C6B4=0x05	1100
+adv_move	0x0212C6B4=0x06	1050
+
+# Core Gameplay Modes
+witch_check	0x0212C6B4=0x17	1050
+trial	0x0212C6B4=0x08	1050
+trial_select	0x0212C6B4=0x10	1050
+boss	0x0212C6B4=0x07	1050
+
+# Extras, Gallery, Survival, Free Modes, Game Over, Credits
+extra_mode	0x0212C6B4=0x12	1050
+extra_entry	0x0212C6B4=0x04	1150
+gallery	0x0212C6B4=0x18	1050
+gallery_entry	0x0212C6B4=0x18	1100
+free_trial	0x0212C6B4=0x19	1050
+free_battle	0x0212C6B4=0x1A	1050
+survival_mode	0x0212C6B4=0x13	1050
+survival_rank	0x0212C6B4=0x11	1050
+survival_titles	0x0212C6B4=0x11	1050
+gameover	0x0212C6B4=0x0F	1050
+credits	0x0212C6B4=0x15	1200
