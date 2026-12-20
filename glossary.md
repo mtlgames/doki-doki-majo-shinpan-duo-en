@@ -167,6 +167,15 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | オヤジ天使 | Old-Man Angel / geezer angel | | Lulu (as an insult) | |
 | 火炎龍 | Flame Dragon | | Ninja Combat pose | |
 | えびぞりアタック | Back-Arch Attack | | Joe's move | |
+| 帰宅部 | Go-Home Club | | | |
+| ニョロニョロ大作戦 | Operation Wiggle-Wiggle | | | |
+| コスショメメント | CosShop Memento | | メメント alone: Memento | |
+| クマ太郎 | Kumataro | | Ayame's plush | |
+| マンドラゴラ | Mandragora | | | |
+| ジャスティスマスク | Justice Mask | | Ｊマスク J-Mask | |
+| ゴールドマン商会 | Goldman Trading / Goldman | | ＧＭ商会会長 GM President | |
+| クロハウス | Kuro House | | | |
+| 劇崩脚 | Wrecking Leg Kick | | Akuji's kick | |
 
 ## Not enforced (common words; use these forms where they are names or nameplates)
 - Nameplates: おっちゃん Old Man, おばちゃん Old Lady, 店員 Clerk, 声 Voice, みんな Everyone, 男子生徒 Male Student, 女子生徒 Female Student.

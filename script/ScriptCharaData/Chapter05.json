@@ -9808,11 +9808,11 @@
   "len": 22,
   "kind": "msg",
   "jp": "はいはい、わかったよ。",
-  "en": "",
+  "en": "Yeah, yeah, got it.",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 1,
   "face": -1

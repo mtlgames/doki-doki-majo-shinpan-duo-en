@@ -4299,11 +4299,11 @@
   "len": 42,
   "kind": "msg",
   "jp": "じゃあまたね～！{nl}みぅがお送りしました～！",
-  "en": "",
+  "en": "See you next time~!{nl}This has been Miu~!",
   "max": 210,
   "box": "script_msg",
   "speaker": "みぅ",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 72,
   "face": -1
