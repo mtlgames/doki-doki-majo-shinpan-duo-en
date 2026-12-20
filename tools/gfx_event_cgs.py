@@ -131,21 +131,88 @@ def paste_layer(img, lay, cx, cy, rot=0.0):
 
 
 # ---------------------------------------------------------------- per image
+def fill_rows(img, box):
+    """Rebuild a smooth scanline background: each row of box is a linear blend of the pixels just outside it."""
+    x0, y0, x1, y1 = box
+    a = np.array(img.convert("RGBA")).astype(float)
+    for y in range(y0, y1):
+        l = a[y, x0 - 3:x0, :3].mean(axis=0)
+        r = a[y, x1:x1 + 3, :3].mean(axis=0)
+        t = (np.arange(x0, x1) - x0 + 0.5) / (x1 - x0)
+        a[y, x0:x1, :3] = l[None] * (1 - t[:, None]) + r[None] * t[:, None]
+    img.paste(Image.fromarray(a.astype(np.uint8)), (0, 0))
+
+
+def logo_text(img, text, box, shear=0.28, ext=4, font="sans-b"):
+    """English TV-show logo line in the style of the original: italic red letters (orange top, dark red base),
+    white outline with a grey lower edge, blue extrusion dropping below. box = (x0, y0, x1, y1) of the letter fill."""
+    from PIL import ImageDraw, ImageFont
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    f = ImageFont.truetype(gfx.font_path(font), 100)
+    bb = f.getbbox(text)
+    m = Image.new("L", (bb[2] - bb[0] + 4, bb[3] - bb[1] + 4), 0)
+    ImageDraw.Draw(m).text((2 - bb[0], 2 - bb[1]), text, font=f, fill=255)
+    # shear to italic, then fit to the box
+    sw = int(m.width + shear * m.height)
+    m = m.transform((sw, m.height), Image.AFFINE, (1, shear, -shear * m.height, 0, 1, 0), Image.BICUBIC)
+    m = m.crop(m.getbbox()).resize((w, h), Image.LANCZOS)
+    g = np.array(m) > 110
+    pad = 8
+    G = np.zeros((h + 2 * pad + ext, w + 2 * pad), bool)
+    G[pad:pad + h, pad:pad + w] = g
+    ring = grow(G, 2)
+    ringlow = np.zeros_like(ring)
+    ringlow[1:] = ring[:-1]
+    ex = np.zeros_like(ring)
+    for k in range(1, ext + 1):
+        ex[k:] |= ring[:-k]
+    out = np.zeros(G.shape + (4,), np.uint8)
+    out[ex] = (49, 74, 197, 255)
+    out[ex & ~np.roll(ex, 1, 0)] = (24, 106, 230, 255)
+    out[ring] = (255, 255, 255, 255)
+    out[ring & ~G & ~np.roll(ring, -1, 0)] = (148, 148, 148, 255)
+    ys = np.arange(G.shape[0])[:, None] - pad
+    fillc = np.where(ys < h * 0.33, 255, np.where(ys < h * 0.72, 230, 205))
+    cols = np.zeros(G.shape + (3,), np.uint8)
+    cols[..., 0] = fillc
+    cols[..., 1] = np.where(ys < h * 0.33, 90, np.where(ys < h * 0.72, 8, 8))
+    cols[..., 2] = np.where(ys < h * 0.33, 32, 0)
+    out[G, :3] = cols[G]
+    out[G, 3] = 255
+    img.alpha_composite(Image.fromarray(out), (x0 - pad, y0 - pad))
+
+
 def do_53():
-    """Ninja Combat TV intro: only the small gold banner above the logo is Japanese (the katakana logo stays)."""
+    """Ninja Combat TV intro: gold banner and the katakana logo redrawn in English."""
     img = load("53")
     erase(img, (113, 101, 168, 106), lambda r, g, b: (r > 190) & (g > 150) & (b < 60), dil=1, radius=2)
     paste_layer(img, tiny_layer(["NINJA WARS"], (246, 189, 0)), 141, 103.5)
+    # katakana logo: red fill, white/grey outline, blue extrusion (the character art behind is blue too, so
+    # the mask is the logo's own red/white/grey inside a box and the new, larger lettering covers the rest)
+    erase(img, (80, 108, 196, 170),
+          lambda r, g, b: ((r > 170) & (g < 110) & (b < 90)) | ((abs(r - g) < 14) & (abs(g - b) < 14) & (r > 120)),
+          dil=1, radius=3)
+    # small Latin "NINJA COMBAT" line under the logo is now a duplicate: inpaint its grey/white/dark ink
+    erase(img, (82, 169, 192, 181),
+          lambda r, g, b: ((abs(r - g) < 22) & (abs(g - b) < 22) & (r > 110)) | ((r < 70) & (g < 70) & (b < 90)),
+          dil=1, radius=3)
+    logo_text(img, "NINJA", (112, 110, 176, 134), ext=3)
+    logo_text(img, "COMBAT", (86, 138, 194, 163), ext=4)
     save(img, "53")
 
 
 def do_54():
-    """Ninja Combat TV title card: banner and the sign-off line."""
+    """Ninja Combat TV title card: banner, English logo and the sign-off line."""
     img = load("54")
     img.paste(img.crop((88, 13, 176, 24)), (88, 27))   # clean blue from above (same scanline parity)
+    fill_rows(img, (42, 39, 222, 142))
+    logo_text(img, "NINJA", (78, 44, 170, 80), ext=5)
+    logo_text(img, "COMBAT", (56, 86, 206, 124), ext=6)
     st = {"font": "sans-cond-b", "size": 11, "min_size": 8, "fill": [255, 214, 70], "aa": True}
     letter(img, "WORLD NINJA WARS", st, 92, 26, 80, 12)
-    erase(img, (46, 161, 222, 178), lambda r, g, b: (r > 150) & (g > 200), dil=1, radius=2)
+    fill_rows(img, (44, 142, 220, 156))                 # drop the small Latin NINJA COMBAT line: the logo says it now
+    fill_rows(img, (44, 160, 224, 179))
     st = {"font": "sans", "size": 11, "min_size": 8, "fill": [215, 236, 250], "aa": True}
     letter(img, "See you next week, de gozaru!", st, 46, 161, 176, 16)
     save(img, "54")

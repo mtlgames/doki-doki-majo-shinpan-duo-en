@@ -996,11 +996,11 @@
   "len": 24,
   "kind": "arm9",
   "jp": "Ｚｚｚ…Ｚｚｚ…………。",
-  "en": "",
+  "en": "Zzz... Zzz............",
   "max": 146,
   "box": "arm9_bubble",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "va": 34705104
  },

@@ -1,0 +1,20 @@
+# D12 repeats whose context needs its own English: id reason (tools/batches.py repeats skips them)
+Script/ScriptSceneData/Chapter01/02_18/00_006.dat:0220:msg D12 review g86: Chapter 1 refers to a friend of unspecified gender, Chapter 6 to a younger twin brother.
+Script/ScriptSceneData/Chapter01/02_18/01_006.dat:0220:msg D12 review g86: Chapter 1 refers to a friend of unspecified gender, Chapter 6 to a younger twin brother.
+Script/ScriptSceneData/Chapter06/02_18/01_006.dat:01B3:msg D12 review g86: Chapter 1 refers to a friend of unspecified gender, Chapter 6 to a younger twin brother.
+Script/ScriptSceneData/Chapter02/04_02/00_005.dat:07C1:msg D12 review g116: Akuji reacts to the dishes turning away in one scene and Kureha talking about food in the other.
+Script/Logue/Chapter06/00_0_000.dat:208C:msg D12 review g116: Akuji reacts to the dishes turning away in one scene and Kureha talking about food in the other.
+Script/ScriptCharaData/Chapter04/00/14_3_000.dat:0594:msg D12 review g129: Akuji is worried about Koron's collapse in one scene and embarrassed by Nami's praise in the other.
+Script/ScriptCharaData/Chapter05/24/03_1_000.dat:08B3:msg D12 review g129: Akuji is worried about Koron's collapse in one scene and embarrassed by Nami's praise in the other.
+Script/Logue/Chapter07/10_0_000.dat:0D22:msg D12 review g133: Himeki leaves in the first scene and Akuji leaves in the second.
+Script/Logue/Chapter07/10_0_000.dat:27DF:msg D12 review g133: Himeki leaves in the first scene and Akuji leaves in the second.
+Script/Trial/PackScript00.dat:8A52:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.
+Script/Trial/PackScript01.dat:7561:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.
+Script/Trial/PackScript02.dat:5BCC:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.
+Script/Trial/PackScript04.dat:6127:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.
+Script/Trial/PackScript05.dat:5EC9:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.
+Script/Trial/PackScript06.dat:6F14:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.
+Script/Trial/PackScript07.dat:61D6:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.
+Script/Trial/PackScript08.dat:83A9:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.
+Script/Trial/PackScript09.dat:3CE0:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.
+Script/Trial/PackScript03.dat:6656:msg D12 review g136: PackScript03 features Nagi, who takes he/him pronouns. The other nine use she/her.

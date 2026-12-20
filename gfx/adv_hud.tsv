@@ -31,5 +31,5 @@ Interface_00_00_m.png	0,52,68,16	Items	adv_hud_plate
 Interface_00_00_m.png	0,76,68,16	Options	adv_hud_plate
 Interface_00_00_m.png	105,4,48,16	Morning	adv_hud_time
 Interface_00_00_m.png	105,28,48,16	Afternoon	adv_hud_time
-Interface_00_00_m.png	105,52,48,16	After School	adv_hud_time_s
+Interface_00_00_m.png	104,52,49,16	After School	adv_hud_time_s
 Interface_00_00_m.png	105,76,48,16	Midnight	adv_hud_time

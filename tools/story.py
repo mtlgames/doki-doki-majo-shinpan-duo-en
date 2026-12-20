@@ -1,17 +1,28 @@
 """Story pass (phase 6): one review per chapter file through the review agent, fixes applied, verdicts for qa_gate.
 
     python -X utf8 tools/story.py run PART.txt [PART.txt ...] [--spec codex] [--jobs 4]
-    python -X utf8 tools/story.py rescore     rewrite results from the existing reports (no agent run)
+    python -X utf8 tools/story.py run --stale [--spec codex] [--jobs 4]   every part without a clean review of its
+                                                                          current text
+    python -X utf8 tools/story.py status      each part: clean / stale / issue, against the current chapter files
     python -X utf8 tools/story.py finish
 
-run: for each chapter file under work/qa/story/chapters (name or path): prompt = docs/story-reviewer-brief.md + the
-  file -> review_agent.py -> work/qa/story/reports/<part>.md. FIX lines (`FIX<TAB>id<TAB>English`) for Critical and
-  Important issues go through `batches.py fix`; Minor ones to docs/polish.md. Writes work/qa/story/results/<part>.tsv
-  (`<part><TAB>ok|fixed|issue<TAB>note`): ok = no Critical/Important, fixed = all of them fixed, issue = some open.
-finish: regenerates the chapter files (`batches.py chapters`), re-inits the qa_gate manifest, then copies every
-  result into work/qa/story/verdicts/story.tsv (written after init, so they are current). Run it once all parts
-  are reviewed; check_phase6.py then checks `qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts`.
+A verdict is bound to the text the reviewer read. run first regenerates the chapter files (`batches.py chapters`),
+then per part: prompt = docs/story-reviewer-brief.md + the file -> review_agent.py -> work/qa/story/reports/<part>.md,
+with the file's sha1 in work/qa/story/reports/<part>.input.sha1 (and the text in <part>.input.txt). FIX lines
+(`FIX<TAB>id<TAB>English`) for Critical and Important issues go through `batches.py fix` (D12 copies follow);
+Minor ones to docs/polish.md with the full id. work/qa/story/results/<part>.tsv:
+`<part><TAB>ok|fixed|issue|error<TAB>note<TAB>input sha1`:
+  ok     the review found no Critical/Important issue (and its Assessment says ok);
+  fixed  it found some and all got a FIX row that is now in script/ (the text changed: review it again);
+  issue  some stay open, or the Assessment says issue with no issue listed;
+  error  no report, or an issue line names no id (an unparsed section never passes as clean).
+A part is clean when its result is `ok` and its input sha1 is the current chapter file's: a fix anywhere (a D12 copy
+in another part too) makes the parts it touched stale. Repeat `run --stale` until none is left.
+finish: regenerates the chapters, re-inits the qa_gate manifest and writes work/qa/story/verdicts/story.tsv with a
+  verdict only for clean parts (written after init, so they are current). Exit 1 while any part is not clean;
+  check_phase6.py then checks `qa_gate.py check work/qa/story/manifest.tsv work/qa/story/verdicts`.
 """
+import hashlib
 import re
 import subprocess
 import sys
@@ -21,117 +32,197 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
 from skill import SKILL  # noqa: E402
-from review import issue_ids, section, unfixed  # noqa: E402
+from review import ID, issue_ids, same_id, section, unfixed, unparsed  # noqa: E402
 
 PY = [sys.executable, "-X", "utf8"]
 STORY = ROOT / "work/qa/story"
+CHAPTERS = STORY / "chapters"
+REPORTS = STORY / "reports"
+RESULTS = STORY / "results"
 FIX_NOTE = """
 
 ## Fix lines (required)
 After the report, for every Critical and Important issue give one line `FIX<TAB>id<TAB>full corrected English`
-(a real tab; keep every {nl} {c1} {c2} {var:...} code; lines of at most ~40 characters between {nl}, at most 3 lines;
-names exactly as glossary.md). Give FIX lines only for Critical/Important issues.
+(a real tab; the FULL id exactly as the chapter file prints it after `>>`; keep every {nl} {c1} {c2} {var:...} code;
+lines of at most ~40 characters between {nl}, at most 3 lines; names exactly as glossary.md). Give FIX lines only
+for Critical/Important issues. In the issue lists too, start each issue with one full id.
 """
+AGAIN_NOTE = """
+
+## This chapter was reviewed before
+Its earlier Critical/Important findings are fixed in the text you read. Judge the text as it is now, with the same
+definitions: Critical/Important only for what a player would notice (wrong meaning, speaker, name, gender,
+continuity, a lost beat or dead joke); wording preferences are Minor.
+"""
+
+
+def sha1(path):
+    return hashlib.sha1(path.read_bytes()).hexdigest()
 
 
 def part_path(p):
     p = Path(p)
-    return p if p.exists() else STORY / "chapters" / p.name
+    return p if p.exists() else CHAPTERS / p.name
+
+
+def chapter_ids(path):
+    return re.findall(r"^>> (\S+) \|", path.read_text(encoding="utf-8"), re.M)
+
+
+def resolve(short, ids):
+    """The chapter's full id for an issue's (possibly shortened) id; the short form when none or several match."""
+    hits = [i for i in ids if same_id(i, short)]
+    return hits[0] if len(hits) == 1 else short
+
+
+def chapters():
+    return subprocess.run(PY + ["tools/batches.py", "chapters"], cwd=ROOT, capture_output=True, text=True,
+                          encoding="utf-8").returncode
 
 
 def review_part(path, spec):
     name = path.stem
-    reports = STORY / "reports"
-    reports.mkdir(parents=True, exist_ok=True)
-    report = reports / f"{name}.md"
-    prompt = ((ROOT / "docs/story-reviewer-brief.md").read_text(encoding="utf-8") + FIX_NOTE +
-              f"\n\nChapter file: {path}\nAlso read: {ROOT / 'docs/synopsis.md'}, {ROOT / 'docs/style-reference.md'}, "
-              f"{ROOT / 'glossary.md'}\n")
-    (reports / f"{name}.prompt.md").write_text(prompt, encoding="utf-8")
+    REPORTS.mkdir(parents=True, exist_ok=True)
+    report = REPORTS / f"{name}.md"
+    again = report.exists()
+    text_in = path.read_bytes()
+    digest = hashlib.sha1(text_in).hexdigest()
+    (REPORTS / f"{name}.input.txt").write_bytes(text_in)
+    (REPORTS / f"{name}.input.sha1").write_text(digest + "\n", encoding="utf-8")
+    snap = REPORTS / f"{name}.input.txt"  # the reviewer reads the snapshot: other parts' fixes can't change it
+    prompt = ((ROOT / "docs/story-reviewer-brief.md").read_text(encoding="utf-8") + FIX_NOTE
+              + (AGAIN_NOTE if again else "")
+              + f"\n\nChapter file: {snap.as_posix()}\nAlso read: {(ROOT / 'docs/synopsis.md').as_posix()}, "
+              f"{(ROOT / 'docs/style-reference.md').as_posix()}, {(ROOT / 'glossary.md').as_posix()}\n")
+    (REPORTS / f"{name}.prompt.md").write_text(prompt, encoding="utf-8")
     r = subprocess.run(PY + [str(Path(SKILL) / "scripts/review_agent.py"), spec, "--out", str(report)],
                        input=prompt.encode("utf-8"), cwd=ROOT, capture_output=True)
     if r.returncode or not report.exists():
-        return name, "error", f"review_agent exit {r.returncode}"
-    text = report.read_text(encoding="utf-8")
-    serious = set(issue_ids(section(text, "Critical")) + issue_ids(section(text, "Important")))
-    fixes = [ln.split("\t", 2)[1:] for ln in text.splitlines() if ln.startswith("FIX\t") and ln.count("\t") >= 2]
-    fixed, failed = set(), set()
-    if fixes:
-        tsv = reports / f"{name}.fix.tsv"
-        tsv.write_text("".join(f"{i.strip()}\t{e.rstrip(chr(13) + chr(10))}\n" for i, e in fixes), encoding="utf-8", newline="\n")
+        return write_result(name, "error", f"review_agent exit {r.returncode}", digest)
+    return score(name, report.read_text(encoding="utf-8"), chapter_ids(snap), digest, apply=True)
+
+
+def score(name, text, ids, digest, apply=False):
+    serious_text = section(text, "Critical") + "\n" + section(text, "Important")
+    serious = {resolve(i, ids) for i in issue_ids(serious_text)}
+    bad_lines = unparsed(serious_text)
+    assessment = section(text, "Assessment").lower()
+    says_issue = bool(re.search(r"\bissue\b", assessment)) and not re.search(r"\bok\b", assessment.split("-")[0])
+    fixes = [(resolve(i.strip().strip("`"), ids), e.rstrip("\r\n")) for i, e in
+             (ln.split("\t", 2)[1:] for ln in text.splitlines() if ln.startswith("FIX\t") and ln.count("\t") >= 2)]
+    failed = set()
+    if apply and fixes:
+        tsv = REPORTS / f"{name}.fix.tsv"
+        tsv.write_text("".join(f"{i}\t{e}\n" for i, e in fixes), encoding="utf-8", newline="\n")
         r = subprocess.run(PY + ["tools/batches.py", "fix", str(tsv)], cwd=ROOT, capture_output=True, text=True,
                            encoding="utf-8")
+        (REPORTS / f"{name}.fix.log").write_text(r.stdout + r.stderr, encoding="utf-8")
         if r.returncode:
-            failed = {m.group(1) for m in re.finditer(
-                r"^\s+(\S+?\.dat:[0-9A-Fa-f]+:\w+|arm9\.bin:0x[0-9A-Fa-f]+):", r.stdout, re.M)}
-            good = [(i, e) for i, e in fixes if i.strip() not in failed]
-            if good and failed:
-                tsv.write_text("".join(f"{i.strip()}\t{e.rstrip(chr(13) + chr(10))}\n" for i, e in good), encoding="utf-8", newline="\n")
+            failed = {m.group(1) for m in re.finditer(rf"^\s+({ID}):", r.stdout, re.M)} or {i for i, _ in fixes}
+            good = [(i, e) for i, e in fixes if i not in failed]
+            if good:
+                tsv.write_text("".join(f"{i}\t{e}\n" for i, e in good), encoding="utf-8", newline="\n")
                 r = subprocess.run(PY + ["tools/batches.py", "fix", str(tsv)], cwd=ROOT, capture_output=True,
                                    text=True, encoding="utf-8")
-            if r.returncode:
-                failed |= {i.strip() for i, _ in fixes}
-        fixed = {i.strip() for i, _ in fixes} - failed
-    minors = section(text, "Minor")
+                if r.returncode:
+                    failed |= {i for i, _ in good}
+    if apply:
+        file_minors(name, section(text, "Minor"), ids)
+    import batches as B
+    idx = B.index()
+    fixed = {i for i, e in fixes if i not in failed and (idx.get(i) or {}).get("en") == e}
+    open_ = unfixed(serious, fixed)
+    note = f"{len(serious)} serious, {len(fixed)} fixed"
+    if bad_lines:
+        verdict, note = "error", note + f", {len(bad_lines)} issue lines without an id: {bad_lines[0][:80]!r}"
+    elif not serious and not says_issue:
+        verdict = "ok"
+    elif not serious:
+        verdict, note = "issue", note + ", Assessment says issue but no issue parsed"
+    else:
+        verdict = "fixed" if not open_ else "issue"
+        if open_:
+            note += f", open: {' '.join(sorted(open_))}"
+    return write_result(name, verdict, note, digest)
+
+
+def file_minors(name, text, ids):
+    """Minor issues -> docs/polish.md as `- [ ] <full id> - note (story <part>)`; shortened ids are resolved
+    against the chapter, so no note is dropped for a missing kind or path."""
     with open(ROOT / "docs/polish.md", "a", encoding="utf-8", newline="\n") as f:
-        for ln in minors.splitlines():
-            ln = ln.strip().lstrip("-* ").strip()
-            if ln and re.match(r"`?\S+\.dat:[0-9A-Fa-f]+:\w+", ln):
-                f.write(f"- [ ] {ln} (story {name})\n")
-    return write_result(name, serious, fixed)
+        for ln in text.splitlines():
+            s = ln.strip().lstrip("-*0123456789.) ").strip()
+            m = re.match(rf"\**`?({ID})`?\**", s)
+            if not m:
+                continue
+            full = resolve(m.group(1), ids)
+            f.write(f"- [ ] `{full}`{s[m.end():]} (story {name})\n")
 
 
-def write_result(name, serious, fixed):
-    open_ = unfixed(serious, fixed)  # issue ids are often shortened; FIX ids are full
-    verdict = "ok" if not serious else "fixed" if not open_ else "issue"
-    note = f"{len(serious)} serious, {len(fixed)} fixed" + (f", open: {' '.join(sorted(open_))}" if open_ else "")
-    results = STORY / "results"
-    results.mkdir(parents=True, exist_ok=True)
-    (results / f"{name}.tsv").write_text(f"{name}\t{verdict}\t{note}\n", encoding="utf-8", newline="\n")
+def write_result(name, verdict, note, digest):
+    RESULTS.mkdir(parents=True, exist_ok=True)
+    (RESULTS / f"{name}.tsv").write_text(f"{name}\t{verdict}\t{note}\t{digest}\n", encoding="utf-8", newline="\n")
     return name, verdict, note
 
 
-def rescore():
-    """Rewrite every result from its report without an agent run: a FIX row counts as fixed when script/ holds
-    exactly its English (after fixing a failed row by hand with other wording, edit the result instead)."""
-    import batches as B
-    idx = B.index()
-    for report in sorted((STORY / "reports").glob("*.md")):
-        if report.name.endswith(".prompt.md"):
-            continue
-        text = report.read_text(encoding="utf-8")
-        if not text.strip():  # still running (review_agent writes the report at the end)
-            continue
-        serious = set(issue_ids(section(text, "Critical")) + issue_ids(section(text, "Important")))
-        fixes = [ln.split("\t", 2)[1:] for ln in text.splitlines() if ln.startswith("FIX\t") and ln.count("\t") >= 2]
-        fixed = {i.strip() for i, e in fixes if (idx.get(i.strip()) or {}).get("en") == e.rstrip("\r\n")}
-        print("\t".join(write_result(report.stem, serious, fixed)))
-    return 0
+def results():
+    out = {}
+    for p in RESULTS.glob("*.tsv"):
+        cols = p.read_text(encoding="utf-8").rstrip("\n").split("\t")
+        out[cols[0]] = cols + [""] * (4 - len(cols))
+    return out
+
+
+def state():
+    """part -> (clean|stale|issue|new, note) against the current chapter files."""
+    res, out = results(), {}
+    for path in sorted(CHAPTERS.glob("*.txt")):
+        r = res.get(path.stem)
+        if not r:
+            out[path.stem] = ("new", "never reviewed")
+        elif r[3] != sha1(path):
+            out[path.stem] = ("stale", f"text changed since its review ({r[1]}: {r[2]})")
+        elif r[1] != "ok":
+            out[path.stem] = ("issue", f"{r[1]}: {r[2]}")
+        else:
+            out[path.stem] = ("clean", r[2])
+    return out
+
+
+def status():
+    if chapters():
+        return 1
+    st = state()
+    for name, (s, note) in st.items():
+        print(f"{s:6} {name}  {note}")
+    left = [n for n, (s, _) in st.items() if s != "clean"]
+    print(f"{len(st) - len(left)} clean, {len(left)} to review")
+    return 1 if left else 0
 
 
 def finish():
-    r = subprocess.run(PY + ["tools/batches.py", "chapters"], cwd=ROOT)
-    if r.returncode:
+    if chapters():
         return 1
     r = subprocess.run(PY + [str(Path(SKILL) / "scripts/qa_gate.py"), "init", str(STORY / "manifest.tsv"),
-                             str(STORY / "chapters"), "--glob", "*.txt"], cwd=ROOT)
+                             str(CHAPTERS), "--glob", "*.txt"], cwd=ROOT)
     if r.returncode:
         return 1
-    rows = [p.read_text(encoding="utf-8") for p in sorted((STORY / "results").glob("*.tsv"))]
+    st, res = state(), results()
     vd = STORY / "verdicts"
     vd.mkdir(parents=True, exist_ok=True)
+    rows = [f"{n}\tok\t{res[n][2]}; reviewed text sha1 {res[n][3]}\n" for n, (s, _) in st.items() if s == "clean"]
     (vd / "story.tsv").write_text("".join(rows), encoding="utf-8", newline="\n")
-    bad = [r for r in rows if "\tok\t" not in r and "\tfixed\t" not in r]
-    print(f"{len(rows)} results, {len(bad)} not ok/fixed" + "".join(f"\n  {b.strip()}" for b in bad))
+    bad = [f"{n}: {s} ({note})" for n, (s, note) in st.items() if s != "clean"]
+    print(f"{len(rows)} clean verdicts, {len(bad)} parts not clean" + "".join(f"\n  {b}" for b in bad))
     return 1 if bad else 0
 
 
 def main(argv):
-    if not argv or argv[0] not in ("run", "finish", "rescore"):
+    if not argv or argv[0] not in ("run", "finish", "status"):
         print(__doc__)
         return 2
-    if argv[0] == "rescore":
-        return rescore()
+    if argv[0] == "status":
+        return status()
     if argv[0] == "finish":
         return finish()
     spec, jobs = "codex", 4
@@ -139,10 +230,20 @@ def main(argv):
         spec = argv[argv.index("--spec") + 1]
     if "--jobs" in argv:
         jobs = int(argv[argv.index("--jobs") + 1])
-    parts = [part_path(a) for a in argv[1:] if a.endswith(".txt")]
+    if chapters():
+        print("batches.py chapters failed")
+        return 1
+    if "--stale" in argv:
+        parts = [CHAPTERS / f"{n}.txt" for n, (s, _) in state().items() if s != "clean"]
+    else:
+        parts = [part_path(a) for a in argv[1:] if a.endswith(".txt")]
+    print(f"{len(parts)} parts to review", flush=True)
     with ThreadPoolExecutor(jobs) as ex:
         for name, verdict, note in ex.map(lambda p: review_part(p, spec), parts):
             print(f"{name}: {verdict} ({note})", flush=True)
+    chapters()
+    left = [n for n, (s, _) in state().items() if s != "clean"]
+    print(f"after this round: {len(left)} parts not clean (run --stale again)")
     return 0
 
 

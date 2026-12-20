@@ -5,9 +5,14 @@
                                                           shipped English; FILE: only the lines over their box, for
                                                           a fit agent to shorten and `fix` to apply
     python -X utf8 tools/batches.py merge bNNN ... [--overwrite]   check, then write the English into script/
-    python -X utf8 tools/batches.py fix FILE [--dry] [--since PAIRS]   review fixes, id<TAB>English rows from any
-                                                          batches: check, then overwrite (--dry: check only); --since:
-                                                          skip and list rows whose English changed after that pairs file
+    python -X utf8 tools/batches.py fix FILE [--dry] [--since PAIRS] [--only]   review fixes, id<TAB>English rows
+                                                          from any batches: check, then overwrite (--dry: check only);
+                                                          --since: skip and list rows whose English changed after that
+                                                          pairs file. Each fixed line's D12 copies (same JP, box,
+                                                          speaker) still holding its old English get the fix too, and
+                                                          copies that already differ are listed; --only: no copies
+    python -X utf8 tools/batches.py repeats               D12 repeats whose copies differ (check and lint fail on them;
+                                                          a context-bound copy goes in script/repeat_keep.txt "id reason")
     python -X utf8 tools/batches.py lint                  whole script: check, and every JP line has English or a
                                                           script/keep_jp.txt line "id reason" (the one-command check)
     python -X utf8 tools/batches.py pairs bNNN ... --out FILE [--lang2 FIELD]   reviewer pairs file, +-2 context lines;
@@ -41,7 +46,9 @@ SCRIPT = ROOT / "script"
 GLOSSARY = ROOT / "glossary.md"
 MAX_ENTRIES = 150
 STUB = 6  # a multi-line entry's last line shorter than this is an orphaned word
-JAPANESE = re.compile(r"[぀-ヿ一-鿿]")
+JAPANESE = re.compile(r"[぀-ヿ一-鿿ｦ-ﾟ]")  # kana, kanji, half-width katakana (speaker plates: ｱｸｼﾞ＆ｿﾌｨ)
+# full-width letters and digits: visible text the glossary's ASCII ruling turns into English (ＭＡＤＥ　ＩＮ　ＨＥＡＶＥＮ)
+FULLWIDTH_TEXT = re.compile(r"[０-９Ａ-Ｚａ-ｚ]")
 BLANK = " 　"
 
 # ---- ADAPTER: this game's text format ----
@@ -137,8 +144,10 @@ def write_doc(path, doc):
 
 def needs_english(entry):
     """Only JP holding Japanese is "untranslated": codes and blanks ("[color][var][end]", 40 rows in tybo) or text
-    already in English ("THE END") would be re-queued forever and fail lint. Add this game's non-text kinds here."""
-    return (entry.get("status") != "data" and bool(JAPANESE.search(TOKEN.sub("", entry.get("jp") or "")))
+    already in English ("THE END") would be re-queued forever and fail lint. Add this game's non-text kinds here.
+    Full-width Latin ("Ｓｉｒ，Ｙｅｓ　Ｓｉｒ．") and half-width katakana count as untranslated too."""
+    jp = TOKEN.sub("", entry.get("jp") or "")
+    return (entry.get("status") != "data" and bool(JAPANESE.search(jp) or FULLWIDTH_TEXT.search(jp))
             and not entry.get("en"))
 
 
@@ -490,6 +499,68 @@ def propagate():
     return 0
 
 
+REPEAT_KEEP = "repeat_keep.txt"  # script/repeat_keep.txt: "id reason": a repeat whose context needs its own English
+
+
+def repeat_keep():
+    path = SCRIPT / REPEAT_KEEP
+    rows = [ln.split(None, 1) for ln in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
+    return {r[0]: (r[1] if len(r) > 1 else "") for r in rows if r and not r[0].startswith("#")}
+
+
+def is_repeat(entry):
+    """Takes part in D12 (one English per same_key group): text with Japanese, not a choice option (a choice
+    group shares one byte budget, so its options are translated per group)."""
+    return (not entry.get("dup") and entry.get("box") != "script_choice" and entry.get("status") != "data"
+            and bool(JAPANESE.search(TOKEN.sub("", entry.get("jp") or "")) or
+                     FULLWIDTH_TEXT.search(TOKEN.sub("", entry.get("jp") or ""))))
+
+
+def repeat_groups(entries):
+    """same_key -> [key] of the repeats D12 ties together (keep-listed copies left out)."""
+    keep, groups = repeat_keep(), {}
+    for k, e in entries.items():
+        if is_repeat(e) and k not in keep and e["id"] not in keep:
+            groups.setdefault(same_key(e), []).append(k)
+    return groups
+
+
+def repeat_problems(entries):
+    """D12: every copy of a repeated line carries the same English, unless script/repeat_keep.txt lists it."""
+    bad = []
+    keep = repeat_keep()
+    bad += [f"{REPEAT_KEEP}: {k}: no reason" for k, r in keep.items() if not r.strip()]
+    bad += [f"{REPEAT_KEEP}: {k}: unknown id" for k in keep if k not in entries]
+    for ks in repeat_groups(entries).values():
+        ens = {entries[k].get("en", "") for k in ks}
+        if len(ens) > 1:
+            bad.append(f"{ks[0]}: repeat with {len(ens)} different translations over {len(ks)} copies (D12; same "
+                       f"English everywhere, or list a context-bound copy in script/{REPEAT_KEEP}): "
+                       + " | ".join(f"{k}={entries[k].get('en', '')!r}" for k in ks))
+    return bad
+
+
+def copies(rows, entries):
+    """The D12 copies of each fixed line that still hold its old English ([(id, new English, fixed id)]), and the
+    copies that already differ, for comparison ([(id, fixed id, their English)])."""
+    groups = repeat_groups(entries)
+    fixed = dict(rows)
+    extra, differ = [], []
+    for i, en in rows:
+        e = entries.get(i)
+        if not e or not is_repeat(e):
+            continue
+        for k in groups.get(same_key(e), []):
+            if k == i or k in fixed:
+                continue
+            if entries[k].get("en", "") == e.get("en", ""):
+                extra.append((k, en, i))
+                fixed[k] = en
+            elif entries[k].get("en", "") != en:
+                differ.append((k, i, entries[k].get("en", "")))
+    return extra, differ
+
+
 def read_out(batch):
     """[(id, English)] from bNNN.out.tsv, else bNNN.out.json ({"id": "English"}); [] when neither exists."""
     tsv, js = TL / f"{batch}.out.tsv", TL / f"{batch}.out.json"
@@ -572,6 +643,7 @@ def check_all(entries, terms, strict):
     """All shipped English; strict (lint) also fails JP with no English unless script/keep_jp.txt lists it."""
     bad = [f"{i}: {p}: {e['en']!r}" for i, e in entries.items() if e.get("en") for p in problems(e, e["en"], terms)]
     bad += group_problems([(i, e["en"]) for i, e in entries.items() if e.get("en")], entries)
+    bad += repeat_problems(entries)
     if strict:
         path = SCRIPT / "keep_jp.txt"
         rows = [line.split(None, 1) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
@@ -720,6 +792,10 @@ def main(argv):
         return terms()
     if cmd == "propagate":
         return propagate()
+    if cmd == "repeats":
+        bad = repeat_problems(index())
+        print(f"{len(bad)} repeats differ" + "".join(f"\n{b}" for b in bad))
+        return 1 if bad else 0
     if cmd == "terms-refresh":
         return refresh_terms()
     if cmd == "fit":
@@ -733,8 +809,8 @@ def main(argv):
             sys.exit(__doc__)
         return pairs(args, ROOT / out, lang2)
     if cmd == "fix":  # a reviewer's corrections across batches: merge takes only whole batches
-        dry, since = "--dry" in args, opt(args, "--since")
-        names = [a for a in args if a != "--dry"]
+        dry, since, only = "--dry" in args, opt(args, "--since"), "--only" in args
+        names = [a for a in args if a not in ("--dry", "--only")]
         if len(names) != 1:
             sys.exit(__doc__)
         rows = [(r[0], "\t".join(r[1:])) for r in read_tsv(ROOT / names[0])]
@@ -744,6 +820,16 @@ def main(argv):
                 print(f"{len(old)} rows skipped, English changed since {since} was reviewed (review them again):")
                 print("\n".join(f"  {i}" for i, _ in old))
         entries, terms_ = index(), glossary()
+        if not only:  # D12: a fixed line's copies change with it (choices and repeat_keep.txt copies excepted)
+            extra, differ = copies(rows, entries)
+            if extra:
+                print(f"{len(extra)} D12 copies get the same fix:")
+                print("\n".join(f"  {k} (copy of {i})" for k, _, i in extra))
+                rows = rows + [(k, en) for k, en, _ in extra]
+            if differ:
+                print(f"{len(differ)} D12 copies already differ (compare them; lint fails until they match or "
+                      f"script/{REPEAT_KEEP} lists them):")
+                print("\n".join(f"  {k} (copy of {i}): {en!r}" for k, i, en in differ))
         bad = [f"{i}: {p}: {en!r}" for i, en in rows
                for p in (problems(entries[i], en, terms_) if i in entries else ["unknown id"])]
         print(f"{names[0]}: " + ("OK" if not bad else f"{len(bad)} problems"))
@@ -827,6 +913,28 @@ def _selftest():
         assert ([], ["you are"], ["thou art", "ye"]) in t and not any("Avoid" in j for j, _, _ in t)
         assert problems({"jp": "タイミング"}, "Thou art late", t) == ["phrasing Avoid: thou art (prefer you are)"]
         assert problems({"jp": "タイミング"}, "Yes, you are late", t) == []  # 'ye' only as a word
+        # half-width katakana and full-width Latin are untranslated text; punctuation alone is not
+        assert needs_english({"jp": "ｱｸｼﾞ＆ｿﾌｨ"}) and needs_english({"jp": "Ｓｉｒ，Ｙｅｓ　Ｓｉｒ．"})
+        assert needs_english({"jp": "{c2}ＳＩＯ！！{c1}"}) and not needs_english({"jp": "？？？"})
+        assert not needs_english({"jp": "０", "status": "data"})
+        assert "Japanese left in the English" in problems({"jp": "ｱｸｼﾞ"}, "ｱｸｼﾞ", [])
+        # D12 repeats: a fix reaches the copies holding the old English; differing copies fail check
+        rep = [{"id": "r1", "jp": "ミンだ", "en": "It's Min", "box": "m"},
+               {"id": "r2", "jp": "ミンだ", "en": "It's Min", "box": "m"},
+               {"id": "r3", "jp": "ミンだ", "en": "That's Min", "box": "m"},
+               {"id": "r4", "jp": "ミンだ", "en": "Min!", "box": "script_choice"}]
+        (SCRIPT / "t.json").write_text(json.dumps(rep), encoding="utf-8")
+        assert main(["repeats"]) == 1 and main(["check"]) == 1  # r3 differs (r4 is a choice: exempt)
+        (SCRIPT / REPEAT_KEEP).write_text("r3 replies to a different line\n", encoding="utf-8")
+        assert main(["repeats"]) == 0
+        (ROOT / "rfix.tsv").write_text("r1\tMin's here\n", encoding="utf-8")
+        assert main(["fix", "rfix.tsv"]) == 0
+        i = index()
+        assert [i[k]["en"] for k in ("r1", "r2", "r3", "r4")] == ["Min's here", "Min's here", "That's Min", "Min!"]
+        (SCRIPT / REPEAT_KEEP).write_text("", encoding="utf-8")
+        (ROOT / "rfix.tsv").write_text("r1\tMin, here\n", encoding="utf-8")
+        assert main(["fix", "rfix.tsv", "--only"]) == 0 and index()["r2"]["en"] == "Min's here"
+        assert main(["repeats"]) == 1
     print("selftest ok")
 
 

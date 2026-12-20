@@ -29,15 +29,45 @@ def section(report, name):
     return m.group(1) if m else ""
 
 
+ID = r"[^\s`|*,]+\.dat:[0-9A-Fa-f]+(?::[A-Za-z]\w*)?|arm9\.bin:0x[0-9A-Fa-f]+"
+
+
 def issue_ids(text):
+    """The id opening each issue line (bullet, numbered or table row). Reviewers shorten ids and drop the kind
+    (`18_00/00_005.dat:029A`); match them to full ids with same_id()."""
     return [m.group(1) for m in re.finditer(
-        r"^\s*[-*\d.|]*\s*\**`?([^\s`|*]+\.dat:[0-9A-Fa-f]+:\w+|arm9\.bin:0x[0-9A-Fa-f]+)`?\**\s*[-:—|]", text, re.M)]
+        rf"^\s*[-*\d.|]*\s*\**`?({ID})`?\**\s*[-:—|,]", text, re.M)]
+
+
+def unparsed(text):
+    """Issue lines of a Critical/Important section that name no id: a report whose issues can't be matched must not
+    pass as clean. Skips "None", prose and table header/separator rows."""
+    lines = text.splitlines()
+    bad = []
+    for n, ln in enumerate(lines):
+        s = ln.strip()
+        if not re.match(r"([-*]|\d+[.)]|\|)\s*", s) or re.fullmatch(r"\|?[\s:|-]+\|?", s):
+            continue
+        if s.startswith("|") and n + 1 < len(lines) and re.fullmatch(r"\|?[\s:|-]+\|?", lines[n + 1].strip()):
+            continue  # a table's header row
+        if re.sub(r"[-*|.`\s()]", "", s).lower() in ("none", "na", "nothing"):
+            continue
+        if not re.search(ID, s):
+            bad.append(s)
+    return bad
+
+
+def same_id(full, short):
+    """full id is the issue's short form: equal, a path suffix, or either without the entry kind (":msg")."""
+    base = full.rsplit(":", 1)[0] if re.search(r"\.dat:[0-9A-Fa-f]+:\w+$", full) else full
+    return any(f == short or f.endswith("/" + short) for f in (full, base))
 
 
 def unfixed(serious, fixed_ids):
     """Serious issue ids with no FIX row. Reviewers shorten ids in the issue list (codex: `17/03_2_000.dat:00F9:msg`
-    for `Script/ScriptCharaData/Chapter05/17/03_2_000.dat:00F9:msg`), so a FIX id ending in /<issue id> counts."""
-    return {s for s in serious if not any(f == s or f.endswith("/" + s) for f in fixed_ids)}
+    for `Script/ScriptCharaData/Chapter05/17/03_2_000.dat:00F9:msg`, or without the kind), so a FIX id that is the
+    full form of the issue id counts."""
+    return {s for s in serious if not any(same_id(f, s) for f in fixed_ids)}
 
 
 def main(argv):

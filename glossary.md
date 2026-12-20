@@ -103,6 +103,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 購買部 | school store | | | |
 | アルティメット・グッドマン | Ultimate Goodman | | | |
 | フランシス・ザビモンド | Francis Zabimond | | | |
+| ザビモンド | Zabimond | | surname alone; ザビモンドさん -> Zabimond-san (D1) | Mr. Zabimond |
 | 男子生徒 | Male Student | 82 | nameplate | |
 | 女子生徒 | Female Student | 82 | nameplate | |
 | ナレーション | Narration | 82 | nameplate | |
