@@ -7,7 +7,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 - Honorifics: kept, hyphenated (Akuji-kun, Kureha-sama, Homa-san, Lulu-sama). Name order: Western (given name first): 羽織くれは -> Kureha Haori.
 - Romanisation source: official English names where they exist (none for this game), else an earlier fan patch / fan wiki usage (Lulu, Sophy, Kamome Tomozato), else Hepburn without macrons (Mido not Midou, Yuma not Yuuma). Readings of names come from the game's own ASR word list (`script/tables/WordData.json` `reading`).
 - Credits: English.
-- Register / flavour (D10): natural, lively modern English with the comedy intact; each character keeps a distinct voice (docs/style-reference.md). Akuji is a self-styled bad boy: cocky, rude, blunt, not vulgar beyond the JP. Kuro is bossy and theatrical. Keep Japanese-school flavour (homeroom, student council, cultural festival); no Americanising of places or food (onigiri stays onigiri, but explain nothing in brackets).
+- Register / flavour (D10): natural, lively modern English with the comedy intact; each character keeps a distinct voice (docs/style-reference.md). Akuji is a self-styled bad boy: cocky, rude, blunt, not vulgar beyond the JP. Kuro is timid, grovelling and over-polite with creepy cackles; Lulu is the bossy one. Keep Japanese-school flavour (homeroom, student council, cultural festival); no Americanising of places or food (onigiri stays onigiri, but explain nothing in brackets).
 - Sound effects and interjections (D10): English onomatopoeia where one exists (ドキッ -> *ba-dump*, ガラッ -> *slide*... use asterisks only for sounds, not actions); drawn-out cries stay drawn out ("Kyaaah!").
 - Abbreviations: full names and terms everywhere, prefer engine changes over shortening.
 
@@ -27,9 +27,17 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 黒アクジ | Black Akuji | 82 | Akuji's devilish inner self | |
 | 白アクジ | White Akuji | 82 | Akuji's angelic inner self | |
 | 小アクジ | Little Akuji | 82 | | |
-| 天使ルル / ルル | Lulu | 82 | apprentice angel, Akuji's guide from game 1 (nameplate: Angel Lulu) | Ruru, LuLu |
-| 悪魔クロ / クロ | Kuro | 82 | Akuji's guide this game; fallen angel (nameplate: Demon Kuro) | |
-| 天使サノメ / サノメ | Sanome | 82 | angel (nameplate: Angel Sanome) | |
+| 天使ルル | Angel Lulu / Lulu | 82 | nameplate form "Angel Lulu" | |
+| ルル | Lulu | | apprentice angel, Akuji's guide from game 1 | Ruru, LuLu |
+| 悪魔クロ | Demon Kuro / Kuro | 82 | nameplate form "Demon Kuro" | |
+| クロ | Kuro | | Akuji's guide this game: a demon converted by Angel World 400 years ago, now a navi angel; timid, grovelling, creepy cackles | |
+| クローディア・リバルディア | Claudia Rivaldia | | Kuro's real name (fallen angel) | Livalti |
+| クローディア | Claudia | | | |
+| ジョー | Joe | 82 | | |
+| ハヤブサ | Hayabusa | 82 | | |
+| ペロケ | Peroke | 82 | | |
+| 天使サノメ | Angel Sanome / Sanome | 82 | nameplate form "Angel Sanome" | |
+| サノメ | Sanome | | angel | |
 | 神洲セイジ / セイジ | Seiji / Kamisu | 82 | | |
 | 赤井まほ / まほ | Maho | 82 | Maho Akai | |
 | 安倍マリア / マリア | Maria | 82 | Maria Abe | |
@@ -43,13 +51,13 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 羽織くれは / くれは | Kureha | 82 | Kureha Haori, student council president | |
 | 比路ソフィ / ソフィ | Sophy | 82 | Sophy Hiro | Sophie |
 | 友里かもめ / かもめ | Kamome | 82 | Kamome Tomozato | Yuri |
-| 双葉なみ | Nami Futaba | 82 | twin | |
-| 双葉なぎ | Nagi Futaba | 82 | twin | |
+| 双葉なみ | Nami Futaba | 82 | twin, girl | |
+| 双葉なぎ | Nagi Futaba | 82 | twin, BOY who wears girls' clothes (he/him) | |
 | なみ＆なぎ | Nami & Nagi | 82 | | |
 | 渚烈火 / 渚　烈火 / 烈火 | Rekka | 82 | Rekka Nagisa | |
 | 理澄ねおん / ねおん | Neon | 82 | Neon Rizumi | |
 | 桜ひめき / ひめき | Himeki | 82 | Himeki Sakura | |
-| 穂真あかり | Akari Homa | 82 | | |
+| 穂真あかり | Akari Homa | 82 | Maho Akai in disguise (revealed ch. 4: don't hint earlier) | |
 | 代千ちよ | Chiyo Daisen | 82 | | |
 | 紫仔ゆかり | Yukari Yukarishi | 82 | | |
 | 長南みなみ | Minami Osanami | 82 | | |
@@ -68,14 +76,19 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 逆パンダ | Reverse Panda | 82 | the black-white-swapped panda creatures Akuji catches | |
 | うさ丸 | Usamaru | 82 | | |
 | マッホマン | Mahho Man | 82 | | |
-| パティシエル | Patissiel | 82 | | |
+| パティシエル | Patissiel | 82 | the reborn god; Koron (revealed ch. 7) | |
 | 幻妖斎 | Gen'yosai | 82 | | |
 | 担任の先生 | Homeroom Teacher | 82 | nameplate | |
 | 校内放送 | PA Announcement | 82 | nameplate | |
 | 男子生徒 | Male Student | 82 | nameplate | |
 | 女子生徒 | Female Student | 82 | nameplate | |
 | ナレーション | Narration | 82 | nameplate | |
-| 愚民シモベ | Peasant Shimobe | | what Kuro calls Akuji (愚民 "peasant" + シモベ "servant", used as a name) | |
+| 愚民シモベ | Peasant Servant | | Lulu's name for Akuji (愚民 "peasant" + シモベ "servant") | Shimobe |
+| シモベ様 | Servant-sama | | Kuro's grovelling way of addressing Akuji | Shimobe |
+| シモベ | servant | | plain noun ("the witch becomes his servant"); capitalised when used as a name | Shimobe |
+| アクちゃん | Aku-chan | | Koron's name for Akuji | |
+| アクジ隊長 | Captain Akuji | | | |
+| かもりゅん | Kamoryun | | Kamome's name for herself | |
 
 ## Places
 | JP | EN | max | notes | Avoid |
@@ -87,7 +100,16 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | JP | EN | max | notes | Avoid |
 |---|---|---|---|---|
 | 魔女チェック | Witch Check | | the stylus touch-check minigame | |
-| 魔女審判 | Witch Trial | | | Witch Judgment |
+| 魔女審判 / 魔女神判 | Witch Trial | | the script writes 魔女神判 | Witch Judgment |
+| ナビ天使 | navi angel | | Kuro's rank | |
+| 魔女探索人 | witch hunter | | | |
+| モノリス通信 / モノ通 | Monolith Mail | | | |
+| エンゼルペーパー / エンペ | Angel Paper | | | |
+| ニンジャコンバット / ニンコン | Ninja Combat | | the game Kamome plays | |
+| シャルムの首輪 | Charm Collar | | | |
+| 天桜守学園 | Tenoumori Academy | | the school (reading unconfirmed) | |
+| 星嶺街 | Seirei | | Akuji's home town | |
+| ライ太 | Raita | 82 | | |
 
 ## Decisions from earlier batches
 - <batch> <JP> -> <EN> (reason)

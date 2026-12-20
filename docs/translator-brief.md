@@ -1,8 +1,8 @@
 # Translator brief - Doki Doki Majo Shinpan! 2 Duo (NDS, 2009)
 
 You translate part of the Japanese script of Doki Doki Majo Shinpan! 2 Duo (SNK) into English for a fan patch. It is a
-comedy school adventure: Akuji Nishimura, a self-proclaimed "bad boy", is bossed around by the fallen-angel guide Kuro
-(and visited by Lulu, his angel guide from game 1) to unmask witches hiding among the girls at school, by gathering
+comedy school adventure: Akuji Nishimura, a self-proclaimed "bad boy", is guided by the timid, grovelling navi angel
+Kuro (a converted demon who calls him "Servant-sama") and bossed around by Lulu, his angel guide from game 1, to unmask witches hiding among the girls at school, by gathering
 evidence, questioning people and "Witch Check" touch-screen inspections. Tone: silly, flirty, fast banter, slapstick.
 Work only on the batches named in your dispatch, one at a time in the order given, each to a passing check before the next. Do all translation yourself; do not dispatch subagents.
 Read files over ~4 KB in parts (Read with offset/limit); a whole read of a big file may come back cut (an output-trimming plugin returns a stub instead).
@@ -45,7 +45,7 @@ Run python with `-X utf8`.
 - Faithful: keep the information and order of ideas; adapt idiom, not meaning; add nothing, skip nothing. Adapt
   wordplay so the joke still lands (no translator notes).
 - Keep the speaker audible (see style reference). JP register markers become English devices, not nothing:
-  Kuro's haughty commands, ojou-sama ですわ/ですの -> prim "I daresay", "my dear"; rough ぜ/ねぇ -> clipped, "ya";
+  Kuro's grovelling over-politeness (センエツながら "if I may be so bold", キョウシュク "I'm terribly sorry"), ojou-sama ですわ/ですの -> prim "I daresay", "my dear"; rough ぜ/ねぇ -> clipped, "ya";
   whiny 〜ぅ -> stretched words; robotic or odd speech patterns stay odd. A line any speaker could have said is a mistake.
 - Names and terms exactly as in the glossary; Western order (Kureha Haori). Honorifics kept and hyphenated after names
   (Akuji-kun, Kureha-sama, Homa-san, Neon-chan, Haori-senpai, Yamada-sensei); a bare title like 先生 alone = "Teacher"

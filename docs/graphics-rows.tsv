@@ -1,0 +1,31 @@
+section	element	files	status
+1	Main Title Logo	_Data/MainTitle/OBJData/MainTitleObject_00.{NCBR,NCER} + MainTitle.NCLR	kept
+1	Small Logo on Save/Load	_Data/BackUp/OBJData/Interface_06_01_s.{NCGR,NCER,NCLR} (cell 5)	kept
+1	Main Title Menu	_Data/MainTitle/OBJData/MainTitleObject_01.{NCBR,NCER,NCLR}	todo
+1	Opening Prologue Slides (6)	_Data/CharaBustUp/TalkChara_97_00..05.{NCBR,NCER,NCLR,NANR}	todo
+1	Chapter Title Cards (8 chapters)	_Data/ChapterTitle/OBJData/ChapterTitleObject_01_00..07.{NCBR,NCER,NCLR}	todo
+2	Area Map Banners (7)	_Data/AdvMove/MainBack/AreaBg00_00_s..AreaBg06_00_s.{NCGR,NSCR,NCLR}	todo
+2	Room Name Banners (69)	_Data/AdvMove/SubBack/TalkBg_*_s.{NCGR,NSCR,NCLR} (69 files)	todo
+2	Day / Time HUD	_Data/AdvMove/DayInfo/Interface_00_04_m.{NCBR,NCLR,dat}	todo
+2	Adventure Menu & Time Pills	_Data/AdvMove/MenuIcon/Interface_00_00_m.{NCBR,NCLR,dat}	todo
+2	Options Menu Labels	_Data/AdvMove/MenuIcon/Interface_00_02_m.{NCGR,NCER,NCLR,NANR}	todo
+2	Panda / Usamaru Labels	_Data/AdvMove/MenuIcon/Interface_00_03_m.{NCGR,NCER,NCLR,NANR}	todo
+2	Save / Load Buttons	_Data/BackUp/OBJData/Interface_06_01_m.{NCBR,NCLR,dat}	todo
+2	Search Screen Controls	_Data/Bg/Search/Interface_02_01_s.{NCGR,NSCR,NCLR}	todo
+2	Search Character Plates	_Data/Search/Interface_02_00_s.{NCGR,NCER,NCLR,NANR}	todo
+2	Talk / Capture Status	_Data/Talk/Interface_00_00_00_m.{NCBR,NCLR,dat}	todo
+2	Item Screen Header (Trial)	_Data/Trial/TrialItem/Interface_01_00_m.{NCBR,NCLR,dat}	todo
+3	Doki-Doki Checker Header & Dict Tabs	_Data/Talk/Interface_10_01_01_s.{NCGR,NCER} & Interface_11_01_s.{NCGR,NCER,NCLR}	todo
+3	Witch Check Yes/No Buttons	_Data/WitchCheck/Select/Interface_10_02_m.{NCBR,NCER,NCLR}	todo
+3	Extra Mode Header	_Data/ExtraMode/OBJData/Interface_09_02_00_s.{NCGR,NCER,NCLR}	todo
+3	Gallery Header	_Data/Gallery/OBJData/Interface_12_01_s.{NCGR,NCER,NCLR}	todo
+3	Free Witch Check Character Plates	_Data/FreeTrial/OBJData/Interface_14_03_s.{NCGR,NCER}	todo
+3	Survival Rank Headers & Titles	_Data/SurvivalRank/Interface_07_00_01_s.{NCGR,NSCR,NCLR}, Interface_07_01_00_m.{NCBR,NCLR,dat}, Interface_07_01_00_s.{NCGR,NCER}, Interface_07_01_01_s	todo
+3	Game Over Menu & SFX	_Data/GameOver/OBJ/Interface_05_01_m.{NCBR,NCLR,dat}, Interface_05_00_s.{NCGR,NCER,NCLR}	todo
+4	Boss Result & Rank Titles	_Data/Boss/BossDirect/Interface_04_01_00..02_m.{NCBR,NCLR,dat}	todo
+4	Boss VS Cut-in Banners	_Data/Boss/BattleDirectMsg/BossVs_01_*_m.{NCBR,NCLR,dat} (43 files; 17 bosses)	todo
+4	Boss Sub-Screen Name Plates	_Data/Boss/BossSubObj/Interface_04_00_s.{NCGR,NCER,NCLR,NANR}	todo
+4	Boss Sub-Screen Advice Bubbles (9 files)	_Data/Boss/BossSubObj/Interface_04_01_00_s.{NCGR,NCER} & Interface_04_02_00..07_s.{NCGR,NCER}	todo
+5	Staff Roll (Credits)	_Data/StaffRoll/StaffImage_00..16.{NCBR,NCLR} (17 files)	todo
+5	Item Close-Up Cards (2)	_Data/CharaBustUp/TalkChara_99_01.{NCBR,NCER,NCLR}, TalkChara_99_26.{NCBR,NCER,NCLR}	todo
+5	Story Event CGs with Baked JP Text (12)	_Data/Bg/Talk/Event/Main/TalkBg_01_{28,31,32,33,36,39,41,46,50,53,54,55,57}_m.{NCBR,NCER,NCLR}	todo

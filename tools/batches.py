@@ -17,7 +17,8 @@
     python -X utf8 tools/batches.py fit "text" [--box GROUP | --id ID]   width per line against that box's limit;
                                                           --id: that entry's limit and every check, as check runs them
     python -X utf8 tools/batches.py terms                 names and term families in 2+ batches missing from glossary.md
-    python -X utf8 tools/batches.py propagate             copy merged English to identical repeats (same JP, box,
+    python -X utf8 tools/batches.py terms-refresh         rewrite build/terms_bNNN.txt of untranslated batches
+    python -X utf8 tools/batches.py propagate            copy merged English to identical repeats (same JP, box,
                                                           speaker; split batches only the first copy)
 
 Copied from the skill's assets/batches.py. Fit the ADAPTER section to this game's text format; the rest is shared.
@@ -230,7 +231,26 @@ def story(synopsis):
                 for path in sorted(SCRIPT.glob(g)):
                     doc = json.loads(path.read_text(encoding="utf-8"))
                     out[-1][1].extend(doc[ENTRIES] if isinstance(doc, dict) else doc)
-    return out
+    # a chapter here runs to 12,000 lines: one reviewer reads one part of about STORY_PART lines, cut where the
+    # source script file changes (a scene boundary)
+    parts = []
+    for name, entries in out:
+        if len(entries) <= STORY_PART:
+            parts.append((name, entries))
+            continue
+        chunk, k = [], 1
+        for i, e in enumerate(entries):
+            chunk.append(e)
+            scene_end = i + 1 == len(entries) or entries[i + 1]["id"].split(":")[0] != e["id"].split(":")[0]
+            if len(chunk) >= STORY_PART and scene_end:
+                parts.append((f"{name} part {k:02d}", chunk))
+                chunk, k = [], k + 1
+        if chunk:
+            parts.append((f"{name} part {k:02d}", chunk))
+    return parts
+
+
+STORY_PART = 1500
 
 
 TABLES = ["tbl/en.tbl"]  # the project's .tbl files (HEX=glyph lines), relative to the repo: their glyphs count as encodable
@@ -421,15 +441,31 @@ def split(size):
             sys.exit(f"{path} already exists")
         rows = [f"{entry_key(e)}\t{e.get('speaker', '')}\t{e.get('box', '')}\t{limit_label(e)}\t{e['jp']}" for e in batch]
         path.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
-        jps = " ".join(TOKEN.sub("", e["jp"]) for e in batch)
-        used = [(j, ens[0]) for jpl, ens, _ in terms for j in jpl if has_term(jps, j)]
-        # the user's phrasing rulings (glossary Phrasing table): every batch, checked by check
-        never = [f"never write\t{a}" + (f"  (write: {ens[0]})" if ens else "") for jpl, ens, av in terms if not jpl
-                 for a in av]
-        (ROOT / f"build/terms_{name}.txt").write_text("".join(f"{j}\t{e}\n" for j, e in used)
-                                                      + "".join(f"{x}\n" for x in never)
-                                                      or "(no glossary terms in this batch)\n", encoding="utf-8", newline="\n")
+        write_terms(name, [e["jp"] for e in batch] + [e.get("speaker", "") for e in batch], terms)
     print(f"{len(batches)} new batches in {TL}, {len(taken)} ids already batched")
+
+
+def refresh_terms():
+    """Rewrite build/terms_bNNN.txt of every batch not yet translated from the current glossary."""
+    terms, n = glossary(), 0
+    for p in existing():
+        if not (TL / f"{p.stem}.out.tsv").exists():
+            rows = read_tsv(p)
+            write_terms(p.stem, [r[-1] for r in rows] + [r[1] for r in rows if len(r) > 1], terms)
+            n += 1
+    print(f"{n} terms files rewritten")
+    return 0
+
+
+def write_terms(name, jp_texts, terms):
+    jps = " ".join(TOKEN.sub("", j) for j in jp_texts)
+    used = [(j, ens[0]) for jpl, ens, _ in terms for j in jpl if has_term(jps, j)]
+    # the user's phrasing rulings (glossary Phrasing table): every batch, checked by check
+    never = [f"never write\t{a}" + (f"  (write: {ens[0]})" if ens else "") for jpl, ens, av in terms if not jpl
+             for a in av]
+    (ROOT / f"build/terms_{name}.txt").write_text("".join(f"{j}\t{e}\n" for j, e in used)
+                                                  + "".join(f"{x}\n" for x in never)
+                                                  or "(no glossary terms in this batch)\n", encoding="utf-8", newline="\n")
 
 
 def same_key(entry):
@@ -683,6 +719,8 @@ def main(argv):
         return terms()
     if cmd == "propagate":
         return propagate()
+    if cmd == "terms-refresh":
+        return refresh_terms()
     if cmd == "fit":
         box, key = opt(args, "--box"), opt(args, "--id")
         return fit(" ".join(args), box, key)
