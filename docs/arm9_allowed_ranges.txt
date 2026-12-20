@@ -1,0 +1,17 @@
+# Allowed ARM9 binary offset ranges (arm9.bin offset = VA - 0x02000000, inclusive hex)
+# Checked by tests/test_phase7_build.py together with tools/romdiff.py --writes.
+# Relocated string literal-pool pointer slots and vacated .rodata spans are derived directly
+# from script/arm9.json + scriptio.parse_arm9_refs(orig_arm9) and verified against their original VAs.
+
+000BA0-000BA7   # ModuleParams.auto_list_start / auto_list_end
+005FFC-005FFF   # OS_GetInitArenaLo raised past Autoload[2]
+0396A4-0396A7   # arm9:save_col1_x (D13 save-slot col 1 x: +0x0B -> +0x09)
+0396C8-0396CB   # arm9:save_col2_x (D13 save-slot col 2 x: +0x3B -> +0x45)
+03BFB4-03BFB7   # arm9:unlock_hcenter_flags (H_LEFT -> H_CENTER)
+03BFD0-03BFD3   # arm9:unlock_hcenter_shift (manual strlen shift -> 0)
+0646DC-0646DF   # arm9:msg_speed (typewriter delay 2 -> 1 frame/char)
+06496C-06496F   # arm9:hook_typewriter (b hook_typewriter_step)
+06EFDC-06EFDF   # arm9:hook_nametag (b hook_nametag_center)
+1078BC-1078C7   # arm9:dayinfo_times (Day banner time-of-day cell table, 0x021078BC)
+1078C8-1078FF   # arm9:dayinfo_x (Day banner x-position table, 0x021078C8)
+123D00-125FFF   # Autoload[2] payload (hooks + relocated ARM9 strings) + 3-entry autoload_list

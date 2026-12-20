@@ -75,7 +75,7 @@ BOXES = {
     "arm9_save_slot": {
         "px": 130, "lines": 1, "max_bytes": 35,
         "shot": "work/qa/shots/box_arm9_save_slot.png",
-        "note": "Save slot row 1 (col1 Ch/Final <=44px, col2 Day/Done <=56px, col3 AM/PM/After <=60px, Clear/Corrupt <=130px; per-entry max in arm9.json)",
+        "note": "Save slot row 1 (col1 Ch/Final <=57px via 0x020396A4/C8 widen, col2 Day/Done <=48px, col3 AM/PM/After <=60px, Clear/Corrupt <=130px; per-entry max in arm9.json)",
     },
     "arm9_dialog": {
         "px": 204, "lines": 3, "max_bytes": 127,
@@ -121,10 +121,10 @@ ARM9_BOX_BY_VA = {
     # Save slot labels (with exact per-column px limits!)
     0x02112220: ("arm9_save_slot", 130),  # データが壊れています
     0x02112238: ("arm9_save_slot", 130),  # クリアデータ
-    0x0211224C: ("arm9_save_slot", 44),   # 最終話 (col 1)
-    0x02112254: ("arm9_save_slot", 44),   # 第%s話 (col 1)
-    0x0211225C: ("arm9_save_slot", 56),   # %s%s日目 (col 2)
-    0x02112268: ("arm9_save_slot", 56),   # 終了 (col 2)
+    0x0211224C: ("arm9_save_slot", 57),   # 最終話 (col 1, widened +0x06..+0x43 = 61px)
+    0x02112254: ("arm9_save_slot", 57),   # 第%s話 (col 1, widened +0x06..+0x43 = 61px)
+    0x0211225C: ("arm9_save_slot", 48),   # %s%s日目 (col 2, +0x43..+0x77 = 52px)
+    0x02112268: ("arm9_save_slot", 48),   # 終了 (col 2, +0x43..+0x77 = 52px)
     0x02112270: ("arm9_save_slot", 60),   # 午前 (col 3)
     0x02112278: ("arm9_save_slot", 60),   # 午後 (col 3)
     0x02112280: ("arm9_save_slot", 60),   # 放課後 (col 3)

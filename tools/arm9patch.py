@@ -51,6 +51,16 @@ SITE_UNLOCK_SHIFT = 0x0203BFD0
 ORIG_UNLOCK_SHIFT = bytes.fromhex("2211a0e1")  # lsr r1, r2, #2
 NEW_UNLOCK_SHIFT = bytes.fromhex("0010a0e3")   # mov r1, #0
 
+# Save-slot row 1 columns (D13): widen col 1 ("Chapter %s", 55 px) from 48 px (+0x0B..+0x3B)
+# to 60 px (+0x09..+0x45); col 2 ("Day %s%s", 46 px) is 50 px (+0x45..+0x77); col 3 unchanged.
+SITE_SAVE_COL1 = 0x020396A4
+ORIG_SAVE_COL1 = bytes.fromhex("0b0086e2")     # add r0, r6, #0x0b
+NEW_SAVE_COL1 = bytes.fromhex("090086e2")      # add r0, r6, #0x09
+
+SITE_SAVE_COL2 = 0x020396C8
+ORIG_SAVE_COL2 = bytes.fromhex("3b0086e2")     # add r0, r6, #0x3b
+NEW_SAVE_COL2 = bytes.fromhex("450086e2")      # add r0, r6, #0x45
+
 FN_GET_STR_WIDTH = 0x020DEDB8  # NNSi_G2dTextCanvasGetStringWidth(pFont, hSpace, str, pPos)
 FN_MSG_DRAW = 0x02064B10       # CMsgWindow::Draw(this, x, y, str, sp[0]=screen)
 TEXT_CANVAS_SCR1 = 0x0212EFA0  # screen 1 NNSG2dTextCanvas (+4=pFont, +8=hSpace)
@@ -314,6 +324,8 @@ def patch_arm9(arm9_orig, relocated_strings=None, zero_vacated=True):
     )
     assert_and_put(SITE_UNLOCK_FLAGS, ORIG_UNLOCK_FLAGS, NEW_UNLOCK_FLAGS, "arm9:unlock_hcenter_flags")
     assert_and_put(SITE_UNLOCK_SHIFT, ORIG_UNLOCK_SHIFT, NEW_UNLOCK_SHIFT, "arm9:unlock_hcenter_shift")
+    assert_and_put(SITE_SAVE_COL1, ORIG_SAVE_COL1, NEW_SAVE_COL1, "arm9:save_col1_x")
+    assert_and_put(SITE_SAVE_COL2, ORIG_SAVE_COL2, NEW_SAVE_COL2, "arm9:save_col2_x")
     # Day banner layout tables (English cells "Day 01 Morning"; tools/gfx_dayinfo.py, gfx/dayinfo.json)
     import gfx_dayinfo
     if gfx_dayinfo.DATA.exists():

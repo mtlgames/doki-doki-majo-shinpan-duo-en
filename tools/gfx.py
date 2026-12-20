@@ -469,18 +469,25 @@ def apply_manifest(path, files, report=True):
     return man["char"], bytes(d), problems
 
 
-def apply_all(rom, report=False):
-    """Apply every gfx/out/**/*.json manifest to rom (ndspy NintendoDSRom). Manifests on the same file stack."""
+def apply_all(rom, report=False, strict=True):
+    """Apply every gfx/out/**/*.json manifest to rom (ndspy NintendoDSRom). Manifests on the same file stack.
+    When strict=True (default), raises ValueError if any manifest reports import/palette/shared-tile problems."""
     patched = {}
 
     def files(p):
         return patched.get(p) or bytes(rom.getFileByName(p))
     n = 0
+    all_problems = []
     for man in sorted(OUT.rglob("*.json")):
-        char, data, _ = apply_manifest(man, files, report=report)
+        char, data, problems = apply_manifest(man, files, report=report)
+        if problems:
+            all_problems.append((man.relative_to(ROOT).as_posix(), problems))
         if data is not None:
             patched[char] = data
             n += 1
+    if strict and all_problems:
+        msg = "; ".join(f"{m}: {p}" for m, p in all_problems[:5])
+        raise ValueError(f"{len(all_problems)} graphics manifest(s) failed check: {msg}")
     for p, data in patched.items():
         rom.setFileByName(p, data)
     return n
