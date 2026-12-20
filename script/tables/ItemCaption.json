@@ -6,11 +6,11 @@
   "len": 82,
   "kind": "item",
   "jp": "{c2}羽織くれは様ファンクラブ会員証{c1}{nl}羽織くれは様の{nl}ファンクラブ会員証Ｎｏ４４０だ。",
-  "en": "",
+  "en": "{c2}Kureha-sama Fan Club Card{c1}{nl}A membership card for the{nl}Kureha Haori-sama Fan Club, No. 440.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -20,11 +20,11 @@
   "len": 92,
   "kind": "item",
   "jp": "{c2}姿を消した生徒会長{c1}{nl}生徒に囲まれていても、いつの間にか{nl}羽織くれはがいなくなるという情報。",
-  "en": "",
+  "en": "{c2}The Vanishing President{c1}{nl}Info that, even surrounded by students,{nl}Kureha Haori slips away unnoticed.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -34,11 +34,11 @@
   "len": 62,
   "kind": "item",
   "jp": "{c2}羽根{c1}{nl}３－Ａ教室前に落ちていた、{nl}普段は見かけない鳥の羽根。",
-  "en": "",
+  "en": "{c2}Feather{c1}{nl}An unusual bird feather that was lying{nl}outside the 3-A classroom.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -48,11 +48,11 @@
   "len": 49,
   "kind": "item",
   "jp": "{c2}鳥の写真{c1}{nl}屋上で優雅にくつろいでいた鳥の写真。",
-  "en": "",
+  "en": "{c2}Bird Photo{c1}{nl}A photo of a bird lounging gracefully{nl}on the roof.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -62,11 +62,11 @@
   "len": 82,
   "kind": "item",
   "jp": "{c2}生徒会室の印章{c1}{nl}生徒会室の扉を開けるための印。{nl}セキュリティ機能の一種のようだ。",
-  "en": "",
+  "en": "{c2}Council Room Seal{c1}{nl}The mark that opens the student council{nl}room door. Some sort of security system.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -76,11 +76,11 @@
   "len": 90,
   "kind": "item",
   "jp": "{c2}生徒会室のカギ{c1}{nl}生徒会室のカギであるペンを模したペン。{nl}いびつな形をしていて気持ち悪い。",
-  "en": "",
+  "en": "{c2}Council Room Key{c1}{nl}A pen modeled on the pen that is the{nl}council room key. Warped and creepy.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -90,11 +90,11 @@
   "len": 78,
   "kind": "item",
   "jp": "{c2}飛び去った痕跡{c1}{nl}生徒会室にて、羽織くれはが{nl}鳥に変身し飛び去ったあとの写真。",
-  "en": "",
+  "en": "{c2}Traces of Flight{c1}{nl}A council room photo, after Kureha Haori{nl}turned into a bird and flew away.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -104,11 +104,11 @@
   "len": 90,
   "kind": "item",
   "jp": "{c2}シャオマオ特製ロープ{c1}{nl}購買部で入手したロープ。頑丈なので{nl}相当な重量まで耐えられそうだ。",
-  "en": "",
+  "en": "{c2}Xiaomao's Special Rope{c1}{nl}Rope from the school store. It's tough,{nl}so it should hold a whole lot of weight.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -118,11 +118,11 @@
   "len": 76,
   "kind": "item",
   "jp": "{c2}くぼみの写真{c1}{nl}旧校舎２階にあった扉の写真。{nl}この穴…どこかで見たような…？",
-  "en": "",
+  "en": "{c2}Hollow Photo{c1}{nl}A photo of a door on the old building's{nl}2nd floor. This hole... seen it somewhere?",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -132,11 +132,11 @@
   "len": 76,
   "kind": "item",
   "jp": "{c2}ガーゴイルの珠{c1}{nl}中庭で入手したオレンジ色の珠。{nl}これがカギになるのだろう。",
-  "en": "",
+  "en": "{c2}Gargoyle Orb{c1}{nl}An orange orb found in the courtyard.{nl}This must be the key.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -146,11 +146,11 @@
   "len": 70,
   "kind": "item",
   "jp": "{c2}管理室の写真{c1}{nl}旧校舎２階にある部屋の写真。{nl}特殊な造りになっている。",
-  "en": "",
+  "en": "{c2}Control Room Photo{c1}{nl}A photo of a room on the old building's{nl}2nd floor. It has a special design.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -160,11 +160,11 @@
   "len": 88,
   "kind": "item",
   "jp": "{c2}忍者少女のブロマイド{c1}{nl}忍者の衣装に身を包んだ少女の写真。{nl}あまりコメントはしたくない。",
-  "en": "",
+  "en": "{c2}Ninja Girl Photo{c1}{nl}A photo of a girl in a ninja outfit.{nl}I'd rather not comment.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -174,11 +174,11 @@
   "len": 64,
   "kind": "item",
   "jp": "{c2}コスショメメントの広告{c1}{nl}商店街にある{nl}コスプレショップの広告。",
-  "en": "",
+  "en": "{c2}CosShop Memento Ad{c1}{nl}An ad for a cosplay shop{nl}in the shopping district.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -188,11 +188,11 @@
   "len": 66,
   "kind": "item",
   "jp": "{c2}かもめの秘密{c1}{nl}かもめが例の忍者少女だと{nl}決定付けられる証言内容。",
-  "en": "",
+  "en": "{c2}Kamome's Secret{c1}{nl}Testimony that proves Kamome{nl}is that ninja girl.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -202,11 +202,11 @@
   "len": 74,
   "kind": "item",
   "jp": "{c2}書庫のカギ{c1}{nl}旧校舎で発見した隠し通路の{nl}先の扉を開けるのに必要なカギだ。",
-  "en": "",
+  "en": "{c2}Archive Key{c1}{nl}The key to the door at the end of the{nl}hidden passage in the old building.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -216,11 +216,11 @@
   "len": 68,
   "kind": "item",
   "jp": "{c2}凍りついた本の写真{c1}{nl}旧校舎の書庫で見つけた本。{nl}凍り付いている…。",
-  "en": "",
+  "en": "{c2}Frozen Book Photo{c1}{nl}A book from the old building's archive.{nl}It's frozen solid...",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -230,11 +230,11 @@
   "len": 72,
   "kind": "item",
   "jp": "{c2}冷凍逆パンダの写真{c1}{nl}氷付けにされた逆パンダの写真。{nl}…生きているのか？",
-  "en": "",
+  "en": "{c2}Frozen Reverse Panda Photo{c1}{nl}A photo of a Reverse Panda frozen in ice.{nl}...Is it still alive?",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -244,11 +244,11 @@
   "len": 78,
   "kind": "item",
   "jp": "{c2}魔除けの鈴{c1}{nl}渚烈火にもらった魔除けの鈴。{nl}ルルやクロが近寄れなくなるらしい。",
-  "en": "",
+  "en": "{c2}Charm Bell{c1}{nl}A demon-warding bell from Rekka Nagisa.{nl}It seems to keep Lulu and Kuro away.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -258,11 +258,11 @@
   "len": 86,
   "kind": "item",
   "jp": "{c2}渚烈火のハンカチ{c1}{nl}烈火が手当ての際に使用したハンカチ。{nl}あとで返してやらないとな…。",
-  "en": "",
+  "en": "{c2}Rekka Nagisa's Handkerchief{c1}{nl}Rekka used it when she patched me up.{nl}I'll have to give it back later...",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -272,11 +272,11 @@
   "len": 53,
   "kind": "item",
   "jp": "{c2}焦げた制服の写真{c1}{nl}オ、オレのポリシーに焦げ痕を…。",
-  "en": "",
+  "en": "{c2}Scorched Uniform Photo{c1}{nl}M-my policy... it's got burn marks...",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -286,11 +286,11 @@
   "len": 74,
   "kind": "item",
   "jp": "{c2}渚烈火の耳飾り{c1}{nl}渚烈火がつけていた耳飾り。{nl}戦闘の際に落としたのだろう。",
-  "en": "",
+  "en": "{c2}Rekka Nagisa's Earring{c1}{nl}An earring Rekka Nagisa was wearing.{nl}She must have dropped it in the fight.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -300,11 +300,11 @@
   "len": 76,
   "kind": "item",
   "jp": "{c2}コウモリのマスコット♂{c1}{nl}ねおんからもらったマスコット。{nl}「よろしくだキー」",
-  "en": "",
+  "en": "{c2}Bat Mascot (Male){c1}{nl}A mascot Neon gave me.{nl}\"Nice to meet ya, kee!\"",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -314,11 +314,11 @@
   "len": 66,
   "kind": "item",
   "jp": "{c2}ねおんのハンカチ{c1}{nl}ねおんのハンカチ。{nl}彼女の衣装に似合う装飾だ。",
-  "en": "",
+  "en": "{c2}Neon's Handkerchief{c1}{nl}Neon's handkerchief. The frills{nl}match her outfit.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -328,11 +328,11 @@
   "len": 90,
   "kind": "item",
   "jp": "{c2}コウモリのマスコット♀{c1}{nl}ねおんが持っていたマスコット。{nl}「ご主人様がいなくて寂しいキー」",
-  "en": "",
+  "en": "{c2}Bat Mascot (Female){c1}{nl}A mascot Neon was carrying.{nl}\"I'm lonely without my master, kee!\"",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -342,11 +342,11 @@
   "len": 78,
   "kind": "item",
   "jp": "{c2}紫水晶{c1}{nl}天使界から送られてきた証拠品。{nl}桜ひめきに関する物のようだけれど…。",
-  "en": "",
+  "en": "{c2}Amethyst{c1}{nl}Evidence sent from the Angel World.{nl}It seems to involve Himeki Sakura...",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -356,11 +356,11 @@
   "len": 80,
   "kind": "item",
   "jp": "{c2}ころんの薬{c1}{nl}桜ひめきに預けていたころんの薬。{nl}人間界の物質ではないという話だ。",
-  "en": "",
+  "en": "{c2}Koron's Medicine{c1}{nl}Medicine Koron left with Himeki Sakura.{nl}Supposedly not from the human world.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -370,11 +370,11 @@
   "len": 76,
   "kind": "item",
   "jp": "{c2}桜ひめきの名刺{c1}{nl}桜ひめきの名刺。見かけによらず{nl}名刺はしっかりとしている。",
-  "en": "",
+  "en": "{c2}Himeki Sakura's Business Card{c1}{nl}Himeki Sakura's card. Unlike her looks,{nl}it's very proper.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -384,11 +384,11 @@
   "len": 56,
   "kind": "item",
   "jp": "{c2}紫の紋章{c1}{nl}紫色の紋章。{nl}音符のような絵が刻まれている。",
-  "en": "",
+  "en": "{c2}Purple Crest{c1}{nl}A purple crest, engraved with{nl}something like a musical note.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -398,11 +398,11 @@
   "len": 50,
   "kind": "item",
   "jp": "{c2}黄の紋章{c1}{nl}黄色の紋章。{nl}太陽の絵が刻まれている。",
-  "en": "",
+  "en": "{c2}Yellow Crest{c1}{nl}A yellow crest, engraved{nl}with a sun.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -412,11 +412,11 @@
   "len": 50,
   "kind": "item",
   "jp": "{c2}青の紋章{c1}{nl}青色の紋章。{nl}波紋の絵が刻まれている。",
-  "en": "",
+  "en": "{c2}Blue Crest{c1}{nl}A blue crest, engraved{nl}with ripples.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -426,11 +426,11 @@
   "len": 50,
   "kind": "item",
   "jp": "{c2}緑の紋章{c1}{nl}緑色の紋章。{nl}若葉の絵が刻まれている。",
-  "en": "",
+  "en": "{c2}Green Crest{c1}{nl}A green crest, engraved{nl}with young leaves.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -440,11 +440,11 @@
   "len": 48,
   "kind": "item",
   "jp": "{c2}赤の紋章{c1}{nl}赤色の紋章。{nl}炎の絵が刻まれている。",
-  "en": "",
+  "en": "{c2}Red Crest{c1}{nl}A red crest, engraved{nl}with flames.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -454,11 +454,11 @@
   "len": 82,
   "kind": "item",
   "jp": "{c2}体育倉庫のカギ{c1}{nl}職員室から借りてきたカギ。{nl}これでいつでも体育倉庫に侵入できる。",
-  "en": "",
+  "en": "{c2}Gym Storeroom Key{c1}{nl}Borrowed from the staff room. Now I can{nl}sneak into the gym storeroom anytime.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -468,11 +468,11 @@
   "len": 82,
   "kind": "item",
   "jp": "{c2}体育倉庫のカギ{c1}{nl}職員室から借りてきたカギ。{nl}これでいつでも体育倉庫に侵入できる。",
-  "en": "",
+  "en": "{c2}Gym Storeroom Key{c1}{nl}Borrowed from the staff room. Now I can{nl}sneak into the gym storeroom anytime.",
   "max": 208,
   "box": "item_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  }
 ]

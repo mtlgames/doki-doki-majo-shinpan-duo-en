@@ -1222,11 +1222,11 @@
   "len": 54,
   "kind": "msg",
   "jp": "ウンジャロウゲロッパ～{nl}ゲホダベドベドベニャアア～！！",
-  "en": "",
+  "en": "Unjaro-gerroppa~{nl}Gehodabe-dobedobe-nyaaaa~!!",
   "max": 210,
   "box": "script_msg",
   "speaker": "悪魔クロ",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 22,
   "face": -1

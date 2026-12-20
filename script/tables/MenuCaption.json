@@ -6,11 +6,11 @@
   "len": 34,
   "kind": "caption",
   "jp": "これまでの進行状況をセーブします。",
-  "en": "",
+  "en": "Save your progress so far.",
   "max": 999,
   "box": "menu_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -20,11 +20,11 @@
   "len": 36,
   "kind": "caption",
   "jp": "保存している進行状況をロードします。",
-  "en": "",
+  "en": "Load your saved progress.",
   "max": 999,
   "box": "menu_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -34,11 +34,11 @@
   "len": 38,
   "kind": "caption",
   "jp": "逆パンダ、うさ丸の捕獲数を表示します。",
-  "en": "",
+  "en": "Show how many Reverse Pandas and Usamaru you've caught.",
   "max": 999,
   "box": "menu_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -48,11 +48,11 @@
   "len": 40,
   "kind": "caption",
   "jp": "これまでに取得した証拠一覧を表示します。",
-  "en": "",
+  "en": "Show a list of the evidence you've collected so far.",
   "max": 999,
   "box": "menu_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -62,11 +62,11 @@
   "len": 54,
   "kind": "caption",
   "jp": "探索時のタッチ方法やサウンド音量などの設定を行います。",
-  "en": "",
+  "en": "Change settings such as the touch controls while exploring and the sound volume.",
   "max": 999,
   "box": "menu_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -76,11 +76,11 @@
   "len": 68,
   "kind": "caption",
   "jp": "タッチ方式と魔女チェックモードでのキャラクター表示方法を設定します。",
-  "en": "",
+  "en": "Set the touch controls and how characters are displayed in Witch Check mode.",
   "max": 999,
   "box": "menu_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -90,11 +90,11 @@
   "len": 26,
   "kind": "caption",
   "jp": "各種音量の設定を行います。",
-  "en": "",
+  "en": "Adjust the various volume levels.",
   "max": 999,
   "box": "menu_caption",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  }
 ]

@@ -22,7 +22,7 @@ scripts: Logue/Chapter00.json ScriptSceneData/Chapter00.json ScriptCharaData/Cha
 A muffled late-night phone call; Akuji (a third-year, self-styled "bad boy", hero of game 1) wakes in Angel World. A
 pre-recorded archangel voice and a timid little demon, Claudia Rivaldia (Akuji shortens it to "Kuro"), tell him the
 Angel Council has picked him for another witch hunt. Kuro was a demon captured by Angel World and "converted" 400 years
-ago; she now holds the rank of navigator angel ("navi angel") and calls Akuji "Shimobe-sama" (servant). If he refuses
+ago; she now holds the rank of navigator angel ("navi angel") and calls Akuji "Servant-sama" (servant). If he refuses
 or fails he becomes an "Ultimate Goodman", shown by a video of the brainwashed philanthropist Francis Zabimond, who
 turns out to be Kiichiro Yamada from game 1 in disguise ("FZ Yamada").
 
@@ -135,8 +135,8 @@ Lulu is back and calls everyone "peasants".
 | Character | Sex | Role | Relation to Akuji | Witch? |
 |---|---|---|---|---|
 | Akuji Nishimura | M | protagonist, third-year placed in 2-A; "bad boy" in a black uniform; works at the café | - | no |
-| Kuro (Claudia Rivaldia) | F | navi angel for this hunt; actually a demon converted by Angel World, 400 years ago; timid, grovelling, slips into evil cackles | calls him Shimobe-sama | no (demon) |
-| Lulu | F | angel, Akuji's guide in game 1; Kuro's "master"; lazy, lecherous "old-man angel" | calls him Shimobe / peasant | no |
+| Kuro (Claudia Rivaldia) | F | navi angel for this hunt; actually a demon converted by Angel World, 400 years ago; timid, grovelling, slips into evil cackles | calls him Servant-sama | no (demon) |
+| Lulu | F | angel, Akuji's guide in game 1; Kuro's "master"; lazy, lecherous "old-man angel" | calls him Servant / peasant | no |
 | Koron Seika | F | Master's adopted daughter, 2-A, home-ec club; catchphrase "too amazing~" | childhood-style buddy, "Aku-chan" | no; reveal ch7: reborn god Patissiel |
 | Master | M | café owner, Koron's adoptive father, stingy deadpan joker | relative, landlord, unpaid boss | no |
 | Kureha Haori | F | student council president, rich family, huge appetite | ally, "Nishimura-kun" | yes, ch0 (bird shapeshifter) |

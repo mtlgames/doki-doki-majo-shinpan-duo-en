@@ -38,7 +38,8 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | ペロケ | Peroke | 82 | | |
 | 天使サノメ | Angel Sanome / Sanome | 82 | nameplate form "Angel Sanome" | |
 | サノメ | Sanome | | angel | |
-| 神洲セイジ / セイジ | Seiji / Kamisu | 82 | | |
+| 神洲セイジ | Seiji Kamisu / Seiji | 82 | full name in lists | |
+| セイジ | Seiji | | | |
 | 赤井まほ / まほ | Maho | 82 | Maho Akai | |
 | 安倍マリア / マリア | Maria | 82 | Maria Abe | |
 | 小田れんげ / れんげ | Renge | 82 | Renge Oda | |
@@ -51,15 +52,15 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 羽織くれは / くれは | Kureha | 82 | Kureha Haori, student council president | |
 | 比路ソフィ / ソフィ | Sophy | 82 | Sophy Hiro | Sophie |
 | 友里かもめ / かもめ | Kamome | 82 | Kamome Tomozato | Yuri |
-| 双葉なみ | Nami Futaba | 82 | twin, girl | |
-| 双葉なぎ | Nagi Futaba | 82 | twin, BOY who wears girls' clothes (he/him) | |
+| 双葉なみ | Nami Futaba / Nami | 82 | twin, girl ("Nami" only where the full name can't fit, e.g. 双葉なみ＆なぎ -> Nami & Nagi Futaba / Nami & Nagi) | |
+| 双葉なぎ | Nagi Futaba / Nagi | 82 | twin, BOY who wears girls' clothes (he/him) | |
 | なみ＆なぎ | Nami & Nagi | 82 | | |
 | 渚烈火 / 渚　烈火 / 烈火 | Rekka | 82 | Rekka Nagisa | |
 | 理澄ねおん / ねおん | Neon | 82 | Neon Rizumi | |
 | 桜ひめき / ひめき | Himeki | 82 | Himeki Sakura | |
 | 穂真あかり | Akari Homa | 82 | Maho Akai in disguise (revealed ch. 4: don't hint earlier) | |
 | 代千ちよ | Chiyo Daisen | 82 | | |
-| 紫仔ゆかり | Yukari Yukarishi | 82 | | |
+| 紫仔ゆかり | Yukari Yukarishi / Yukari | 82 | "Yukari" only where the full name can't fit (Free Witch Check list, 78 px) | |
 | 長南みなみ | Minami Osanami | 82 | | |
 | 狩枝えりか | Erika Karieda | 82 | | |
 | 浪丘オミナ | Omina Namioka | 82 | | |
@@ -67,7 +68,7 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 瑞井いずみ | Izumi Mizui | 82 | | |
 | 日麻里まり | Mari Himari | 82 | | |
 | 木崎さき | Saki Kisaki | 82 | | |
-| 三鬼松まきみ | Makimi Mikimatsu | 82 | | |
+| 三鬼松まきみ | Makimi Mikimatsu / Makimi | 82 | nameplate and lists "Makimi" (full name is 87 px) | |
 | 山田喜一郎 | Kiichiro Yamada | 82 | | |
 | 武藤トム | Tom Muto | 82 | | |
 | シャオマオ | Xiaomao | 82 | | Shaomao |
@@ -78,8 +79,27 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | マッホマン | Mahho Man | 82 | | |
 | パティシエル | Patissiel | 82 | the reborn god; Koron (revealed ch. 7) | |
 | 幻妖斎 | Gen'yosai | 82 | | |
-| 担任の先生 | Homeroom Teacher | 82 | nameplate | |
-| 校内放送 | PA Announcement | 82 | nameplate | |
+| 担任の先生 | Teacher / homeroom teacher | 82 | nameplate "Teacher" (Akuji's homeroom teacher; "Homeroom Teacher" is 95 px) | |
+| 校内放送 | PA System / announcement | 82 | nameplate "PA System" | |
+| マスター | Master | 82 | café master (nameplate) | |
+| お師匠様 | Mentor | | what Kuro calls Lulu | |
+| ゲンブ | Genbu | 82 | | |
+| カバ彦 | Kabahiko | 82 | | |
+| シゲル | Shigeru | 82 | | |
+| Ｍ仮面 | M Mask | 82 | calls himself マシュマロ仮面 Marshmallow Mask | |
+| どきどきチェッカー | Doki-Doki Checker | | | |
+| 熾天使 | Seraph | | | |
+| 大天使 | Archangel | | | |
+| 大天使様 | Archangel | | a title: no -sama needed ("the Archangel", "Lord Archangel") | |
+| 天使評議会 | Angel Council | | | |
+| 人間界 | Human World | | | |
+| プルマージュ | Plumage | | god of the Angel World (プルマージュ様 Plumage-sama) | |
+| 魔女判定機 | Witch Detector | | | |
+| 魔女契約 | witch contract | | | |
+| 委員長 | Class Rep | | | |
+| 購買部 | school store | | | |
+| アルティメット・グッドマン | Ultimate Goodman | | | |
+| フランシス・ザビモンド | Francis Zabimond | | | |
 | 男子生徒 | Male Student | 82 | nameplate | |
 | 女子生徒 | Female Student | 82 | nameplate | |
 | ナレーション | Narration | 82 | nameplate | |
@@ -110,6 +130,12 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 天桜守学園 | Tenoumori Academy | | the school (reading unconfirmed) | |
 | 星嶺街 | Seirei | | Akuji's home town | |
 | ライ太 | Raita | 82 | | |
+
+## Not enforced (common words; use these forms where they are names or nameplates)
+- Nameplates: おっちゃん Old Man, おばちゃん Old Lady, 店員 Clerk, 声 Voice, みんな Everyone, 男子生徒 Male Student, 女子生徒 Female Student.
+- ちょい悪 -> bad boy (Akuji's self-image; ちょい悪道 the bad-boy path; チョイワル as a taunt: wannabe bad boy).
+- Akuji's nicknames: あーたん A-tan (Renge), ジョーさん Joe-san (Kamome), アクジ殿 Akuji-dono (Makimi), 少年 kiddo (Himeki), オニーサン Mister (Xiaomao), ストーカーセンパイ Stalker-senpai (Chiyo). Self-names: れんげどん Renge-don, メリィたん Merry-tan. Renge's tic うに -> "uni".
+- Kuro: センエツながら "If I may be so bold...", キョウシュク "Begging your pardon", 死んでオワビ "atone with my life", ククッ "Heh heh...". マーローくん speaks katakana robot-speech -> ALL CAPS.
 
 ## Decisions from earlier batches
 - <batch> <JP> -> <EN> (reason)

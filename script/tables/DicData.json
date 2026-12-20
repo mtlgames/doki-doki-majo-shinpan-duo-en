@@ -6,11 +6,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -20,11 +20,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -34,11 +34,11 @@
   "len": 16,
   "kind": "dic",
   "jp": "魔女探しについて",
-  "en": "",
+  "en": "About the Witch Hunt",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -48,11 +48,11 @@
   "len": 18,
   "kind": "dic",
   "jp": "天使・魔女について",
-  "en": "",
+  "en": "Angels & Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -62,11 +62,11 @@
   "len": 16,
   "kind": "dic",
   "jp": "対人関係について",
-  "en": "",
+  "en": "Relationships",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -76,11 +76,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -90,11 +90,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -104,11 +104,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -118,11 +118,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -132,11 +132,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系3",
-  "en": "",
+  "en": "General 3",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -146,11 +146,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -160,11 +160,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -174,11 +174,11 @@
   "len": 18,
   "kind": "dic",
   "jp": "天使・魔女について",
-  "en": "",
+  "en": "Angels & Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -188,11 +188,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -202,11 +202,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -216,11 +216,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -230,11 +230,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -244,11 +244,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系3",
-  "en": "",
+  "en": "General 3",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -258,11 +258,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -272,11 +272,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -286,11 +286,11 @@
   "len": 18,
   "kind": "dic",
   "jp": "外見・格好について",
-  "en": "",
+  "en": "About Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -300,11 +300,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -314,11 +314,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -328,11 +328,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -342,11 +342,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -356,11 +356,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -370,11 +370,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -384,11 +384,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -398,11 +398,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -412,11 +412,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -426,11 +426,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -440,11 +440,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -454,11 +454,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -468,11 +468,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -482,11 +482,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -496,11 +496,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話3",
-  "en": "",
+  "en": "Appeal & Chat 3",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -510,11 +510,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -524,11 +524,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -538,11 +538,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -552,11 +552,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -566,11 +566,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -580,11 +580,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -594,11 +594,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -608,11 +608,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -622,11 +622,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -636,11 +636,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -650,11 +650,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -664,11 +664,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -678,11 +678,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -692,11 +692,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -706,11 +706,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -720,11 +720,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -734,11 +734,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -748,11 +748,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -762,11 +762,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -776,11 +776,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -790,11 +790,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -804,11 +804,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -818,11 +818,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -832,11 +832,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -846,11 +846,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -860,11 +860,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -874,11 +874,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -888,11 +888,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -902,11 +902,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -916,11 +916,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -930,11 +930,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -944,11 +944,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -958,11 +958,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -972,11 +972,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -986,11 +986,11 @@
   "len": 16,
   "kind": "dic",
   "jp": "マスターについて",
-  "en": "",
+  "en": "About the Master",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1000,11 +1000,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1014,11 +1014,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1028,11 +1028,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1042,11 +1042,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1056,11 +1056,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1070,11 +1070,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1084,11 +1084,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1098,11 +1098,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1112,11 +1112,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1126,11 +1126,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1140,11 +1140,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1154,11 +1154,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1168,11 +1168,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1182,11 +1182,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1196,11 +1196,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1210,11 +1210,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1224,11 +1224,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1238,11 +1238,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1252,11 +1252,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1266,11 +1266,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "オタクについて",
-  "en": "",
+  "en": "About Otaku",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1280,11 +1280,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1294,11 +1294,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1308,11 +1308,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1322,11 +1322,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1336,11 +1336,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1350,11 +1350,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1364,11 +1364,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1378,11 +1378,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1392,11 +1392,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1406,11 +1406,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1420,11 +1420,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1434,11 +1434,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1448,11 +1448,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1462,11 +1462,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1476,11 +1476,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1490,11 +1490,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1504,11 +1504,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1518,11 +1518,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1532,11 +1532,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1546,11 +1546,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1560,11 +1560,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1574,11 +1574,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1588,11 +1588,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1602,11 +1602,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔物について",
-  "en": "",
+  "en": "About Monsters",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1616,11 +1616,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1630,11 +1630,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1644,11 +1644,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1658,11 +1658,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1672,11 +1672,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1686,11 +1686,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1700,11 +1700,11 @@
   "len": 16,
   "kind": "dic",
   "jp": "アイドルについて",
-  "en": "",
+  "en": "About Idols",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1714,11 +1714,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1728,11 +1728,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1742,11 +1742,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1756,11 +1756,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1770,11 +1770,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1784,11 +1784,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1798,11 +1798,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "仕事について",
-  "en": "",
+  "en": "About Work",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1812,11 +1812,11 @@
   "len": 18,
   "kind": "dic",
   "jp": "天使・魔女について",
-  "en": "",
+  "en": "Angels & Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1826,11 +1826,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1840,11 +1840,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1854,11 +1854,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1868,11 +1868,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1882,11 +1882,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1896,11 +1896,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1910,11 +1910,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1924,11 +1924,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1938,11 +1938,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1952,11 +1952,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1966,11 +1966,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1980,11 +1980,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -1994,11 +1994,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2008,11 +2008,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2022,11 +2022,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2036,11 +2036,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2050,11 +2050,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2064,11 +2064,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2078,11 +2078,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "商品について",
-  "en": "",
+  "en": "About the Goods",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2092,11 +2092,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "購買部について",
-  "en": "",
+  "en": "About the School Store",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2106,11 +2106,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2120,11 +2120,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2134,11 +2134,11 @@
   "len": 6,
   "kind": "dic",
   "jp": "汎用系",
-  "en": "",
+  "en": "General",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2148,11 +2148,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2162,11 +2162,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2176,11 +2176,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "外見について",
-  "en": "",
+  "en": "About Looks",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2190,11 +2190,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2204,11 +2204,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2218,11 +2218,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2232,11 +2232,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2246,11 +2246,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2260,11 +2260,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2274,11 +2274,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2288,11 +2288,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2302,11 +2302,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2316,11 +2316,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2330,11 +2330,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2344,11 +2344,11 @@
   "len": 6,
   "kind": "dic",
   "jp": "汎用系",
-  "en": "",
+  "en": "General",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2358,11 +2358,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2372,11 +2372,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2386,11 +2386,11 @@
   "len": 6,
   "kind": "dic",
   "jp": "汎用系",
-  "en": "",
+  "en": "General",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2400,11 +2400,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2414,11 +2414,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2428,11 +2428,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2442,11 +2442,11 @@
   "len": 6,
   "kind": "dic",
   "jp": "汎用系",
-  "en": "",
+  "en": "General",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2456,11 +2456,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2470,11 +2470,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2484,11 +2484,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2498,11 +2498,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2512,11 +2512,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2526,11 +2526,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2540,11 +2540,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2554,11 +2554,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2568,11 +2568,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2582,11 +2582,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2596,11 +2596,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2610,11 +2610,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2624,11 +2624,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2638,11 +2638,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2652,11 +2652,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2666,11 +2666,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2680,11 +2680,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2694,11 +2694,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2708,11 +2708,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2722,11 +2722,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2736,11 +2736,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2750,11 +2750,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2764,11 +2764,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2778,11 +2778,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系3",
-  "en": "",
+  "en": "General 3",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2792,11 +2792,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2806,11 +2806,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2820,11 +2820,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2834,11 +2834,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2848,11 +2848,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2862,11 +2862,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2876,11 +2876,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2890,11 +2890,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2904,11 +2904,11 @@
   "len": 14,
   "kind": "dic",
   "jp": "アピール・会話",
-  "en": "",
+  "en": "Appeal & Chat",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2918,11 +2918,11 @@
   "len": 8,
   "kind": "dic",
   "jp": "共通辞書",
-  "en": "",
+  "en": "Common Words",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2932,11 +2932,11 @@
   "len": 12,
   "kind": "dic",
   "jp": "魔女について",
-  "en": "",
+  "en": "About Witches",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2946,11 +2946,11 @@
   "len": 10,
   "kind": "dic",
   "jp": "外見・格好",
-  "en": "",
+  "en": "Looks & Clothes",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2960,11 +2960,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話1",
-  "en": "",
+  "en": "Appeal & Chat 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2974,11 +2974,11 @@
   "len": 15,
   "kind": "dic",
   "jp": "アピール・会話2",
-  "en": "",
+  "en": "Appeal & Chat 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -2988,11 +2988,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系1",
-  "en": "",
+  "en": "General 1",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  },
  {
@@ -3002,11 +3002,11 @@
   "len": 7,
   "kind": "dic",
   "jp": "汎用系2",
-  "en": "",
+  "en": "General 2",
   "max": 140,
   "box": "dic_data",
   "speaker": "",
-  "status": "todo",
+  "status": "done",
   "notes": ""
  }
 ]

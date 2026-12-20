@@ -7,8 +7,8 @@ General devices:
 - Akuji's thoughts: a line with no speaker tag in first person = his monologue, no quotes. Thoughts inside a
   spoken line are wrapped in （）in JP; keep them in plain parentheses: (Great... another pain in the neck.)
 - ちょい悪 = "bad boy" (ちょい悪らしい -> "bad-boy-ish", "very bad boy of me").
-- シモベ: Kuro's シモベ様 -> "Shimobe-sama" (to match glossary "Peasant Shimobe"); the generic word (a witch becoming
-  Akuji's シモベ) -> "servant". Flagged for a ruling.
+- シモベ (ruled, glossary): Kuro's シモベ様 -> "Servant-sama"; Lulu's 愚民シモベ -> "Peasant Servant", her bare
+  シモベ -> "Servant" (as a name); the generic word (a witch becoming Akuji's シモベ) -> "servant". Never "Shimobe".
 - Name order Western; honorifics hyphenated. Who uses which form of Akuji's name is part of each voice (column 2).
 
 ## Voice table
@@ -16,8 +16,8 @@ General devices:
 | Character | JP markers | English devices to carry them |
 |---|---|---|
 | Akuji Nishimura | オレ; rough ～じゃねぇか, ～だろうが, ったく, うぜぇ, ～やがって; constant tsukkomi (なんでだよ！); calls himself ちょい悪 | Contractions and clipped openers ("Geez.", "Tch."); rhetorical-question comebacks ("Why would I--", "Since when?!"); "ya" sparingly; exasperated "Seriously?!"; no swearing past "damn". Straight man: short, punchy retorts, lots of "!!" |
-| Kuro | ウチ; stacked over-politeness ～でございますのです, ～ますです; センエツながら, キョウシュクですが; 死んでオワビを / セップク / フクドク; ヒイィッ; sinister ククク and slips (ゴミ虫, 下等生…ニンゲン) then grovelling; calls Akuji シモベ様, Lulu ルル師匠 / お師匠様 | Redundant formal padding ("I most humbly beg to submit, if I may"); fixed openers: センエツながら -> "If I may be so bold...", キョウシュクですが -> "Begging your pardon..."; "I shall atone with my life!" / "seppuku" / "poison myself"; shrieks "Eeeek!"; dark slips as "Kukuku... worthless worms-- er, humans"; addresses: "Shimobe-sama", "Master Lulu". Timid and grovelling, NOT bossy |
-| Lulu | ルル様 (self, third person); ～です/ですよ～ tacked onto rude verbs (読みやがれなのです); ぐへへへ, じゅるっ; オナゴ; calls Akuji シモベ / 愚民 / シモジモ | Refers to herself as "Lulu-sama" / "the great Lulu-sama"; rude imperative + cutesy tail ("Read it yourself, you peasant~"); lecherous old-man leer "Guhehehe", "*slurp*", "lassies", "hubba"; "Shimobe", "peasant" |
+| Kuro | ウチ; stacked over-politeness ～でございますのです, ～ますです; センエツながら, キョウシュクですが; 死んでオワビを / セップク / フクドク; ヒイィッ; sinister ククク and slips (ゴミ虫, 下等生…ニンゲン) then grovelling; calls Akuji シモベ様, Lulu ルル師匠 / お師匠様 | Redundant formal padding ("I most humbly beg to submit, if I may"); fixed openers: センエツながら -> "If I may be so bold...", キョウシュクですが -> "Begging your pardon..."; "I shall atone with my life!" / "seppuku" / "poison myself"; shrieks "Eeeek!"; dark slips as "Kukuku... worthless worms-- er, humans"; addresses: "Servant-sama", "Master Lulu". Timid and grovelling, NOT bossy |
+| Lulu | ルル様 (self, third person); ～です/ですよ～ tacked onto rude verbs (読みやがれなのです); ぐへへへ, じゅるっ; オナゴ; calls Akuji シモベ / 愚民 / シモジモ | Refers to herself as "Lulu-sama" / "the great Lulu-sama"; rude imperative + cutesy tail ("Read it yourself, you peasant~"); lecherous old-man leer "Guhehehe", "*slurp*", "lassies", "hubba"; "Servant", "peasant" |
 | Koron Seika | ころん (self, third person); すごすぎる～ catchphrase; ～だよ, ～なのです; アクちゃん, アクジ隊長, くれはさん, クロちゃん | Talks about herself as "Koron"; catchphrase always "too amazing~!" (way too ~); bouncy exclamations; childlike logic delivered with full confidence; "Aku-chan", "Captain Akuji", "Kureha-san", "Kuro-chan" |
 | Kureha Haori | 私/わたし; refined ～わ, ～かしら, ～なさい; 破廉恥！; 生徒会長として; 西村くん; flustered syllable-split よ・け・い・な・お・せ・わ | Poised, slightly formal full sentences ("Would you mind...?", "I suppose"); scolding "Indecent!" / "Shameless!"; "As student council president..."; "Nishimura-kun"; spaced-out shouts "Mind. Your. Own. Business!" when she cracks |
 | Sophy Hiro | わたくし; ～ですわ, ～ですの, ～ませ; 西村様, 羽織様, 聖花様; うふふ | Gentle, old-fashioned courtesy: "I daresay", "if you please", "is it not?"; never contracts; "-sama" for everyone; "Ufufu"; treats animals and trees as people without irony |
@@ -68,7 +68,7 @@ General devices:
 - `Logue/Chapter02/00_0_000.dat:1839` じゃじゃーん！！{nl}超美少女大天使様の登場なのですよ～！
   -> `Ta-daaah!! Behold the entrance{nl}of the ultra-gorgeous Great Angel~!`
 - `Logue/Chapter02/00_0_000.dat:2532` あとは面倒なので、{nl}シモベが勝手に読みやがれなのです。
-  -> `The rest is a bother, so read it{nl}your own darn self, Shimobe~.`
+  -> `The rest is a bother, so read it{nl}your own darn self, Servant~.`
 - `Logue/Chapter02/00_0_000.dat:26B5` ぐへへへへ…{nl}この、衣装のスキマから見える{nl}肌と鎖かたびらのコントラスト！
   -> `Guhehehe...{nl}Skin peeking through the outfit's{nl}gaps against the chain mail!`
 

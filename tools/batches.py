@@ -166,7 +166,8 @@ def lines(en):
 
 def width(line, entry):
     """One line's width in pixels (native VWF; a % conversion counts as 8 wide characters: names and numbers)."""
-    line = PRINTF.sub("W" * 8, line)
+    # save-slot labels format one full-width digit per %s (arm9 digit tables, 12 px); elsewhere %s is a name
+    line = PRINTF.sub("０" if entry.get("box") == "arm9_save_slot" else "W" * 8, line)
     return font.text_width(line, _WIDTHS)
 
 

@@ -100,6 +100,13 @@ def test_marker_build_in_tmp(tmp_path):
 
     rom = ndspy.rom.NintendoDSRom(new_bytes)
     names = sorted(rom.filenames.filenameOf(i) for i in range(len(rom.files)))
+    en_symbols = {ln.split("=", 1)[1] for ln in (ROOT / "tbl/en.tbl").read_text(encoding="utf-8").splitlines()
+                  if "=" in ln and not ln.startswith("#")}
+
+    class _NoSymbols:  # JP_CHAR without the symbols English may use (… ♪ ★ ― ～)
+        @staticmethod
+        def search(t):
+            return scriptio.JP_CHAR.search("".join(c for c in t if c not in en_symbols))
     # Re-parse every rebuilt script and table; assert zero Japanese characters remain in translatable fields
     jp_left = []
     for n in names:
@@ -107,22 +114,22 @@ def test_marker_build_in_tmp(tmp_path):
         if n.startswith("_Data/Script/") and n not in scriptio.LEGACY_UNUSED_SET:
             spans, _ = scriptio.parse_script_file(n, data)
             for s in spans:
+                # cp932: translated lines (which the marker build keeps) may hold en.tbl symbols (○ ♪ …)
                 try:
-                    t = s.raw.decode("ascii")
+                    t = s.raw.decode("cp932")
                 except UnicodeDecodeError:
-                    # Only {var:...} / 0x1B controls contain non-ASCII? Wait: 0x1B < 0x80 so all ASCII!
                     jp_left.append((n, s.offset, s.raw.hex()))
                     continue
-                if scriptio.JP_CHAR.search(t):
+                if _NoSymbols.search(t):
                     jp_left.append((n, s.offset, t))
         elif scriptio.table_kind(n):
             spans, _ = scriptio.parse_table_file(n, data)
             for s in spans:
                 try:
-                    t = s.raw.decode("ascii")
+                    t = s.raw.decode("cp932")
                 except UnicodeDecodeError:
                     jp_left.append((n, s.offset, s.raw.hex()))
                     continue
-                if scriptio.JP_CHAR.search(t):
+                if _NoSymbols.search(t):
                     jp_left.append((n, s.offset, t))
     assert jp_left == [], f"leftover JP in marker build: {jp_left[:5]}"
