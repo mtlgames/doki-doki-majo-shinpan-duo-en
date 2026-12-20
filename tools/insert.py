@@ -430,7 +430,12 @@ def apply_all(rom, lang="en", marker=False, overrides=None, apply_engine=True):
         new_arm9, arm9_writes, arm9_info = arm9patch.patch_arm9(arm9_orig, reloc)
         rom.arm9 = new_arm9
 
+    # Graphics text redrawn in English (gfx/out/**/*.json manifests + PNGs, tools/gfx.py)
+    import gfx
+    gfx_files = 0 if marker else gfx.apply_all(rom)
+
     return {
+        "gfx_files_patched": gfx_files,
         "replaced_entries": replaced_count,
         "scripts_patched": scripts_patched,
         "tables_patched": tables_patched,

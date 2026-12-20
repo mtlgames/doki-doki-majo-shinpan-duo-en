@@ -1,0 +1,18 @@
+# png	rect x,y,w,h	English	style (ui_misc: save/load, search buttons, name plates, talk status, trial item header)
+Interface_06_01_m.png	0,36,46,15	Save	ui_misc_big
+Interface_06_01_m.png	0,60,46,15	Load	ui_misc_big
+Interface_02_01_s.png	50,43,46,16	Examine	ui_misc_btn
+Interface_02_01_s.png	54,83,46,16	Take	ui_misc_btn
+Interface_02_01_s.png	58,123,46,16	Log	ui_misc_btn
+Interface_02_00_s_c24.png	0,4,94,16	Akuji Nishimura	ui_misc_plate
+Interface_02_00_s_c25.png	0,4,94,16	Demon Kuro	ui_misc_plate
+Interface_02_00_s_c26.png	0,4,94,16	Kureha Haori	ui_misc_plate
+Interface_02_00_s_c27.png	0,4,94,16	Sophy Hiro	ui_misc_plate
+Interface_02_00_s_c28.png	0,4,94,16	Kamome Tomozato	ui_misc_plate
+Interface_02_00_s_c29.png	0,4,94,16	Nagi & Nami Futaba	ui_misc_plate
+Interface_02_00_s_c30.png	0,4,94,16	Rekka Nagisa	ui_misc_plate
+Interface_02_00_s_c31.png	0,4,94,16	Neon Rizumi	ui_misc_plate
+Interface_02_00_s_c32.png	0,4,94,16	Himeki Sakura	ui_misc_plate
+Interface_00_00_00_m.png	0,147,85,14	Reverse Pandas Caught	ui_misc_band
+Interface_00_00_00_m.png	0,183,45,16	Data	ui_misc_tab
+Interface_01_00_m.png	41,6,62,16	Items	ui_misc_item

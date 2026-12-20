@@ -1,0 +1,35 @@
+# png	rect x,y,w,h	English	style (adv_hud: option labels, panda labels, menu/time plates; Interface_00_04_m day digits not done, see report)
+Interface_00_02_m_c00.png	0,0,56,16	System	adv_hud_blue
+Interface_00_02_m_c01.png	0,0,56,16	System	adv_hud_blue_sel
+Interface_00_02_m_c02.png	0,0,56,16	Sound	adv_hud_blue
+Interface_00_02_m_c03.png	0,0,56,16	Sound	adv_hud_blue_sel
+Interface_00_02_m_c04.png	0,0,56,16	Single	adv_hud_blue
+Interface_00_02_m_c05.png	0,0,56,16	Single	adv_hud_blue_sel
+Interface_00_02_m_c06.png	0,0,40,16	Double	adv_hud_blue
+Interface_00_02_m_c07.png	0,0,40,16	Double	adv_hud_blue_sel
+Interface_00_02_m_c08.png	0,0,32,16	Slow	adv_hud_blue
+Interface_00_02_m_c09.png	0,0,32,16	Slow	adv_hud_blue_sel
+Interface_00_02_m_c10.png	0,0,32,16	Normal	adv_hud_blue_n
+Interface_00_02_m_c11.png	0,0,32,16	Normal	adv_hud_blue_sel_n
+Interface_00_02_m_c12.png	0,0,32,16	Fast	adv_hud_blue
+Interface_00_02_m_c13.png	0,0,32,16	Fast	adv_hud_blue_sel
+Interface_00_02_m_c14.png	0,0,32,16	Split	adv_hud_blue
+Interface_00_02_m_c15.png	0,0,32,16	Split	adv_hud_blue_sel
+Interface_00_02_m_c16.png	0,0,32,16	Joined	adv_hud_blue_n
+Interface_00_02_m_c17.png	0,0,32,16	Joined	adv_hud_blue_sel_n
+Interface_00_02_m_c18.png	0,0,104,16	Search Touch Mode	adv_hud_pink
+Interface_00_02_m_c19.png	0,0,104,16	Double-Tap Speed	adv_hud_pink
+Interface_00_02_m_c20.png	0,0,136,16	Witch Check Display	adv_hud_pink
+Interface_00_02_m_c24.png	0,0,80,16	Message Sound	adv_hud_pink
+Interface_00_03_m_c17.png	0,0,56,16	Reverse Panda	adv_hud_blue_w
+Interface_00_03_m_c18.png	0,0,56,16	Reverse Panda	adv_hud_blue_sel_w
+Interface_00_03_m_c19.png	0,0,40,16	Usamaru	adv_hud_blue_w
+Interface_00_03_m_c20.png	0,0,40,16	Usamaru	adv_hud_blue_sel_w
+Interface_00_00_m.png	0,4,68,16	Menu	adv_hud_plate
+Interface_00_00_m.png	0,28,68,16	Data	adv_hud_plate
+Interface_00_00_m.png	0,52,68,16	Items	adv_hud_plate
+Interface_00_00_m.png	0,76,68,16	Options	adv_hud_plate
+Interface_00_00_m.png	105,4,48,16	Morning	adv_hud_time
+Interface_00_00_m.png	105,28,48,16	Afternoon	adv_hud_time
+Interface_00_00_m.png	105,52,48,16	After School	adv_hud_time
+Interface_00_00_m.png	105,76,48,16	Midnight	adv_hud_time

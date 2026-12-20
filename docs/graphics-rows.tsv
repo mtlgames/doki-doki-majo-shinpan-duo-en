@@ -1,7 +1,7 @@
 section	element	files	status
 1	Main Title Logo	_Data/MainTitle/OBJData/MainTitleObject_00.{NCBR,NCER} + MainTitle.NCLR	kept
 1	Small Logo on Save/Load	_Data/BackUp/OBJData/Interface_06_01_s.{NCGR,NCER,NCLR} (cell 5)	kept
-1	Main Title Menu	_Data/MainTitle/OBJData/MainTitleObject_01.{NCBR,NCER,NCLR}	todo
+1	Main Title Menu	_Data/MainTitle/OBJData/MainTitleObject_01.{NCBR,NCER,NCLR}	redrawn
 1	Opening Prologue Slides (6)	_Data/CharaBustUp/TalkChara_97_00..05.{NCBR,NCER,NCLR,NANR}	todo
 1	Chapter Title Cards (8 chapters)	_Data/ChapterTitle/OBJData/ChapterTitleObject_01_00..07.{NCBR,NCER,NCLR}	todo
 2	Area Map Banners (7)	_Data/AdvMove/MainBack/AreaBg00_00_s..AreaBg06_00_s.{NCGR,NSCR,NCLR}	todo

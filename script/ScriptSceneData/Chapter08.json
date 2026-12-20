@@ -1539,11 +1539,11 @@
   "len": 12,
   "kind": "msg",
   "jp": "アクちゃん！",
-  "en": "",
+  "en": "Aku-chan!",
   "max": 210,
   "box": "script_msg",
   "speaker": "聖花ころん",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 12,
   "face": -1

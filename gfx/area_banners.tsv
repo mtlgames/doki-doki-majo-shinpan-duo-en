@@ -1,0 +1,8 @@
+# png	rect x,y,w,h	English	style (drawn by tools/gfx_area_banners.py, which also inpaints the map behind the label)
+AreaBg00_00_s.png	38,72,180,34	Old School Building	area_banners
+AreaBg01_00_s.png	38,72,180,34	Outskirts	area_banners
+AreaBg02_00_s.png	38,72,180,34	Around the Field	area_banners
+AreaBg03_00_s.png	38,72,180,34	Main School Building	area_banners
+AreaBg04_00_s.png	38,72,180,34	Around the School Gate	area_banners
+AreaBg05_00_s.png	38,72,180,34	Event Venue	area_banners
+AreaBg06_00_s.png	38,72,180,34	Shopping District	area_banners

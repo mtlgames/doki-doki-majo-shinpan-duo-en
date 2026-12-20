@@ -176,6 +176,72 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | ゴールドマン商会 | Goldman Trading / Goldman | | ＧＭ商会会長 GM President | |
 | クロハウス | Kuro House | | | |
 | 劇崩脚 | Wrecking Leg Kick | | Akuji's kick | |
+| 転送円 | teleport circle | | a witch's warp circle | |
+| カゲロウ | Kagero | | Kamome's Ninja Combat persona (Hepburn, no macron) | Kagerou |
+| コミスパ | ComiCosPa | | Comic Cosplay Party (the game spells it out) | ComiSpa |
+| シャキシャキさん | Mr. Crunchy | | popsicle brand | |
+| ころん隊員 | Private Koron | | Koron's own title | |
+| 矢雅ミケ | Mike Yaga | | manga artist; Mike-sensei | |
+| なの密 | Nano-Mitsu | | なのなの密判８分の１～リターンズ～: Nano Nano Mitsuban 1/8 ~Returns~ | |
+| 忍ちゃんねる | Shinobi-channel | | message-board parody | |
+| イタイゾー | Ouchimaru | | 鉄球忍者イタイゾー Iron Ball Ninja Ouchimaru | |
+| クロサンジン | Kurosanjin | | the Culinary Superhuman | |
+| 精霊戦士 | Spirit Warrior | | | |
+| ジゴククロオーク | Hellish Black Orc | | Kuro's name for Masaru | |
+| バキュームくん | Vacuum-kun | | ３代目: the Third | |
+| ビビリンビー | Bibirinbee | | 鳥人くノ一: Bird-Kunoichi | |
+| 白雲斎 | Hakuunsai | | Ninja Combat | |
+| ガンデム | Gandem | | Gundam parody; 重機動忍者ガンデム Heavy Mobile Ninja Gandem | Gandam |
+| ルル師匠 | Mentor Lulu | | | |
+| レー剣 | Lasword | | laser-sword pun | |
+| 林蔵 | Hayashikura | | talking marimo | |
+| 橘乃心 | Tachibananoshin | | | |
+| ポヨヨーン | Poyoyon | | 壊腹疫ポヨヨーン Gutrot Plague Poyoyon | |
+| ぺんじゃみん | Penjamin | | | |
+| ラ・クカラチャ | La Cucaracha | | | |
+| 間違い石版 | Mistaken Tablet | | | |
+| ネオポケ | Neo Poke | | Renge's handheld | |
+| ころたん | Koro-tan | | Renge's name for Koron | |
+| 予知ちよ | Psychic Chiyo | | | |
+| 裏メニュー | Secret Menu | | Cafe Patata | |
+| 雷撃忍王 | Lightning Ninja King | | manga | |
+| 反転茸 | Reversal Mushroom | | | |
+| シープリンセス | Sea Princess | | radio pen name; シープリ Sea Prin | |
+| 来々軒 | Rairaiken | | ramen shop | |
+| 人型兵器の設計図 | Humanoid Weapon Blueprint | | item | |
+| 烈風百人斬り | Gale Hundred-Man Slash | | Kamome's ninja art | |
+| 海パンダ | Swim-Panda | | | |
+| 書庫のカギ | Archive Key | | 書庫 archive | |
+| コロムズ | Koronlock | | Holmes parody (名探偵コロムズ Great detective Koronlock) | Kolmes |
+| アクスン | Akuson | | Watson parody | |
+| 巡査長 | Sergeant | | アクジ巡査長 Sergeant Akuji | |
+| なみ子 | Namiko | | | Nami-ko |
+| 肉体堂 | Bodyworks | | ショップ・肉体堂 Shop Bodyworks | |
+| エンゼルネット | Angel Net | | Sanome's laptop | |
+| ミルクックマ | Milkkuma | | | Milk Bear |
+| クロイノ | Blackie | | Peroke's nickname (all caps in his voice) | |
+| 魔除けの鈴 | Warding Bell | | item from Rekka | |
+| 魔女たちの家 | House of Witches | | the school's nickname | |
+| ムラクモ | Murakumo | | Rekka's clan sword | |
+| ホノカ | Honoka | | Rekka's clan sword | |
+| 偽烈火 | Fake Rekka | | | |
+| カリバーン | Caliburn | | talking sword | |
+| 一拍連刃 | One-Beat Chain Blades | | Rekka's strike | |
+| リキュペア | Recupair | | Recupair Ritual | |
+| ニンゲンモドキ | Pseudo-Human | | Kuro's name for Masaru | |
+| ニャンフェス | Nyan Fest | | doujin/figure event | |
+| ナンジャラモンジャラ | Nanjara-Monjara | | Nagi's doll | |
+| マコロン | Macoron | | antiseptic | |
+| かもめはうす | Kamome House | | Kamome's doujin circle | |
+| 森下ゆっき | Yukki Morishita | | anime artist | |
+| 朔月 | New Moon | | radio pen name | |
+| 天界語 | Angel script | | | |
+| ツノちゃん | Top-chan | | gargoyle | |
+| ウケちゃん | Bottom-chan | | gargoyle | |
+| 魚のミイラ | Fish Mummy | | item | |
+| ノォトデス | Note Death | | Death Note parody | |
+| りずむ・ぷりずむ・ふぁんたずむ | Rhythm Prism Phantasm | | Neon's 1st album | |
+| テンター試験 | Angel SAT | | 天使対抗試験 Angel Standard Test | |
 
 ## Not enforced (common words; use these forms where they are names or nameplates)
 - Nameplates: おっちゃん Old Man, おばちゃん Old Lady, 店員 Clerk, 声 Voice, みんな Everyone, 男子生徒 Male Student, 女子生徒 Female Student.

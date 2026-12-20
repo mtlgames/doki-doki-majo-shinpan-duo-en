@@ -9,12 +9,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   - 362 batches `work/tl/b001..b362.tsv` (50,932 unique lines). `docs/translator-brief.md`, `docs/reviewer-brief.md`, `docs/story-reviewer-brief.md`, `docs/synopsis.md` (with `scripts:` lines: 52 story-pass parts via `batches.py chapters`), `docs/style-reference.md`, `glossary.md` seeded (names from the game's ASR readings).
   - Review: `tools/review.py NAME bNNN..` runs pairs -> review agent (antigravity:gemini-4-neon-high via the skill's `review_agent.py`, which needed an `antigravity` spec: see docs/skill-gotchas.md) -> applies `FIX` lines -> Minors to `docs/polish.md` -> `work/review/NAME.verdict` (`OPEN 0` closes the batches).
   - Phase 6 check: `tools/check_phase6.py` (lint + story pass + every batch reviewed with OPEN 0 + `docs/graphics-rows.tsv` all redrawn/kept).
-- **Translation progress (end of session 2, usage limit):**
-  - Merged + propagated: b001-b084, b089-b112. Reviews closed (OPEN 0): r001-r077. Landed but review maybe unfinished: r081, r089-r109 (check `work/review/rNNN.verdict`; re-run `tools/review.py rNNN b.. b.. b.. b..` where missing or not OPEN 0).
-  - Translated by agents at hand-off, maybe not finished: b085-b088, b113-b140 (check each with `batches.py check bNNN`; land the OK ones with `tools/land.py`; re-dispatch the rest).
-  - Not started: b141-b362.
-  - `tools/land.py bA ..` = merge + propagate + one review per group of 4 (run it in the background). Translator brief now says how to pad trailing blanks.
-  - First thing next session: `git status` / commit any review fixes, then the two lists above.
+- **Translation progress:** run `python -X utf8 tools/tl_status.py` (per batch: todo / bad / ready / merged / closed; `--list ready` for land.py). Session 3 (2026-12-20): b001-b156 closed; b157-b196 landing; wave 3 b199-b238 dispatched (10 agents x 4). New terms from translator reports: work/new_terms.tsv -> glossary.md between waves, then `batches.py terms-refresh`.
+  - Review fix rows that fail a check: review.py now applies the passing rows and leaves only failing ones OPEN (fix by hand: edit work/review/rNNN.fix.ok.tsv, `batches.py fix ... --since work/review/rNNN.txt`, write the verdict OPEN 0).
+- **Graphics track:** `tools/gfx.py` (export Nitro NCGR/NCBR + NCER cells / NSCR screen / atlas sheet to PNG; `draw GROUP` from `gfx/GROUP.tsv` + `gfx/styles.json`; `check`; the build applies every `gfx/out/**/*.json` via `insert.apply_all`). Pilot `title_menu` drawn (not yet seen in-game: headless warp timed out under agent load; retry). Group files `work/gfx/*.txt` (12 groups) + `docs/graphics-brief.md` ready for graphics agents. Fonts: `fonts/` Liberation (docs/fonts.md).
+- **Story pass:** `tools/story.py run PART.txt..` (review agent per chapter file, FIX lines applied) then `story.py finish` (regen chapters, qa_gate init, verdicts). Run after all batches close.
+  - `tools/land.py bA ..` = merge + propagate + one review per group of 4 (run it in the background). Land whole aligned groups (b(4k+1)..b(4k+4)) so review names stay rNNN. Translator brief now says how to pad trailing blanks.
+  - First thing next session: `git status` / commit any review fixes, then `tl_status.py`: land `ready` groups, re-dispatch `todo`/`bad`.
   - `work/` is gitignored: batch TSVs, outputs and reviews live only on this machine; script/ holds the merged English.
   - Landing recipe: `batches.py merge bA bB ..` -> `batches.py propagate` -> `tools/review.py rA bA bB bC bD` (background, parallel ok) -> commit.
   - Translators' NEW TERM reports go into glossary.md between waves (then `batches.py terms-refresh`). Rows must not fire on common words (has_term matches any kana run).

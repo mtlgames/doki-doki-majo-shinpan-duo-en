@@ -59,18 +59,33 @@ def main(argv):
         return 2
     text = report.read_text(encoding="utf-8")
     fixes = [line.split("\t", 2)[1:] for line in text.splitlines() if line.startswith("FIX\t") and line.count("\t") >= 2]
+    # reviewers sometimes drop the entry kind (":msg") from an id
+    fixes = [[i.strip().strip("`") + (":msg" if re.search(r"\.dat:[0-9A-Fa-f]+$", i.strip().strip("`")) else ""), e]
+             for i, e in fixes]
     serious = set(issue_ids(section(text, "Critical")) + issue_ids(section(text, "Important")))
     fixed_ids = {f[0].strip() for f in fixes}
     open_ = len(serious - fixed_ids)
     if fixes and not nofix:
         fix_tsv = rev / f"{name}.fix.tsv"
-        fix_tsv.write_text("".join(f"{i.strip()}\t{e.strip()}\n" for i, e in fixes), encoding="utf-8", newline="\n")
+        fix_tsv.write_text("".join(f"{i.strip()}\t{e.rstrip(chr(13) + chr(10))}\n" for i, e in fixes), encoding="utf-8", newline="\n")
         r = subprocess.run(PY + ["tools/batches.py", "fix", f"work/review/{name}.fix.tsv", "--since", f"work/review/{name}.txt"],
                            cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         print(r.stdout[-3000:])
         if r.returncode:
-            bad = {line.split(":", 1)[0].strip() for line in r.stdout.splitlines() if line.startswith("  ")}
-            open_ += len(bad & fixed_ids) or len(fixed_ids)
+            # apply the rows that pass; only the failing ones stay open (for the controller to fix by hand)
+            bad = {m.group(1) for m in re.finditer(
+                r"^\s+(\S+?\.dat:[0-9A-Fa-f]+:\w+|arm9\.bin:0x[0-9A-Fa-f]+):", r.stdout, re.M)} & fixed_ids
+            good = [(i, e) for i, e in fixes if i.strip() not in bad]
+            if bad and good:
+                (rev / f"{name}.fix.ok.tsv").write_text("".join(f"{i.strip()}\t{e.rstrip(chr(13) + chr(10))}\n" for i, e in good),
+                                                        encoding="utf-8", newline="\n")
+                r = subprocess.run(PY + ["tools/batches.py", "fix", f"work/review/{name}.fix.ok.tsv", "--since",
+                                         f"work/review/{name}.txt"], cwd=ROOT, capture_output=True, text=True,
+                                   encoding="utf-8")
+                print(r.stdout[-1500:])
+            open_ += len(bad) if bad and not r.returncode else len(fixed_ids)
+            if bad:
+                print(f"{name}: failing FIX rows (still open): {' '.join(sorted(bad))}")
     elif fixes:
         open_ += len(fixed_ids)
     minors = [m for m in issue_ids(section(text, "Minor"))]

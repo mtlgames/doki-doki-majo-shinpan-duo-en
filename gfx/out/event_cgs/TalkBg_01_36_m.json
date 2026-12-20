@@ -1,0 +1,7 @@
+{
+ "name": "TalkBg_01_36_m",
+ "char": "_Data/Bg/Talk/Event/Main/TalkBg_01_36_m.NCBR",
+ "nclr": "_Data/Bg/Talk/Event/Main/TalkBg_01_36_m.NCLR",
+ "mode": "cells",
+ "cells": "_Data/Bg/Talk/Event/Main/TalkBg_01_36_m.NCER"
+}

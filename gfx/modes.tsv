@@ -1,0 +1,30 @@
+# png	rect x,y,w,h	English	style (modes: checker/extras/gallery/free witch check/game over)
+Interface_10_01_01_s_c00.png	0,4,118,15	Doki-Doki Checker	modes_plate
+Interface_11_01_s_c00.png	0,4,118,15	Doki-Doki Checker	modes_plate
+Interface_11_01_s_c13.png	0,0,48,16	Pick{nl}Dictionary	modes_grey
+Interface_11_01_s_c14.png	0,0,48,16	Pick{nl}Word	modes_grey
+Interface_10_02_m_c12.png	0,0,32,16	Yes	modes_blue
+Interface_10_02_m_c13.png	0,0,32,16	Yes	modes_blue_sel
+Interface_10_02_m_c16.png	0,0,32,16	-	mask:Interface_10_02_m_c13.png:255,255,255
+Interface_10_02_m_c14.png	0,0,48,16	No	modes_blue
+Interface_10_02_m_c15.png	0,0,48,16	No	modes_blue_sel
+Interface_10_02_m_c17.png	0,0,48,16	-	mask:Interface_10_02_m_c15.png:255,255,255
+Interface_09_02_00_s_c00.png	0,4,128,15	Extra Episode	modes_plate
+Interface_12_01_s_c00.png	0,4,80,15	Gallery	modes_plate
+Interface_14_03_s_c00.png	2,4,66,15	Kureha Haori	modes_ft
+Interface_14_03_s_c01.png	2,4,66,15	Sophy Hiro	modes_ft
+Interface_14_03_s_c02.png	2,4,66,15	Kamome Tomozato	modes_ft_w
+Interface_14_03_s_c03.png	2,4,66,15	Nagi Futaba	modes_ft
+Interface_14_03_s_c04.png	2,4,66,15	Nami Futaba	modes_ft
+Interface_14_03_s_c05.png	2,4,66,15	Rekka Nagisa	modes_ft
+Interface_14_03_s_c06.png	2,4,66,15	Neon Rizumi	modes_ft
+Interface_14_03_s_c07.png	2,4,66,15	Himeki Sakura	modes_ft_s
+Interface_14_03_s_c08.png	2,4,66,15	Koron Seika	modes_ft
+Interface_14_03_s_c09.png	2,4,66,15	Noel Seiya	modes_ft
+Interface_05_01_m.png	2,50,60,20	Retry	modes_go1
+Interface_05_01_m.png	66,50,68,20	Title	modes_go1
+Interface_05_01_m.png	2,74,60,20	Retry	modes_go2
+Interface_05_01_m.png	66,74,68,20	Title	modes_go2
+Interface_05_00_s_c71.png	0,0,24,64	N{nl}y{nl}o{nl}o{nl}o{nl}!{nl}!	modes_sfx
+Interface_05_00_s_c72.png	0,0,16,48	N{nl}y{nl}o{nl}o{nl}o{nl}!{nl}!	modes_sfx_s
+Interface_05_00_s_c73.png	0,0,8,32	N{nl}y{nl}o{nl}!	modes_sfx_s
