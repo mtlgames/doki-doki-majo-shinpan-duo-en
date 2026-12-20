@@ -29,12 +29,12 @@ def section(report, name):
     return m.group(1) if m else ""
 
 
-ID = r"[^\s`|*,]+\.dat:[0-9A-Fa-f]+(?::[A-Za-z]\w*)?|arm9\.bin:0x[0-9A-Fa-f]+"
+ID = r"[^\s`|*,]+\.dat:[0-9A-Fa-f]+(?::[A-Za-z]\w*)?|arm9\.bin:0x[0-9A-Fa-f]+|[A-Za-z0-9_/-]+:[0-9A-Fa-f]{3,4}(?::[A-Za-z]\w*)?"
 
 
 def issue_ids(text):
     """The id opening each issue line (bullet, numbered or table row). Reviewers shorten ids and drop the kind
-    (`18_00/00_005.dat:029A`); match them to full ids with same_id()."""
+    (`18_00/00_005.dat:029A` or `004:0518`); match them to full ids with same_id()."""
     return [m.group(1) for m in re.finditer(
         rf"^\s*[-*\d.|]*\s*\**`?({ID})`?\**\s*[-:—|,]", text, re.M)]
 
@@ -58,9 +58,20 @@ def unparsed(text):
 
 
 def same_id(full, short):
-    """full id is the issue's short form: equal, a path suffix, or either without the entry kind (":msg")."""
+    """full id is the issue's short form: equal, a path suffix, either without the entry kind (":msg"),
+    or stem-suffix without `.dat` (e.g. `004:0518` for `.../00_0_004.dat:0518:msg`)."""
     base = full.rsplit(":", 1)[0] if re.search(r"\.dat:[0-9A-Fa-f]+:\w+$", full) else full
-    return any(f == short or f.endswith("/" + short) for f in (full, base))
+    if any(f == short or f.endswith("/" + short) for f in (full, base)):
+        return True
+    if ".dat:" not in short and ".dat:" in full and ":" in short:
+        fpart, rest = short.split(":", 1)
+        full_file, full_rest = full.split(".dat:", 1)
+        full_rest_base = full_rest.rsplit(":", 1)[0] if ":" in full_rest else full_rest
+        if rest in (full_rest, full_rest_base) and (
+            full_file == fpart or full_file.endswith("/" + fpart) or full_file.endswith("_" + fpart)
+        ):
+            return True
+    return False
 
 
 def unfixed(serious, fixed_ids):
@@ -70,7 +81,83 @@ def unfixed(serious, fixed_ids):
     return {s for s in serious if not any(same_id(f, s) for f in fixed_ids)}
 
 
+def resolve_in_pairs(short, pair_ids):
+    """Resolve an abbreviated id against a pairs file's `>> id |` list.
+    Returns (resolved_id, ambiguous_matches)."""
+    hits = [i for i in pair_ids if same_id(i, short)]
+    if len(hits) == 1:
+        return hits[0], []
+    if len(hits) > 1:
+        return short, hits
+    return short, []
+
+
+def file_minors(name, report_text, pairs_path):
+    """Append Minor notes from report_text to docs/polish.md, resolving abbreviated IDs against pairs_path,
+    surfacing ambiguous matches, and deduplicating against existing lines in docs/polish.md."""
+    sec = section(report_text, "Minor")
+    if not sec.strip():
+        return 0, []
+    pair_ids = []
+    if pairs_path.exists():
+        pair_ids = re.findall(r"^>> (\S+) \|", pairs_path.read_text(encoding="utf-8"), re.M)
+    polish_path = ROOT / "docs/polish.md"
+    existing = polish_path.read_text(encoding="utf-8") if polish_path.exists() else ""
+    existing_lines = existing.splitlines()
+    lines = sec.splitlines()
+    added, ambiguous = [], []
+    for n, ln in enumerate(lines):
+        s = ln.strip()
+        if not s or re.fullmatch(r"\|?[\s:|-]+\|?", s):
+            continue
+        if s.startswith("|") and n + 1 < len(lines) and re.fullmatch(r"\|?[\s:|-]+\|?", lines[n + 1].strip()):
+            continue
+        if re.sub(r"[-*|.`\s()]", "", s).lower() in ("none", "na", "nothing"):
+            continue
+        cleaned = s.lstrip("-*0123456789.) |").strip()
+        m = re.match(rf"\**`?({ID})`?\**", cleaned)
+        if not m:
+            continue
+        short = m.group(1)
+        full, amb = resolve_in_pairs(short, pair_ids)
+        if amb:
+            ambiguous.append((name, short, amb))
+        rest = cleaned[m.end():].rstrip(" |").strip()
+        tag = f"({name})"
+        # Deduplicate: skip if any existing line already records this id (full or short) for this review (or full id with same note)
+        if any((full in el or (short in el and tag in el)) and (tag in el or full in el) for el in existing_lines):
+            # More precise check: same review tag + same full/short id
+            if any(tag in el and (full in el or short in el) for el in existing_lines):
+                continue
+        amb_note = f" [AMBIGUOUS: {', '.join(amb[:4])}]" if amb else ""
+        entry = f"- [ ] `{full}` {rest}{amb_note} {tag}".replace("  ", " ")
+        added.append(entry)
+        existing_lines.append(entry)
+    if added:
+        prefix = "" if (not existing or existing.endswith("\n")) else "\n"
+        with open(polish_path, "a", encoding="utf-8", newline="\n") as f:
+            f.write(prefix + "\n".join(added) + "\n")
+    return len(added), ambiguous
+
+
+def backfill_minors():
+    """Backfill missing Minor notes from all work/review/*.report.md into docs/polish.md (idempotent)."""
+    rev = ROOT / "work/review"
+    total_added, total_amb = 0, []
+    for rep in sorted(rev.glob("*.report.md")):
+        name = rep.name[:-len(".report.md")]
+        n, amb = file_minors(name, rep.read_text(encoding="utf-8"), rev / f"{name}.txt")
+        total_added += n
+        total_amb.extend(amb)
+    print(f"backfill-minors: {total_added} notes added, {len(total_amb)} ambiguous")
+    for name, short, amb in total_amb:
+        print(f"  AMBIGUOUS {name}: {short} -> {amb}")
+    return 1 if total_amb else 0
+
+
 def main(argv):
+    if argv and argv[0] == "--backfill-minors":
+        return backfill_minors()
     verdict_only = "--verdict-only" in argv
     argv = [a for a in argv if a != "--verdict-only"]
     spec = "codex"
@@ -114,8 +201,11 @@ def main(argv):
         open_ += len(missing)
         if missing:
             print(f"{name}: FIX rows not in script/: {' '.join(i.strip() for i in missing)}")
+        n_minors, amb = file_minors(name, text, pairs)
+        for _, short, hits in amb:
+            print(f"{name}: ambiguous minor id {short} -> {hits}")
         (rev / f"{name}.verdict").write_text(f"BATCHES {' '.join(batches)}\nOPEN {open_}\n", encoding="utf-8", newline="\n")
-        print(f"{name}: OPEN {open_} (verdict only)")
+        print(f"{name}: OPEN {open_} ({n_minors} new minors, verdict only)")
         return 0 if open_ == 0 else 1
     if fixes and not nofix:
         fix_tsv = rev / f"{name}.fix.tsv"
@@ -140,14 +230,11 @@ def main(argv):
                 print(f"{name}: failing FIX rows (still open): {' '.join(sorted(bad))}")
     elif fixes:
         open_ += len(fixed_ids)
-    minors = [m for m in issue_ids(section(text, "Minor"))]
-    if minors:
-        lines = [ln.strip() for ln in section(text, "Minor").splitlines() if ln.strip().lstrip("-* ").split(" ", 1)[0].strip("`") in minors]
-        with open(ROOT / "docs/polish.md", "a", encoding="utf-8", newline="\n") as f:
-            for ln in lines:
-                f.write(f"- [ ] {ln.lstrip('-* ').strip()} ({name})\n")
+    n_minors, amb = file_minors(name, text, pairs)
+    for _, short, hits in amb:
+        print(f"{name}: ambiguous minor id {short} -> {hits}")
     (rev / f"{name}.verdict").write_text(f"BATCHES {' '.join(batches)}\nOPEN {open_}\n", encoding="utf-8", newline="\n")
-    print(f"{name}: {len(fixes)} fixes, {len(minors)} minors, OPEN {open_}")
+    print(f"{name}: {len(fixes)} fixes, {n_minors} new minors, OPEN {open_}")
     return 0 if open_ == 0 else 1
 
 

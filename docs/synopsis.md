@@ -13,11 +13,17 @@ Spoiler reference for translators. The late reveals are marked; do not hint at t
   dishes, Kuro and Koron barge in), a "Where's Ayumu?" picture-book parody full of joke cameo characters, a fantasy
   gamebook parody read by Narration, a school Cinderella play, a Christmas party, Reverse Panda hunts, Renge's retro
   game talk. Tone: pure gag.
-- Logue/ChapterNN = the opening and closing cutscenes of chapter NN. ScriptSceneData = examine text and event scenes
-  while exploring (mostly Akuji's monologue). ScriptCharaData = talking to characters, plus most mid-chapter story.
+- Progression order per story chapter (Chapters 00-07):
+  1. Opening cutscene: `Logue/ChapterNN/00_0_*.dat`.
+  2. Main story progression (investigation -> confrontation -> pre-trial): `ScriptCharaData/ChapterNN/00/*.dat` (step-numbered `01_*`..`24_*`; includes occasional optional Reverse Panda/radio files `*_077`/`*_2xx..5xx` and mutually exclusive variants such as `Chapter07/00/20_3_000.dat` vs `20_3_001.dat`).
+  3. Closing cutscene (post-Trial): `Logue/ChapterNN/10_0_000.dat`.
+  4. Post-ending character routes (Chapter 07 only): `ScriptCharaData/Chapter07/99/*.dat` (23 mutually exclusive endings).
+  5. Optional character sub-events (playable in any order during the chapter): `ScriptCharaData/ChapterNN/01..52/*.dat`.
+  6. Optional exploration / room-examine and touch scenes (any order during the chapter): `ScriptSceneData/ChapterNN/*.dat`.
+  `tools/batches.py chapters` emits each chapter in this progression order with explicit `### [...]` stage and branch labels so a single reviewer follows the complete chapter arc (Opening -> Investigation -> Confrontation -> Closing, plus Chapter 7 endings) continuously before optional sub-events and room exploration.
 
 ## Chapter 0 - A New Town, a New Guide (prologue + Kureha)
-scripts: Logue/Chapter00.json ScriptSceneData/Chapter00.json ScriptCharaData/Chapter00.json
+scripts: Logue/Chapter00.json ScriptCharaData/Chapter00.json ScriptSceneData/Chapter00.json
 
 A muffled late-night phone call; Akuji (a third-year, self-styled "bad boy", hero of game 1) wakes in Angel World. A
 pre-recorded archangel voice and a timid little demon, Claudia Rivaldia (Akuji shortens it to "Kuro"), tell him the
@@ -39,7 +45,7 @@ magic. Akuji tells her she can be angry and laugh like a normal girl; she agrees
 "Kureha". Chapter ends with Koron forgetting her panties.
 
 ## Chapter 1 - The Maid of the Old School Building (Sophy)
-scripts: Logue/Chapter01.json ScriptSceneData/Chapter01.json ScriptCharaData/Chapter01.json
+scripts: Logue/Chapter01.json ScriptCharaData/Chapter01.json ScriptSceneData/Chapter01.json
 
 Marlowe-kun is sick; Kureha rubs his back until he throws up the tablet, which shows a girl not wearing the school
 uniform. The suspect is Sophy Hiro, a gentle girl who works at the academy as a maid/caretaker instead of studying.
@@ -51,7 +57,7 @@ getting Sophy enrolled as a student. Sophy, who reads Goethe and loves poetry, d
 Nishimura-sama, to everyone's misunderstanding.
 
 ## Chapter 2 - Net Idol Ninja (Kamome)
-scripts: Logue/Chapter02.json ScriptSceneData/Chapter02.json ScriptCharaData/Chapter02.json
+scripts: Logue/Chapter02.json ScriptCharaData/Chapter02.json ScriptSceneData/Chapter02.json
 
 Sophy now studies and keeps her job. Kuro drops the new tablet off the roof and it shatters on Kureha. Lulu, Akuji's
 lecherous angel guide from game 1 and Kuro's revered "master", arrives by groping Kureha ("cow witch") and fetches an
@@ -62,7 +68,7 @@ game-otaku witch from game 1; they fight over game-version versus anime-version 
 Ayame Mido and other game-1 cast also drop in.
 
 ## Chapter 3 - Twins in the Pool (Nami & Nagi)
-scripts: Logue/Chapter03.json ScriptSceneData/Chapter03.json ScriptCharaData/Chapter03.json
+scripts: Logue/Chapter03.json ScriptCharaData/Chapter03.json ScriptSceneData/Chapter03.json
 
 A first-year, Nami Futaba, tries to confess to Akuji; her swim-club friend Izumi Mizui cuts in. The tablet is a fortune
 ("a new encounter near water") and an upside-down drawing. The witches are the Futaba twins of the swim club: Nami (a
@@ -72,7 +78,7 @@ one contract covers twins. They are bad under pressure, but at the meet both fin
 "also came second" and postpone the promise they made Akuji.
 
 ## Chapter 4 - The Exorcist (Rekka, and Akari's secret)
-scripts: Logue/Chapter04.json ScriptSceneData/Chapter04.json ScriptCharaData/Chapter04.json
+scripts: Logue/Chapter04.json ScriptCharaData/Chapter04.json ScriptSceneData/Chapter04.json
 
 The twins now cling to Akuji. The tablet reads "Akai" (red/Akai). The suspect is Rekka Nagisa, a quiet, halting girl
 from a clan of exorcists who fights monsters alone. Yuma Mochizuki (game 1, a boy who also fights monsters) comes to
@@ -83,7 +89,7 @@ him; the "Akai" tablet meant her. She returns to the Witch World, promising to c
 deal: the witches help Rekka fight monsters, Rekka becomes Akuji's "bodyguard". Lulu then leaves on a "journey".
 
 ## Chapter 5 - The Idol and the Rival (Neon)
-scripts: Logue/Chapter05.json ScriptSceneData/Chapter05.json ScriptCharaData/Chapter05.json
+scripts: Logue/Chapter05.json ScriptCharaData/Chapter05.json ScriptSceneData/Chapter05.json
 
 Lulu is away; the tablets are illegible. Noel Seiya, the seraph who was the villain of game 1, has been demoted to a
 stationed angel and now works as the academy librarian. Sanome, a prim navi angel, appears with high-tech info and
@@ -96,7 +102,7 @@ this chapter; a strange "special medicine" brings her round. Himeki Sakura, a br
 advising Rekka, gives Akuji and Neon a photo and warns they may clash one day.
 
 ## Chapter 6 - The Reporter (Himeki)
-scripts: Logue/Chapter06.json ScriptSceneData/Chapter06.json ScriptCharaData/Chapter06.json
+scripts: Logue/Chapter06.json ScriptCharaData/Chapter06.json ScriptSceneData/Chapter06.json
 
 At the café the gang teases Akuji about who his girlfriend is. A tablet arrives on its own: Himeki is a "violent
 witch" posing as a reporter. Koron relapses and falls into a coma; Himeki finds that her medicine contains matter not
@@ -107,7 +113,7 @@ her so no one else could, and begs her to help Koron. Koron wakes briefly, asks 
 vanishes from her bed.
 
 ## Chapter 7 - The God Next Door (Koron; final chapter)
-scripts: Logue/Chapter07.json ScriptSceneData/Chapter07.json ScriptCharaData/Chapter07.json
+scripts: Logue/Chapter07.json ScriptCharaData/Chapter07.json ScriptSceneData/Chapter07.json
 
 The Master tells how he found baby Koron 13 years ago and how a passing woman "pharmacist" gave him the medicine (later
 guessed to be Maho's mother). Eve Seiya (Akuji's teacher in game 1, now Archangel and ruler of Angel World) and her

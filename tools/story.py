@@ -26,8 +26,11 @@ import hashlib
 import re
 import subprocess
 import sys
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+_APPLY_LOCK = threading.Lock()
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.append(str(ROOT / "tools"))
@@ -80,6 +83,16 @@ def chapters():
                           encoding="utf-8").returncode
 
 
+def chapter_main_story(path):
+    """For an optional-events or exploration split of a story chapter, return its sibling main_story file."""
+    m = re.match(r"^\d+_(chapter_\d+_.*?)_(?:optional_events|exploration)", path.stem)
+    if not m:
+        return None
+    prefix = m.group(1)
+    hits = sorted(CHAPTERS.glob(f"*_{prefix}_main_story.txt"))
+    return hits[0] if hits else None
+
+
 def review_part(path, spec):
     name = path.stem
     REPORTS.mkdir(parents=True, exist_ok=True)
@@ -90,9 +103,12 @@ def review_part(path, spec):
     (REPORTS / f"{name}.input.txt").write_bytes(text_in)
     (REPORTS / f"{name}.input.sha1").write_text(digest + "\n", encoding="utf-8")
     snap = REPORTS / f"{name}.input.txt"  # the reviewer reads the snapshot: other parts' fixes can't change it
+    main_ref = chapter_main_story(path)
+    extra = (f"\nMain story arc for this chapter (for continuity & callback context across splits): "
+             f"{main_ref.as_posix()}" if main_ref else "")
     prompt = ((ROOT / "docs/story-reviewer-brief.md").read_text(encoding="utf-8") + FIX_NOTE
               + (AGAIN_NOTE if again else "")
-              + f"\n\nChapter file: {snap.as_posix()}\nAlso read: {(ROOT / 'docs/synopsis.md').as_posix()}, "
+              + f"\n\nChapter file: {snap.as_posix()}{extra}\nAlso read: {(ROOT / 'docs/synopsis.md').as_posix()}, "
               f"{(ROOT / 'docs/style-reference.md').as_posix()}, {(ROOT / 'glossary.md').as_posix()}\n")
     (REPORTS / f"{name}.prompt.md").write_text(prompt, encoding="utf-8")
     r = subprocess.run(PY + [str(Path(SKILL) / "scripts/review_agent.py"), spec, "--out", str(report)],
@@ -111,26 +127,27 @@ def score(name, text, ids, digest, apply=False):
     fixes = [(resolve(i.strip().strip("`"), ids), e.rstrip("\r\n")) for i, e in
              (ln.split("\t", 2)[1:] for ln in text.splitlines() if ln.startswith("FIX\t") and ln.count("\t") >= 2)]
     failed = set()
-    if apply and fixes:
-        tsv = REPORTS / f"{name}.fix.tsv"
-        tsv.write_text("".join(f"{i}\t{e}\n" for i, e in fixes), encoding="utf-8", newline="\n")
-        r = subprocess.run(PY + ["tools/batches.py", "fix", str(tsv)], cwd=ROOT, capture_output=True, text=True,
-                           encoding="utf-8")
-        (REPORTS / f"{name}.fix.log").write_text(r.stdout + r.stderr, encoding="utf-8")
-        if r.returncode:
-            failed = {m.group(1) for m in re.finditer(rf"^\s+({ID}):", r.stdout, re.M)} or {i for i, _ in fixes}
-            good = [(i, e) for i, e in fixes if i not in failed]
-            if good:
-                tsv.write_text("".join(f"{i}\t{e}\n" for i, e in good), encoding="utf-8", newline="\n")
-                r = subprocess.run(PY + ["tools/batches.py", "fix", str(tsv)], cwd=ROOT, capture_output=True,
-                                   text=True, encoding="utf-8")
-                if r.returncode:
-                    failed |= {i for i, _ in good}
-    if apply:
-        file_minors(name, section(text, "Minor"), ids)
-    import batches as B
-    idx = B.index()
-    fixed = {i for i, e in fixes if i not in failed and (idx.get(i) or {}).get("en") == e}
+    with _APPLY_LOCK:
+        if apply and fixes:
+            tsv = REPORTS / f"{name}.fix.tsv"
+            tsv.write_text("".join(f"{i}\t{e}\n" for i, e in fixes), encoding="utf-8", newline="\n")
+            r = subprocess.run(PY + ["tools/batches.py", "fix", str(tsv)], cwd=ROOT, capture_output=True, text=True,
+                               encoding="utf-8")
+            (REPORTS / f"{name}.fix.log").write_text(r.stdout + r.stderr, encoding="utf-8")
+            if r.returncode:
+                failed = {m.group(1) for m in re.finditer(rf"^\s+({ID}):", r.stdout, re.M)} or {i for i, _ in fixes}
+                good = [(i, e) for i, e in fixes if i not in failed]
+                if good:
+                    tsv.write_text("".join(f"{i}\t{e}\n" for i, e in good), encoding="utf-8", newline="\n")
+                    r = subprocess.run(PY + ["tools/batches.py", "fix", str(tsv)], cwd=ROOT, capture_output=True,
+                                       text=True, encoding="utf-8")
+                    if r.returncode:
+                        failed |= {i for i, _ in good}
+        if apply:
+            file_minors(name, section(text, "Minor"), ids)
+        import batches as B
+        idx = B.index()
+        fixed = {i for i, e in fixes if i not in failed and (idx.get(i) or {}).get("en") == e}
     open_ = unfixed(serious, fixed)
     note = f"{len(serious)} serious, {len(fixed)} fixed"
     if bad_lines:
@@ -148,15 +165,27 @@ def score(name, text, ids, digest, apply=False):
 
 def file_minors(name, text, ids):
     """Minor issues -> docs/polish.md as `- [ ] <full id> - note (story <part>)`; shortened ids are resolved
-    against the chapter, so no note is dropped for a missing kind or path."""
-    with open(ROOT / "docs/polish.md", "a", encoding="utf-8", newline="\n") as f:
-        for ln in text.splitlines():
-            s = ln.strip().lstrip("-*0123456789.) ").strip()
-            m = re.match(rf"\**`?({ID})`?\**", s)
-            if not m:
-                continue
-            full = resolve(m.group(1), ids)
-            f.write(f"- [ ] `{full}`{s[m.end():]} (story {name})\n")
+    against the chapter and deduplicated against existing lines in docs/polish.md."""
+    polish = ROOT / "docs/polish.md"
+    existing = polish.read_text(encoding="utf-8") if polish.exists() else ""
+    existing_lines = existing.splitlines()
+    tag = f"(story {name})"
+    added = []
+    for ln in text.splitlines():
+        s = ln.strip().lstrip("-*0123456789.) |").strip()
+        m = re.match(rf"\**`?({ID})`?\**", s)
+        if not m:
+            continue
+        full = resolve(m.group(1), ids)
+        if any(full in el and (tag in el or "(story " in el) for el in existing_lines):
+            continue
+        entry = f"- [ ] `{full}`{s[m.end():].rstrip(' |')} {tag}"
+        added.append(entry)
+        existing_lines.append(entry)
+    if added:
+        prefix = "" if (not existing or existing.endswith("\n")) else "\n"
+        with open(polish, "a", encoding="utf-8", newline="\n") as f:
+            f.write(prefix + "\n".join(added) + "\n")
 
 
 def write_result(name, verdict, note, digest):

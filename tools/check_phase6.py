@@ -31,6 +31,8 @@ def main():
     if run(["tools/batches.py", "final"]):
         failed.append("batches.py final (each batch's shipped English, checked per batch)")
     manifest = ROOT / "work/qa/story/manifest.tsv"
+    if run(["tools/story.py", "status"]):
+        failed.append("story pass freshness (tools/story.py status)")
     if not manifest.exists() or run([Path(SKILL) / "scripts/qa_gate.py", "check", manifest, ROOT / "work/qa/story/verdicts"]):
         failed.append("story pass (qa_gate.py check work/qa/story)")
     batches = sorted(p.stem for p in (ROOT / "work/tl").glob("b[0-9][0-9][0-9].tsv"))

@@ -1942,7 +1942,7 @@
   "len": 86,
   "kind": "msg",
   "jp": "御堂さん、時々物陰から{nl}ボクのことを覗き見てるんですよ。{nl}それがすごく気になってて…。",
-  "en": "Mido-san sometimes peeks at me{nl}from behind things, you see.{nl}It's really been on my mind...",
+  "en": "Mido-san peeks at me from behind{nl}things sometimes... I keep wondering{nl}why she's got her eye on me...",
   "max": 210,
   "box": "script_msg",
   "speaker": "",

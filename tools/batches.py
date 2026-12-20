@@ -232,9 +232,77 @@ def group_problems(rows, entries):
     return out
 
 
+MUTUAL_BRANCHES = {
+    "Script/ScriptCharaData/Chapter07/00/20_3_000.dat": "STAGE 2: CONFRONTATION — MUTUALLY EXCLUSIVE BRANCH A (standard route)",
+    "Script/ScriptCharaData/Chapter07/00/20_3_001.dat": "STAGE 2: CONFRONTATION — MUTUALLY EXCLUSIVE BRANCH B (alternate route with Masaru/extra allies)",
+    "Script/ScriptCharaData/Chapter07/00/17_3_006.dat": "STAGE 2: MAIN STORY — MUTUALLY EXCLUSIVE VARIANT A",
+    "Script/ScriptCharaData/Chapter07/00/17_3_007.dat": "STAGE 2: MAIN STORY — MUTUALLY EXCLUSIVE VARIANT B",
+    "Script/ScriptCharaData/Chapter01/00/16_3_035.dat": "STAGE 2: MAIN STORY — VARIANT A",
+    "Script/ScriptCharaData/Chapter01/00/16_3_036.dat": "STAGE 2: MAIN STORY — VARIANT B",
+    "Script/ScriptCharaData/Chapter01/00/18_3_000.dat": "STAGE 2: MAIN STORY — VARIANT A",
+    "Script/ScriptCharaData/Chapter01/00/18_3_020.dat": "STAGE 2: MAIN STORY — VARIANT B",
+}
+
+
+def scene_label(src_file, file_entries):
+    """Human-readable progression/branch header for a source script file in story-pass chapters."""
+    if src_file in MUTUAL_BRANCHES:
+        return f"{MUTUAL_BRANCHES[src_file]} ({src_file})"
+    parts = src_file.split("/")
+    fn = parts[-1]
+    if "/Logue/" in src_file:
+        if fn.startswith("00_"):
+            return f"STAGE 1: OPENING CUTSCENE ({src_file})"
+        if fn.startswith("10_"):
+            return f"STAGE 3: CLOSING CUTSCENE, POST-TRIAL ({src_file})"
+        return f"LOGUE ({src_file})"
+    if "/ScriptCharaData/" in src_file and len(parts) >= 5:
+        ch, subdir = parts[2], parts[3]
+        if ch == "Chapter08":
+            return f"OPTIONAL BONUS SKIT — dir {subdir} ({src_file})"
+        if subdir == "00":
+            m = re.search(r"_(\d{3})\.dat$", fn)
+            num = int(m.group(1)) if m else 0
+            if num == 77:
+                return f"STAGE 2: OPTIONAL PA/RADIO BROADCAST ({src_file})"
+            if 200 <= num < 600:
+                return f"STAGE 2: OPTIONAL REVERSE PANDA / HIDDEN HOTSPOT ({src_file})"
+            return f"STAGE 2: MAIN STORY — INVESTIGATION & CONFRONTATION ({src_file})"
+        if subdir == "99":
+            spks = sorted({e.get("speaker", "") for e in file_entries if e.get("speaker")})
+            cast = ", ".join(spks[:5]) or "narration"
+            return f"STAGE 4: MUTUALLY EXCLUSIVE CHARACTER ENDING BRANCH ({src_file}; cast: {cast})"
+        return f"OPTIONAL CHARACTER SUB-EVENT — playable in any order during chapter, dir {subdir} ({src_file})"
+    if "/ScriptSceneData/" in src_file and len(parts) >= 5:
+        ch, room = parts[2], parts[3]
+        if ch == "Chapter08":
+            return f"OPTIONAL BONUS SCENE — room {room} ({src_file})"
+        return f"OPTIONAL EXPLORATION — room examine / touch scene, any order, room {room} ({src_file})"
+    return src_file
+
+
+def _split_at_boundary(name, entries, limit, key_fn):
+    """Split entries into parts of ~limit entries, only cutting where key_fn(e) changes."""
+    if len(entries) <= limit:
+        return [(name, entries)]
+    parts, chunk, k = [], [], 1
+    for i, e in enumerate(entries):
+        chunk.append(e)
+        end = i + 1 == len(entries) or key_fn(entries[i + 1]) != key_fn(e)
+        if len(chunk) >= limit and end:
+            parts.append((f"{name} part {k:02d}", chunk))
+            chunk, k = [], k + 1
+    if chunk:
+        parts.append((f"{name} part {k:02d}", chunk))
+    return parts
+
+
 def story(synopsis):
-    """[(chapter, [entries in story order])]: each `## heading` of the synopsis with a `scripts: GLOB ..` line (globs
-    under script/, in story order). Replace when chapters split inside one script file or follow a route table."""
+    """[(part_name, [entries in progression order])]: reads `## heading` and `scripts:` from synopsis.
+    For story chapters (Chapters 0-7, having Logue), orders Opening (Logue/00_*) -> Main Story (CharaData/00/*)
+    -> Closing (Logue/10_*) -> Chapter 7 Mutually Exclusive Endings (CharaData/99/*) into ONE continuous main_story
+    file per chapter, followed by Optional Character Sub-Events (CharaData/01..52/*) and Optional Exploration
+    (ScriptSceneData/*) split at room boundaries."""
     out = []
     for line in synopsis.read_text(encoding="utf-8").splitlines():
         if line.startswith("## "):
@@ -244,26 +312,45 @@ def story(synopsis):
                 for path in sorted(SCRIPT.glob(g)):
                     doc = json.loads(path.read_text(encoding="utf-8"))
                     out[-1][1].extend(doc[ENTRIES] if isinstance(doc, dict) else doc)
-    # a chapter here runs to 12,000 lines: one reviewer reads one part of about STORY_PART lines, cut where the
-    # source script file changes (a scene boundary)
     parts = []
     for name, entries in out:
-        if len(entries) <= STORY_PART:
-            parts.append((name, entries))
-            continue
-        chunk, k = [], 1
-        for i, e in enumerate(entries):
-            chunk.append(e)
-            scene_end = i + 1 == len(entries) or entries[i + 1]["id"].split(":")[0] != e["id"].split(":")[0]
-            if len(chunk) >= STORY_PART and scene_end:
-                parts.append((f"{name} part {k:02d}", chunk))
-                chunk, k = [], k + 1
-        if chunk:
-            parts.append((f"{name} part {k:02d}", chunk))
+        has_logue = any("/Logue/" in e["id"] for e in entries)
+        if has_logue:
+            opening, main00, closing, endings99, opt_chara, explore, other = [], [], [], [], [], [], []
+            for e in entries:
+                f = e["id"].split(":")[0]
+                p = f.split("/")
+                if "/Logue/" in f:
+                    (closing if p[-1].startswith("10_") else opening).append(e)
+                elif "/ScriptCharaData/" in f and len(p) >= 5:
+                    if p[3] == "00":
+                        main00.append(e)
+                    elif p[3] == "99":
+                        endings99.append(e)
+                    else:
+                        opt_chara.append(e)
+                elif "/ScriptSceneData/" in f:
+                    explore.append(e)
+                else:
+                    other.append(e)
+            # Keep every chapter's complete main arc (Opening -> Investigation -> Confrontation -> Closing
+            # -> Ch7 Endings) in one continuous file with zero splits.
+            main_arc = opening + main00 + closing + endings99 + other
+            parts.append((f"{name} - main story", main_arc))
+            if opt_chara:
+                parts.append((f"{name} - optional events", opt_chara))
+            if explore:
+                parts.extend(_split_at_boundary(
+                    f"{name} - exploration", explore, EXPLORE_PART,
+                    lambda e: "/".join(e["id"].split(":")[0].split("/")[:4]),
+                ))
+        else:
+            parts.extend(_split_at_boundary(name, entries, STORY_PART, lambda e: e["id"].split(":")[0]))
     return parts
 
 
 STORY_PART = 1500
+EXPLORE_PART = 2000
 
 
 TABLES = ["tbl/en.tbl"]  # the project's .tbl files (HEX=glyph lines), relative to the repo: their glyphs count as encodable
@@ -291,11 +378,15 @@ def kind(char):
 
 
 def has_term(jp, term):
-    """term occurs as a whole kana or kanji run: ミン isn't in タイミング, くも isn't in ぼくも."""
+    """term occurs as a whole kana or kanji run: ミン isn't in タイミング, くも isn't in ぼくも.
+    Nicknames ending in ちゃん (e.g. アクちゃん) still match before hiragana particles (に, が, の, は, と...)."""
     jp = jp.replace(" / ", "")
     for m in re.finditer(re.escape(term), jp):
         a, b = m.start(), m.end()
-        if (a == 0 or kind(jp[a - 1]) != kind(term[0])) and (b == len(jp) or kind(jp[b]) != kind(term[-1])):
+        left_ok = a == 0 or kind(jp[a - 1]) != kind(term[0])
+        right_ok = (b == len(jp) or kind(jp[b]) != kind(term[-1])
+                    or (term == "アクちゃん" and jp[b] in "がのにをはともへでだよねっ"))
+        if left_ok and right_ok:
             return True
     return False
 
@@ -730,21 +821,36 @@ def pairs(names, out, lang2=None):
 
 
 def chapters(synopsis, out):
-    """One file per chapter for the story pass, `>> id | speaker | JP` / EN in story order (story() maps them)."""
+    """One file per chapter part for the story pass, `>> id | speaker | JP` / EN in progression order with
+    `### [...]` stage and branch headers (story() orders and splits them)."""
     out.mkdir(parents=True, exist_ok=True)
     placed, written = set(), set()
     for n, (name, entries) in enumerate(story(synopsis), 1):
         slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_") or "chapter"
         path = out / f"{n:02d}_{slug}.txt"
-        rows = [f">> {entry_key(e)} | {e.get('speaker', '')} | {e['jp']}\n   {e.get('en', '')}\n" for e in entries if e.get("jp")]
-        path.write_text("".join(rows) + f"## END - {len(rows)} entries\n", encoding="utf-8", newline="\n")
+        # Group contiguous entries by source file so each file gets its progression/branch header.
+        lines_out = [f"# {name}\n"]
+        i, count = 0, 0
+        while i < len(entries):
+            src = entries[i]["id"].split(":")[0]
+            j = i + 1
+            while j < len(entries) and entries[j]["id"].split(":")[0] == src:
+                j += 1
+            group = [e for e in entries[i:j] if e.get("jp")]
+            if group:
+                lines_out.append(f"### [{scene_label(src, group)}]\n")
+                for e in group:
+                    lines_out.append(f">> {entry_key(e)} | {e.get('speaker', '')} | {e['jp']}\n   {e.get('en', '')}\n")
+                    count += 1
+            i = j
+        path.write_text("".join(lines_out) + f"## END - {count} entries\n", encoding="utf-8", newline="\n")
         placed |= {entry_key(e) for e in entries}
         written.add(path.name)
     lost = [k for k, e in index().items() if e.get("jp") and k not in placed]
-    stray = sorted(p.name for p in out.glob("*.txt") if p.name not in written)
-    print(f"{len(written)} chapters in {out}")
-    if stray:
-        print(f"warning: old chapter files not written this run: {stray[:8]}")
+    stray = sorted(p for p in out.glob("*.txt") if p.name not in written)
+    for p in stray:
+        p.unlink()
+    print(f"{len(written)} chapters in {out}" + (f" (removed {len(stray)} old files)" if stray else ""))
     if lost:
         print(f"{len(lost)} entries in no chapter (add `scripts:` globs to {synopsis}): {lost[:8]}")
     return 1 if lost or not written else 0

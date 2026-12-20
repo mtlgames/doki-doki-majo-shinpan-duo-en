@@ -5,8 +5,13 @@ meets it, judging what per-batch review (single lines, +-2 context) can't see.
 Read-only: no edits, no git, no subagents. Return the report as your final message.
 
 ## Inputs (paths in your dispatch)
-- Chapter file: every line of the chapter in story order, `>> id | speaker | JP` / `EN`. Read ALL of it before
-  judging, in passes (Read with offset/limit) if over ~4 KB, until you reach its last line, `## END - N entries`.
+- Chapter file: lines in story progression order, `>> id | speaker | JP` / `EN`, with `### [...]` headers marking
+  progression stages (`STAGE 1: OPENING`, `STAGE 2: MAIN STORY`, `STAGE 3: CLOSING`, `STAGE 4: ENDINGS`),
+  `[MUTUALLY EXCLUSIVE ...]` alternative branches/endings, and `[OPTIONAL ...]` side events or room-examine scenes.
+  Read ALL of it before judging, in passes (Read with offset/limit) if over ~4 KB, until you reach its last line,
+  `## END - N entries`.
+- For optional-event or exploration splits of a chapter, the chapter's main-story file is also linked in your dispatch
+  so you can verify chapter-wide continuity, setups, and callbacks across splits.
 - `docs/synopsis.md` (plot, who is who, late reveals), `docs/style-reference.md` (voice per character),
   `glossary.md` (rulings at the top).
 

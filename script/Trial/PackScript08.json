@@ -8006,7 +8006,7 @@
   "len": 60,
   "kind": "msg",
   "jp": "こんなことをしても、なにも{nl}変わりはしない…なにも…ううっ。",
-  "en": "Doing this will change nothing...{nl}nothing at all... ugh.",
+  "en": "This will change nothing...{nl}Nothing... *sob*",
   "max": 216,
   "box": "trial_msg",
   "speaker": "",

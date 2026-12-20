@@ -2870,7 +2870,7 @@
   "len": 56,
   "kind": "msg",
   "jp": "ひゃあ！　わたし知りません～！{nl}兄さんじゃありません～！",
-  "en": "Eeek! I don't know anything~!{nl}I'm not Big Brother~!",
+  "en": "Eeek! I don't know anything~!{nl}That's not my big brother~!",
   "max": 210,
   "box": "script_msg",
   "speaker": "",

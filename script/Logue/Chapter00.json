@@ -6976,7 +6976,7 @@
   "len": 98,
   "kind": "msg",
   "jp": "プレッシャーに悩むくらいなら、{nl}今みたいに怒ったり、笑ったり、{nl}普通に息抜きくらいすればいいだろ。",
-  "en": "If the pressure's getting to you,{nl}just get mad or laugh like you just{nl}did, and let off some steam.",
+  "en": "When the pressure gets to you,{nl}get mad like you just did. Have a laugh.{nl}You gotta let off steam sometimes.",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",

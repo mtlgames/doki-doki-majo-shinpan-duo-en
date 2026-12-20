@@ -36,7 +36,7 @@ HINTS = {
                  "Shuriken can be cut down with|the Angel Sword... but beware|the different-colored ones!"),
     "04_02_03": ("Icicles can be broken by|attacking them again and again,|if I may say so...",
                  "While it is snowing, our attacks|are hard to land, I am|afraid..."),
-    "04_02_04": ("With Nami-san's Snow Scene, our|fire attacks will not reach|her, I am afraid.",
+    "04_02_04": ("With Nami-san's Snow Scene,|our foe's flames won't reach|us, if I may say so!",
                  "Her sword attacks are a pain, so|once she readies, aim carefully|and strike, I humbly say..."),
     "04_02_05": ("The sound waves are a pain, but|Rekka-san's blade makes them|nothing to fear, I humbly say.",
                  "Physical attacks like Raita-san's|seem unable to get through,|I am afraid."),

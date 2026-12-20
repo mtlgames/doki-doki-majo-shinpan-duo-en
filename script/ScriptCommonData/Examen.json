@@ -1350,7 +1350,7 @@
   "len": 70,
   "kind": "msg",
   "jp": "ちょっともう一回試したくてな…。{nl}わりぃ、マリア。{nl}今は反省してる…。",
-  "en": "I just wanted to try it one more time...{nl}Sorry, Maria.{nl}I'm reflecting on it now...",
+  "en": "Just wanted to try it one more time...{nl}Sorry, Maria.{nl}I've learned my lesson...",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",
