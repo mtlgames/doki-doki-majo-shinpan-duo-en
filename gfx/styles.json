@@ -8,7 +8,8 @@
  "adv_hud_blue_sel_n": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [32, 82, 213], "stroke": [1, [255, 255, 255]], "aa": true, "align": "l", "xscale": 0.86},
  "adv_hud_pink": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [255, 255, 255], "stroke": [1, [197, 24, 148]], "aa": true, "align": "l"},
  "adv_hud_plate": {"font": "sans-cond", "size": 13, "min_size": 13, "fill": [255, 255, 255], "stroke": [1, [255, 74, 189]], "aa": true, "clear": [255, 213, 148]},
- "adv_hud_time": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [255, 74, 189], "aa": true, "clear": [255, 213, 148], "xscale": 0.82},
+ "adv_hud_time_s": {"font": "sans-cond-b", "size": 10, "min_size": 10, "fill": [255, 74, 189], "aa": false, "clear": [255, 213, 148]},
+ "adv_hud_time": {"font": "sans-cond-b", "size": 12, "min_size": 11, "fill": [255, 74, 189], "aa": false, "clear": [255, 213, 148]},
  "chapter_cards_num": {"font": "sans-cond-b", "size": 26, "min_size": 14, "fill": [255, 255, 255], "stroke": [2, [255, 90, 222]], "outline": [1, [255, 255, 255]], "aa": true},
  "chapter_cards_final": {"font": "sans-cond-b", "size": 24, "min_size": 14, "fill": [255, 255, 255], "stroke": [2, [255, 90, 222]], "outline": [1, [255, 255, 255]], "aa": true, "xscale": 0.78},
  "chapter_cards_title": {"font": "sans-cond-b", "size": 26, "min_size": 12, "fill": [255, 255, 255], "stroke": [2, [255, 90, 222]], "outline": [1, [255, 255, 255]], "aa": true, "spacing": -2},
@@ -38,10 +39,12 @@
  "modes_blue": {"font": "sans-b", "size": 14, "min_size": 14, "fill": [8, 74, 205], "shadow": [1, 1, [148, 222, 255]], "aa": true, "align": "l"},
  "modes_blue_sel": {"font": "sans-b", "size": 14, "min_size": 14, "fill": [32, 82, 213], "stroke": [1, [255, 255, 255]], "aa": true, "align": "l"},
  "modes_ft": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [32, 205, 189], "aa": true, "clear": [255, 90, 197]},
- "modes_ft_w": {"font": "sans-cond", "size": 11, "min_size": 11, "fill": [32, 205, 189], "aa": true, "clear": [255, 90, 197], "xscale": 0.78},
+ "modes_ft_w": {"font": "sans-cond", "size": 11, "min_size": 9, "fill": [32, 205, 189], "aa": false, "clear": [255, 90, 197]},
  "modes_ft_s": {"font": "sans-cond-b", "size": 12, "min_size": 12, "fill": [32, 205, 189], "aa": true, "clear": [255, 90, 197], "xscale": 0.9},
  "modes_go1": {"font": "sans-b", "size": 15, "min_size": 15, "fill": [32, 156, 222], "stroke": [2, [255, 255, 255]], "aa": true},
  "modes_go2": {"font": "sans-b", "size": 15, "min_size": 15, "fill": [180, 255, 222], "stroke": [2, [16, 82, 222]], "aa": true},
  "modes_sfx": {"font": "sans-b", "size": 12, "min_size": 12, "fill": [131, 57, 0], "aa": false, "spacing": -5},
- "modes_sfx_s": {"font": "sans-b", "size": 8, "min_size": 8, "fill": [131, 57, 0], "aa": false, "spacing": -3}
+ "modes_sfx_s": {"font": "sans-b", "size": 8, "min_size": 8, "fill": [131, 57, 0], "aa": false, "spacing": -3},
+ "boss_vs_side": {"font": "sans-cond-b", "size": 30, "min_size": 14, "fill": [255, 205, 197], "stroke": [3, [255, 98, 90]], "aa": true},
+ "boss_vs_strip": {"font": "sans-cond-b", "size": 28, "min_size": 14, "fill": [255, 255, 255], "stroke": [2, [131, 115, 255]], "aa": true}
 }

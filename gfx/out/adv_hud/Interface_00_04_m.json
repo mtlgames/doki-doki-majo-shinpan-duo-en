@@ -2,5 +2,6 @@
  "name": "Interface_00_04_m",
  "char": "_Data/AdvMove/DayInfo/Interface_00_04_m.NCBR",
  "nclr": "_Data/AdvMove/DayInfo/Interface_00_04_m.NCLR",
- "mode": "sheet"
+ "mode": "sheet",
+ "pal": 1
 }

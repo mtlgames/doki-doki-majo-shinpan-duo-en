@@ -215,10 +215,10 @@ def do_41_46(n):
     orange = lambda r, g, b: (r > 150) & (r - b > 40)  # noqa: E731
     erase_rows(img, (130, 16, 242, 31), lambda r, g, b: r - b > 12)
     st = {"font": "sans", "size": 13, "min_size": 9, "fill": [255, 180, 82], "aa": False}
-    scan_text(img, "FRANCIS ZAVIMOND", st, 130, 17, 112, 13)
+    scan_text(img, "FRANCIS ZABIMOND", st, 130, 17, 112, 13)
     erase_rows(img, (150, 33, 207, 44), lambda r, g, b: r - b > 12)
     st = {"font": "sans-cond", "size": 10, "min_size": 7, "fill": [255, 180, 82], "aa": False}
-    scan_text(img, "Francis Zavimond", st, 152, 34, 56, 10, align="l")
+    scan_text(img, "Francis Zabimond", st, 152, 34, 56, 10, align="l")
     erase_rows(img, (226, 33, 246, 44), lambda r, g, b: r - b > 12)
     scan_text(img, "M", dict(st, size=12), 227, 34, 16, 10)
     erase_rows(img, (150, 49, 192, 59), lambda r, g, b: r - b > 12)
@@ -393,6 +393,8 @@ def do_36():
                          ("Infiltrated. She may be a witch,", (54, 69), (172, 130)),
                          ("so use caution when capturing her.", (27, 91), (160, 142))):
         print("36", text, slant_line(img, text, p0, p1, 11, st, ink))
+    # tail of the last Japanese line (捕える) that sits below the English line
+    erase_poly(img, [(79, 125), (108, 135), (108, 141), (79, 132)], ink, dil=1)
     save(img, "36")
 
 

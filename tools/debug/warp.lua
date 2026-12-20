@@ -238,6 +238,19 @@ local SCENES = {
     writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 0 },
     fn = function() give_sample_items() end,
   },
+  -- area map entered on day 12 in the afternoon / after school: the day banner's two layouts (tools/gfx_dayinfo.py)
+  day_am = {
+    proc = PROC.ADV_MAP_MOVE,
+    writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 12, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 0 },
+  },
+  day_pm = {
+    proc = PROC.ADV_MAP_MOVE,
+    writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 12, [SLOT_TIME] = 1, [GD_MAP_CURSOR] = 0 },
+  },
+  day_after = {
+    proc = PROC.ADV_MAP_MOVE,
+    writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 12, [SLOT_TIME] = 2, [GD_MAP_CURSOR] = 0 },
+  },
   adv_menu = {
     proc = PROC.ADV_MAP_MOVE,
     writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 0 },

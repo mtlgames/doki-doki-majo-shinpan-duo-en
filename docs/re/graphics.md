@@ -75,3 +75,6 @@ when time == 2). The .dat holds 50 rects `x0 y0 x1 y1 pal` (inclusive) after a c
 English ("Day 01 Morning / Afternoon / After School"): `tools/gfx_dayinfo.py` draws the cells, writes
 `gfx/dayinfo.json` (rects, time table, x table); the build patches the .dat rects (insert.py) and both tables
 (arm9patch.py). Verified in-game for "Day 01 Morning" (warp ch1_card, frame ~1530).
+Palette trap: export this atlas with `--pal 1` (the back layer's palette). In palette 0 indices 3..15 are all black,
+so a black fill snaps to index 3 (lavender in game) instead of 11 (white). Seen in-game for all three times
+(warp scenes day_am, day_pm, day_after in tools/debug/warp.lua).

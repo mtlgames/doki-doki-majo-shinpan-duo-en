@@ -22,7 +22,9 @@ import gfx  # noqa: E402
 OUT = ROOT / "gfx/out/adv_hud"
 NAME = "Interface_00_04_m"
 DATA = ROOT / "gfx/dayinfo.json"
-FILL, EDGE = (0, 0, 0), (82, 148, 238)  # the kanji's own fill / outline colours (palette 0 of the sheet)
+# the kanji's own fill / outline: indices 11 / 1. Export with --pal 1 (the back layer's palette): in palette 0
+# indices 3..15 are all black, so a "black" fill snaps to index 3 (lavender in game) instead of 11 (white).
+FILL, EDGE = (255, 255, 255), (131, 115, 255)
 STYLE = {"font": "sans-cond-b", "size": 25, "min_size": 25, "fill": list(FILL), "stroke": [2, list(EDGE)], "aa": False}
 CELL_H = 32
 # word -> (atlas slot x, y, max width): free atlas areas (the kanji column 184..255 x 128..255 is cleared first)
@@ -35,11 +37,25 @@ CELLS = {20: "Morn", 21: "ing", 22: "After", 23: "noon", 24: "School", 25: "Day"
 TIMES = [[20, 21, 26], [22, 23, 26], [22, 24, 26], [0, 0, 0]]  # time 3 is never shown: original bytes
 DIGIT_PITCH = 19  # original centre-to-centre distance of the two digits
 GAP_DAY, GAP_TIME, GAP_WORD = 7, 8, 7  # px between "Day" and the digits, digits and time, After and School
+JOIN = 3  # px the second half of a split word (ing, noon) overlaps the first (outline over outline)
+
+
+def render(word):
+    """One word on a fixed canvas, same baseline for every word (gfx.text_layer crops to the ink, losing it)."""
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(gfx.font_path(STYLE["font"]), STYLE["size"])
+    sw = STYLE["stroke"][0]
+    img = Image.new("RGBA", (200, 60), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.fontmode = "1"
+    d.text((4, 4), word, font=f, fill=tuple(EDGE), stroke_width=sw, stroke_fill=tuple(EDGE))
+    d.text((4, 4), word, font=f, fill=tuple(FILL))
+    return img
 
 
 def word_layers():
     from PIL import Image
-    layers = {w: gfx.text_layer(w, STYLE, 400, 80)[0] for w in SLOTS}
+    layers = {w: render(w) for w in SLOTS}
     # one vertical crop for all words, so they share a baseline
     top = min(lay.getbbox()[1] for lay in layers.values())
     bot = max(lay.getbbox()[3] for lay in layers.values())
@@ -98,8 +114,7 @@ def draw():
         t_left = d2 + 10 + GAP_TIME
         c1 = t_left + width[t1] / 2
         if layout == 0:  # ing / noon start where Morn / After end (same widths: Morn == After padded)
-            c2 = t_left + ink["Morn"] + width["ing"] / 2
-            assert ink["Morn"] == ink["After"] or True
+            c2 = t_left + ink["Morn"] - JOIN + width["ing"] / 2  # outlines overlap: reads as one word
         else:
             c2 = t_left + ink["After"] + GAP_WORD + width["School"] / 2
         c3 = 512 if layout == 0 else 512

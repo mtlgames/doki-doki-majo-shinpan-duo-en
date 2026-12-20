@@ -298,6 +298,25 @@ Binding for every translator and reviewer. Agents propose additions in reports; 
 | 腐女子 | fujoshi | | | |
 | 聖印 | holy mark | | | |
 | 神の間 | God's Chamber | | | |
+| 神衣 | divine raiment | | | |
+| 兄様 | Brother | | Patissiel to her brother | |
+| ボクちん | li'l ol' me | | Masaru's self-reference | |
+| ミルキー幼天使 | Milky Little Angel | | | |
+| 天使観察 | angel-watching | | | |
+| ころんくん | Koron-kun | | Himeki | |
+| ねおんくん | Neon-kun | | Himeki | |
+| 凍りついた本 | frozen book | | Nami Trial evidence | |
+| ウルトラポテト | Ultra Potato | | | |
+| リックン | Rikkun | | Mari's tortoise | |
+| ホメ殺しの術 | Death-by-Flattery Jutsu | | | |
+| ベクシィ | Vexy | | magazine | |
+| ゲンブにおまかせあれ | Leave it to Genbu! | | Makimi | |
+| ちよパンチ | Chiyo Punch | | | |
+| 七不思議 | Seven Mysteries | | | |
+| 月刊ヌゥー | Monthly Nuuu | | | |
+| アクジン先輩 | Akujin-senpai | | | |
+| いずみん | Izumin | | | |
+| ネーネ | Big Sis | | Merry's family | |
 
 ## Not enforced (common words; use these forms where they are names or nameplates)
 - Nameplates: おっちゃん Old Man, おばちゃん Old Lady, 店員 Clerk, 声 Voice, みんな Everyone, 男子生徒 Male Student, 女子生徒 Female Student, 実況 Announcer, 小鳥 Little Bird.
