@@ -1,0 +1,6 @@
+# Cold boot to the title screen and press Start (smoke route)
+600 -
+5 start
+300 -
+5 a
+300 -
