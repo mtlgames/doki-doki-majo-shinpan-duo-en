@@ -1,0 +1,9 @@
+# Verified false-positive runs in built arm9.bin for `jp_left.py --sjis --min 4`.
+# Every entry is a single inspected ARM machine-code instruction sequence in .text (never a region allowlist).
+# 0 runs exist in .rodata (0x108000..0x122780) or Autoload[2] relocated strings.
+0x019017  # .text ARM instructions at 0x02019014: sub r5,r5,#1 / umull r8,sb,r4,r3 / lsr sb,sb,#3
+0x05E99B  # .text ARM instructions at 0x0205E998: strh r2,[r6,#0x18] / strh sb,[r6,#0x1a] / strh r8,[r6,#0x2a]
+0x084FD9  # .text ARM instructions at 0x02084FD8: str lr,[sp,#0x1c] / strh r8,[sp,#0x20] / strh r8,[sp,#0x22]
+0x099665  # .text ARM instructions at 0x02099664: ldr lr,[ip,#0xc] / umull r8,r7,r6,r3 / mla r7,r6,r2,r7
+0x0F69EE  # .text ARM instructions at 0x020F69EC: add r2,r2,ip,lsl #12 / umull lr,ip,r6,sl / mla ip,r6,sb,ip
+0x106FCC  # .text ARM instructions/constants at 0x02106FCC: 834d8d4d954d9b4d

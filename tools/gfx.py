@@ -428,27 +428,139 @@ def export(base, out, pal=None, nclr=None, name=None):
           f"{src.char.bpp}bpp {'linear' if src.linear else 'tiled'}")
 
 
-def apply_manifest(path, files, report=True):
-    """Returns (char path, new file bytes or None if unchanged, problems)."""
+# Explicitly accounted cells inside multi-cell manifests that contain no Japanese text (icons, frames,
+# digits, portraits, animation frames) and are intentionally left untouched in English.
+INTENTIONALLY_UNTOUCHED = {
+    ("adv_hud", "Interface_00_02_m"): (
+        {21, 22, 23, 25, 26, 27, 28, 29, 30},
+        "Options slider bars, checkboxes, arrows, audio icons (no JP text)",
+    ),
+    ("adv_hud", "Interface_00_03_m"): (
+        set(range(0, 17)),
+        "Reverse Panda / Usamaru sprites and counter frames (no JP text)",
+    ),
+    ("boss_sub", "Interface_04_00_s"): (
+        set(range(0, 24)) | set(range(33, 45)),
+        "Boss sub-screen portraits, HP gauges, arrows (cells 24..32 hold the 9 character name plates)",
+    ),
+    **{
+        ("boss_vs", f"BossVs_01_{i:02d}_00_m"): (
+            {0},
+            f"Boss {i:02d} left-half portrait texture (JP 'VS' label is in BossVs_01_{i:02d}_01_m)",
+        )
+        for i in range(8)
+    },
+    ("modes", "Interface_05_00_s"): (
+        set(range(0, 71)),
+        "Game Over animation frames and non-text sprites (cells 71..73 hold comic SFX)",
+    ),
+    ("modes", "Interface_09_02_00_s"): ({1}, "Extra Mode decorative frame (no JP text)"),
+    ("modes", "Interface_10_01_01_s"): ({1}, "Doki-Doki Checker decorative frame (no JP text)"),
+    ("modes", "Interface_10_02_m"): (
+        set(range(0, 12)),
+        "Witch Check non-text cursor/button icons (cells 12..17 hold Yes/No)",
+    ),
+    ("modes", "Interface_11_01_s"): (
+        set(range(1, 13)) | {15, 16},
+        "Dictionary screen arrows/scrollbars/icons (cells 0, 13, 14 hold JP headers/tabs)",
+    ),
+    ("survival_rank", "Interface_07_01_00_s"): (
+        set(range(0, 15)) | {16, 17} | set(range(19, 37)),
+        "Survival Rank digits 0..9, icons, frames (cells 15, 18 hold JP labels)",
+    ),
+    ("survival_rank", "Interface_07_01_01_s"): ({0}, "Blank/locked placeholder title bar (no JP text)"),
+    ("title_menu", "MainTitleObject_01"): (
+        {16, 17, 18},
+        "Main title cursor/star sprites (cells 0..15 hold the 8 menu labels x normal/glow)",
+    ),
+    ("ui_misc", "Interface_02_00_s"): (
+        set(range(0, 24)),
+        "Search screen character portraits/icons (cells 24..32 hold the 9 character name plates)",
+    ),
+}
+
+
+def expected_outputs(gfx_dir=None):
+    """Return {group: set(png_filenames)} of every redrawn image required by gfx/*.tsv and tools/gfx_*.py."""
+    groot = Path(gfx_dir) if gfx_dir is not None else ROOT / "gfx"
+    sys.path.insert(0, str(ROOT / "tools"))
+    import gfx_boss_sub
+    import gfx_boss_vs
+    import gfx_dayinfo
+    import gfx_event_cgs
+    import gfx_prologue
+
+    exp = {}
+    for tsv in sorted(groot.glob("*.tsv")):
+        rows = [ln.split("\t") for ln in tsv.read_text(encoding="utf-8").splitlines()
+                if ln.strip() and not ln.startswith("#")]
+        exp.setdefault(tsv.stem, set()).update(r[0] for r in rows)
+
+    gen = {
+        "adv_hud": {f"{gfx_dayinfo.NAME}.png"},
+        "boss_sub": {f"Interface_{fid}_s_c{c:02d}.png" for fid in gfx_boss_sub.HINTS for c in (0, 1)},
+        "boss_vs": (
+            {f"BossVs_01_{i:02d}_01_m.png" for i in range(8)}
+            | {f"BossVs_01_{i:02d}_{k:02d}_m.png" for i in range(8, len(gfx_boss_vs.NAMES)) for k in (0, 1, 2)}
+        ),
+        "event_cgs": {f"TalkBg_01_{n}_m_c00.png" for n in gfx_event_cgs.ALL},
+        "prologue": {f"TalkChara_97_{n:02d}_c00.png" for n in gfx_prologue.SLIDES},
+        "staff_cards": {"StaffImage_15.png", "TalkChara_99_01_c00.png", "TalkChara_99_26_c00.png"},
+        "survival_rank": {"Interface_07_00_01_s.png", "Interface_07_01_01_s_c09.png"},
+    }
+    for group, pngs in gen.items():
+        exp.setdefault(group, set()).update(pngs)
+    return exp
+
+
+def apply_manifest(path, files, report=True, required=None, untouched=None):
+    """Returns (char path, new file bytes or None if unchanged, problems).
+
+    When `required` is given (set of PNG filenames owned by this manifest that must be redrawn),
+    missing required PNGs or required PNGs that make 0 pixel changes are reported as problems.
+    When `untouched` is also given (set of cell indices intentionally left unedited), any cell
+    neither in `required` nor in `untouched` is reported as an unaccounted cell.
+    """
     from PIL import Image
     path = Path(path)
     man = json.loads(path.read_text(encoding="utf-8"))
     src = Source(man, files)
+    imgs = src.images()
+    req = set(required) if required is not None else set()
+    unt = set(untouched) if untouched is not None else None
     problems = []
+    unknown_req = sorted(req - set(imgs))
+    for png in unknown_req:
+        problems.append(f"{png}: required image is not in manifest {path.name}")
+    orig_src = None
     total = 0
-    for i, png in enumerate(src.images()):
+    for i, png in enumerate(imgs):
         p = path.parent / png
-        if not p.exists():
-            continue
+        if png in req:
+            if not p.exists():
+                problems.append(f"{png}: required redrawn image is missing")
+                continue
+        else:
+            if unt is not None and i not in unt:
+                problems.append(f"{png}: cell {i} is neither required nor listed in INTENTIONALLY_UNTOUCHED")
+            if not p.exists():
+                continue
         img = Image.open(p)
         changed, inexact, bad = src.import_image(i, img)
         total += changed
+        if png in req and changed == 0:
+            # Shared-tile pairs (e.g., normal+glow or color+mask cells) may have 0 new writes after
+            # their sibling cell ran; verify the cell actually differs from the original ROM.
+            if orig_src is None:
+                orig_src = Source(man, files)
+            if src.render(i).tobytes() == orig_src.render(i).tobytes():
+                problems.append(f"{png}: required redrawn image is identical to original ROM")
         if inexact:
             problems.append(f"{png}: {inexact} pixels not an exact palette colour (nearest used)")
         if bad:
             problems.append(f"{png}: {bad} pixels no sprite/tile can show (uncovered or conflicting)")
-    # verify: re-render every image and compare with the PNG (catches shared tiles changing other images)
-    for i, png in enumerate(src.images()):
+    # verify: re-render every present image and compare with the PNG (catches shared tiles changing other images)
+    for i, png in enumerate(imgs):
         p = path.parent / png
         if not p.exists():
             continue
@@ -469,22 +581,43 @@ def apply_manifest(path, files, report=True):
     return man["char"], bytes(d), problems
 
 
-def apply_all(rom, report=False, strict=True):
+def apply_all(rom, report=False, strict=True, out_dir=None):
     """Apply every gfx/out/**/*.json manifest to rom (ndspy NintendoDSRom). Manifests on the same file stack.
-    When strict=True (default), raises ValueError if any manifest reports import/palette/shared-tile problems."""
+    When strict=True (default), requires every image named by gfx/*.tsv and tools/gfx_*.py to exist and
+    change pixels, accounts for every cell via INTENTIONALLY_UNTOUCHED, and raises ValueError on any problem."""
+    base_out = Path(out_dir) if out_dir is not None else OUT
     patched = {}
 
     def files(p):
         return patched.get(p) or bytes(rom.getFileByName(p))
+
+    exp_by_group = expected_outputs() if strict else {}
+    seen_required = {g: set() for g in exp_by_group}
     n = 0
     all_problems = []
-    for man in sorted(OUT.rglob("*.json")):
-        char, data, problems = apply_manifest(man, files, report=report)
+    for man in sorted(base_out.rglob("*.json")):
+        group = man.parent.name
+        man_obj = json.loads(man.read_text(encoding="utf-8"))
+        src_imgs = set(Source(man_obj, files).images())
+        if strict:
+            req = src_imgs & exp_by_group.get(group, set())
+            seen_required.setdefault(group, set()).update(req)
+            unt_entry = INTENTIONALLY_UNTOUCHED.get((group, man.stem))
+            unt = unt_entry[0] if unt_entry else set()
+        else:
+            req, unt = None, None
+        char, data, problems = apply_manifest(man, files, report=report, required=req, untouched=unt)
         if problems:
-            all_problems.append((man.relative_to(ROOT).as_posix(), problems))
+            label = man.relative_to(ROOT).as_posix() if man.is_relative_to(ROOT) else str(man)
+            all_problems.append((label, problems))
         if data is not None:
             patched[char] = data
             n += 1
+    if strict:
+        for group, req_pngs in sorted(exp_by_group.items()):
+            unowned = sorted(req_pngs - seen_required.get(group, set()))
+            if unowned:
+                all_problems.append((f"gfx/out/{group}", [f"no manifest owns expected output(s): {unowned[:5]}"]))
     if strict and all_problems:
         msg = "; ".join(f"{m}: {p}" for m, p in all_problems[:5])
         raise ValueError(f"{len(all_problems)} graphics manifest(s) failed check: {msg}")
@@ -535,9 +668,16 @@ def main(argv):
         return 0
     if cmd == "check":
         _, files = rom_files()
+        exp = expected_outputs()
         bad = 0
         for m in argv[1:]:
-            _, _, problems = apply_manifest(m, files)
+            mp = Path(m).resolve()
+            group = mp.parent.name
+            src_imgs = set(Source(json.loads(mp.read_text(encoding="utf-8")), files).images())
+            req = src_imgs & exp.get(group, set())
+            unt_entry = INTENTIONALLY_UNTOUCHED.get((group, mp.stem))
+            unt = unt_entry[0] if unt_entry else set()
+            _, _, problems = apply_manifest(mp, files, required=req, untouched=unt)
             bad += len(problems)
         return 1 if bad else 0
     if cmd == "draw":

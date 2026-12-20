@@ -230,7 +230,7 @@
   "len": 84,
   "kind": "msg",
   "jp": "…あれ？　でも、なみ。{nl}さっきの話って逆じゃないのかな？{nl}普通は危険な時に使う{dash_l}{dash_mid}{dash_mid}",
-  "en": "...Huh? But Nami.{nl}Didn't you get that backwards?{nl}Normally you use it when it's danger{dash_l}{dash_mid}{dash_mid}",
+  "en": "...Huh? But Nami.{nl}Didn't you get that backwards?{nl}Normally you use it when it's danger{dash_l}{dash_mid}",
   "max": 210,
   "box": "script_msg",
   "speaker": "双葉なぎ",

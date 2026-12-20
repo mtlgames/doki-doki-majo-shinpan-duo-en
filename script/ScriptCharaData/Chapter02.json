@@ -29200,7 +29200,7 @@
   "len": 46,
   "kind": "msg",
   "jp": "むしろ、{nl}ウチはもっとジメジメじっとりと{dash_l}{dash_mid}{dash_mid}",
-  "en": "If anything,{nl}I would much prefer it damp and dank{dash_l}{dash_mid}{dash_mid}",
+  "en": "If anything, I would much prefer{nl}it damp and dank{dash_l}{dash_mid}{dash_mid}",
   "max": 210,
   "box": "script_msg",
   "speaker": "悪魔クロ",

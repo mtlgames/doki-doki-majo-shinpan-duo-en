@@ -50,7 +50,7 @@ BOXES = {
     "free_battle_member": {
         "px": 94, "lines": 1, "max_bytes": 127,
         "shot": "work/qa/shots/box_free_battle_member.png",
-        "note": "Summon Room Free Battle list x=118..216; 1 line (also interpolated into arm9_summon_confirm %s)",
+        "note": "Summon Room Free Battle list x=118..216; 1 line (also interpolated into arm9_summon_confirm_fb %s)",
     },
     "examen_member": {
         "px": 78, "lines": 1, "max_bytes": 127,
@@ -75,7 +75,7 @@ BOXES = {
     "arm9_save_slot": {
         "px": 130, "lines": 1, "max_bytes": 35,
         "shot": "work/qa/shots/box_arm9_save_slot.png",
-        "note": "Save slot row 1 (col1 Ch/Final <=57px via 0x020396A4/C8 widen, col2 Day/Done <=48px, col3 AM/PM/After <=60px, Clear/Corrupt <=130px; per-entry max in arm9.json)",
+        "note": "Save slot row 1 (D13 0x020396A4/C8: col1 +0x09..+0x45 = 60px span / 57px budget, col2 +0x45..+0x77 = 50px span / 48px budget, col3 AM/PM/After <=60px, Clear/Corrupt <=130px; per-entry max in arm9.json)",
     },
     "arm9_dialog": {
         "px": 204, "lines": 3, "max_bytes": 127,
@@ -103,9 +103,14 @@ BOXES = {
         "note": "Summon Room bottom speech bubble (x=16..216 = 200px); 1 line",
     },
     "arm9_summon_confirm": {
-        "px": 110, "lines": 1, "max_bytes": 63,
+        "px": 110, "lines": 1, "max_bytes": 127,
         "shot": "work/qa/shots/box_arm9_summon_confirm.png",
-        "note": "Summon Room confirm bubble (line 1 '%s ...' x=135..246 = 111px incl. member name; line 2 x=116..246 = 130px); 1 line",
+        "note": "Summon Room Free Witch Check confirm bubble (0x020983C8: line 1 '%s' right of hat icon x=135..246 = 111px interior / 110px budget, ExamenMember; line 2 x=116..246 = 128px; 0x80B sprintf buf)",
+    },
+    "arm9_summon_confirm_fb": {
+        "px": 128, "lines": 1, "max_bytes": 127,
+        "shot": "work/qa/shots/box_arm9_summon_confirm_fb.png",
+        "note": "Summon Room Free Battle confirm bubble (0x020984C8: lines 1-2 x=116..246 = 130px interior / 128px budget, FreeBattleMember; 0x80B sprintf buf)",
     },
 }
 
@@ -121,10 +126,10 @@ ARM9_BOX_BY_VA = {
     # Save slot labels (with exact per-column px limits!)
     0x02112220: ("arm9_save_slot", 130),  # データが壊れています
     0x02112238: ("arm9_save_slot", 130),  # クリアデータ
-    0x0211224C: ("arm9_save_slot", 57),   # 最終話 (col 1, widened +0x06..+0x43 = 61px)
-    0x02112254: ("arm9_save_slot", 57),   # 第%s話 (col 1, widened +0x06..+0x43 = 61px)
-    0x0211225C: ("arm9_save_slot", 48),   # %s%s日目 (col 2, +0x43..+0x77 = 52px)
-    0x02112268: ("arm9_save_slot", 48),   # 終了 (col 2, +0x43..+0x77 = 52px)
+    0x0211224C: ("arm9_save_slot", 57),   # 最終話 (col 1, D13 +0x09..+0x45 = 60px span / 57px budget)
+    0x02112254: ("arm9_save_slot", 57),   # 第%s話 (col 1, D13 +0x09..+0x45 = 60px span / 57px budget)
+    0x0211225C: ("arm9_save_slot", 48),   # %s%s日目 (col 2, D13 +0x45..+0x77 = 50px span / 48px budget)
+    0x02112268: ("arm9_save_slot", 48),   # 終了 (col 2, D13 +0x45..+0x77 = 50px span / 48px budget)
     0x02112270: ("arm9_save_slot", 60),   # 午前 (col 3)
     0x02112278: ("arm9_save_slot", 60),   # 午後 (col 3)
     0x02112280: ("arm9_save_slot", 60),   # 放課後 (col 3)
@@ -165,13 +170,13 @@ ARM9_BOX_BY_VA = {
     0x0211AAF4: ("arm9_summon_bubble", 196),
     0x0211AB08: ("arm9_summon_bubble", 196),
     0x0211AB28: ("arm9_summon_bubble", 196),
-    # Summon Room confirmation bubble
-    0x0211AB48: ("arm9_summon_confirm", 110),  # %s を
-    0x0211AB50: ("arm9_summon_confirm", 128),  # 呼び出しますですか？
-    0x0211AB68: ("arm9_summon_confirm", 128),  # 呼び出しますですか？
-    0x0211AB80: ("arm9_summon_confirm", 110),  # %s で
-    0x0211AB88: ("arm9_summon_confirm", 128),  # ございますですか？
-    0x0211AB9C: ("arm9_summon_confirm", 128),  # ございますですか？
+    # Summon Room confirmation bubbles (Free Witch Check at x=135/116 vs Free Battle at x=116/116)
+    0x0211AB48: ("arm9_summon_confirm", 110),     # %s を (0x020983C8 x=135, ExamenMember)
+    0x0211AB50: ("arm9_summon_confirm", 128),     # 呼び出しますですか？ (0x020983D8 x=116)
+    0x0211AB68: ("arm9_summon_confirm", 128),     # 呼び出しますですか？ (0x02098440 x=117)
+    0x0211AB80: ("arm9_summon_confirm_fb", 128),  # %s で (0x020984C8 x=116, FreeBattleMember)
+    0x0211AB88: ("arm9_summon_confirm_fb", 128),  # ございますですか？ (0x020984D8 x=116)
+    0x0211AB9C: ("arm9_summon_confirm_fb", 128),  # ございますですか？ (0x02098540 x=117)
 }
 
 

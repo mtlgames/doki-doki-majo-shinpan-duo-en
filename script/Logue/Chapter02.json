@@ -1158,7 +1158,7 @@
   "len": 66,
   "kind": "msg",
   "jp": "西村くん、なにをしているのかしら？{nl}生徒会長として{dash_l}{dash_mid}{dash_r}んんっ！！",
-  "en": "Nishimura-kun, what are you doing?{nl}As student council president{dash_l}{dash_mid}{dash_r}mmph!!",
+  "en": "Nishimura-kun, what are you doing?{nl}As student council president{dash_l}{dash_r}mmph!!",
   "max": 210,
   "box": "script_msg",
   "speaker": "羽織くれは",

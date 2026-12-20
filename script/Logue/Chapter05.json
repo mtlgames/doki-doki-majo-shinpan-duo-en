@@ -1606,7 +1606,7 @@
   "len": 24,
   "kind": "msg",
   "jp": "そう、あの時の写真{dash_l}{dash_mid}{dash_mid}",
-  "en": "That's right, the photo from back then{dash_l}{dash_mid}{dash_mid}",
+  "en": "That's right, the photo{nl}from back then{dash_l}{dash_mid}{dash_mid}",
   "max": 210,
   "box": "script_msg",
   "speaker": "桜ひめき",

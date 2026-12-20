@@ -72,6 +72,20 @@ sys.path.append(str(Path(__file__).resolve().parent))
 import boxes_data  # noqa: E402  measured box groups: px, lines, max_bytes
 import font  # noqa: E402  VWF advance widths
 _WIDTHS = font.char_widths()
+# Drawn control tokens verified in ARM9 TagCallback (0x02064BC8..0x02064DF0, docs/re/text.md):
+# - {dash_l}/{dash_mid}/{dash_r} each advance X by 12 px (0x02064D50, 0x02064D90, 0x02064DD0)
+# - {var:XXXX} prints signed int as full-width digits (12 px/digit at 0x02064C54); reserve 3 digits (36 px)
+DASH_TOKEN = re.compile(r"\{dash_(?:l|mid|r)\}")
+VAR_TOKEN = re.compile(r"\{var:[0-9A-Fa-f]{4}\}")
+VAR_MAX_DIGITS = 3
+# ARM9 printf callers: entry_id -> (caller_table_relpath_or_None, fallback_values, sprintf_buf_max_bytes)
+# Verified in ARM9: 0x020397C8/0x02039890 (0x24B save-slot buffers), 0x02098364 (ExamenMember, 0x80B), 0x0209846C (FreeBattleMember, 0x80B).
+PRINTF_CALLERS = {
+    "arm9.bin:0x02112254": (None, ["０"], 35),
+    "arm9.bin:0x0211225C": (None, ["０"], 35),
+    "arm9.bin:0x0211AB48": ("tables/ExamenMember.json", ["W" * 8], 127),
+    "arm9.bin:0x0211AB80": ("tables/FreeBattleMember.json", ["W" * 8], 127),
+}
 # encoded size of each control token (tbl/jp.tbl, tools/insert.py SCRIPT_CONTROLS)
 _TOKEN_BYTES = {"{nl}": 2, "{c1}": 2, "{c2}": 2, "{c3}": 2, "{dash_l}": 2, "{dash_mid}": 2, "{dash_r}": 2}
 _TEXT_KINDS = {"item", "caption", "dic", "disp", "member", "title", "arm9"}  # tables: {nl} is 1 byte (0x0A)
@@ -171,16 +185,50 @@ def limit_label(entry):
     return f"{entry['max']}" if entry.get("max") else ""
 
 
+def raw_lines(en):
+    """Lines split at NEWLINE with drawn control codes ({dash_*}, {var:*}) preserved for measurement."""
+    return en.replace(NEWLINE, "\n").split("\n")
+
+
 def lines(en):
-    """The English as the box shows it, one string per line."""
+    """The English as plain text without control codes, one string per line."""
     return TOKEN.sub("", en.replace(NEWLINE, "\n")).split("\n")
 
 
+def printf_values(entry):
+    """Actual runtime %s values for an ARM9 printf caller (plus sprintf buffer cap), or fallback."""
+    eid = entry.get("id", "")
+    spec = PRINTF_CALLERS.get(eid)
+    if spec is None:
+        if entry.get("box") == "arm9_save_slot":
+            return ["０"], 35
+        return ["W" * 8], None
+    rel, fallback, buf_cap = spec
+    if rel:
+        p = SCRIPT / rel
+        if p.is_file():
+            vals = [e.get("en") or e.get("jp") or "" for e in json.loads(p.read_text(encoding="utf-8"))
+                    if e.get("status") != "data"]
+            if vals:
+                return vals, buf_cap
+    return fallback, buf_cap
+
+
+def _expand_drawn_tokens(line):
+    """Replace drawing control tokens with exact-width glyphs (12 px per dash segment, 12 px per var digit),
+    then strip non-drawing control codes ({c1..c3}, {speed:XX})."""
+    s = DASH_TOKEN.sub("―", line)
+    s = VAR_TOKEN.sub("０" * VAR_MAX_DIGITS, s)
+    return TOKEN.sub("", s)
+
+
 def width(line, entry):
-    """One line's width in pixels (native VWF; a % conversion counts as 8 wide characters: names and numbers)."""
-    # save-slot labels format one full-width digit per %s (arm9 digit tables, 12 px); elsewhere %s is a name
-    line = PRINTF.sub("０" if entry.get("box") == "arm9_save_slot" else "W" * 8, line)
-    return font.text_width(line, _WIDTHS)
+    """One line's widest drawn width in pixels (native VWF + drawn dashes + widest numeric vars + widest %s)."""
+    s = _expand_drawn_tokens(line)
+    if PRINTF.search(s):
+        vals, _ = printf_values(entry)
+        return max(font.text_width(PRINTF.sub(lambda _, v=v: v, s), _WIDTHS) for v in vals)
+    return font.text_width(s, _WIDTHS)
 
 
 def encoded_bytes(entry, en):
@@ -203,17 +251,44 @@ def encoded_bytes(entry, en):
 
 
 def width_problems(entry, en):
-    """Over the box's measured pixel width, line count, or the engine's byte buffer."""
+    """Over the box's measured pixel width, line count, or the engine's byte buffer (including formatted %s)."""
     out = []
-    if entry.get("max") and (w := max(width(line, entry) for line in lines(en))) > entry["max"]:
-        out.append(f"over the {entry['max']} px limit ({w} px)")
+    rlines = raw_lines(en)
+    if entry.get("max"):
+        worst_w, worst_val = 0, None
+        has_pf = bool(PRINTF.search(en))
+        vals, _ = printf_values(entry) if has_pf else ([None], None)
+        for line in rlines:
+            s = _expand_drawn_tokens(line)
+            if has_pf and PRINTF.search(s):
+                for v in vals:
+                    w = font.text_width(PRINTF.sub(lambda _, v=v: v, s), _WIDTHS)
+                    if w > worst_w:
+                        worst_w, worst_val = w, v
+            else:
+                w = font.text_width(s, _WIDTHS)
+                if w > worst_w:
+                    worst_w, worst_val = w, None
+        if worst_w > entry["max"]:
+            detail = f" with {worst_val!r}" if worst_val is not None else ""
+            out.append(f"over the {entry['max']} px limit ({worst_w} px{detail})")
     box = boxes_data.BOXES.get(entry.get("box"))
     if box:
-        if len(lines(en)) > box["lines"]:
-            out.append(f"{len(lines(en))} lines, box holds {box['lines']}")
+        if len(rlines) > box["lines"]:
+            out.append(f"{len(rlines)} lines, box holds {box['lines']}")
         cap = 125 if entry.get("box") == "script_choice" else box["max_bytes"]
         if (b := encoded_bytes(entry, en)) > cap:
             out.append(f"{b} bytes, engine buffer holds {cap}")
+    if PRINTF.search(en):
+        vals, buf_cap = printf_values(entry)
+        if buf_cap is not None:
+            worst_b, worst_v = 0, None
+            for v in vals:
+                b = encoded_bytes(entry, PRINTF.sub(lambda _, v=v: v, en))
+                if b > worst_b:
+                    worst_b, worst_v = b, v
+            if worst_b > buf_cap:
+                out.append(f"formatted {worst_b} bytes with {worst_v!r}, sprintf buffer holds {buf_cap}")
     return out
 
 
@@ -862,7 +937,7 @@ def fit(text, box=None, key=None):
     entry = index().get(key) if key else next((e for e in index().values() if e.get("box") == box), None) if box else {}
     if entry is None:
         sys.exit(f"no entry {key!r}" if key else f"no entry has box {box!r}")
-    for line in lines(text):
+    for line in raw_lines(text):
         print(f"{width(line, entry):5}  {line}")
     bad = problems(entry, text, glossary()) if key else width_problems(entry, text) + stub(text)
     print(f"limit {entry.get('max') or 'none'}: " + ("; ".join(bad) or "OK"))
@@ -1061,6 +1136,29 @@ def _selftest():
         (ROOT / "rfix.tsv").write_text("r1\tMin, here\n", encoding="utf-8")
         assert main(["fix", "rfix.tsv", "--only"]) == 0 and index()["r2"]["en"] == "Min's here"
         assert main(["repeats"]) == 1
+        # Drawn control tokens ({dash_*} = 12 px each, {var:XXXX} = 36 px) and prose after a dash
+        dash_entry = {"id": "dash_reg", "jp": "テスト{dash_l}{dash_mid}{dash_r}後", "max": 210, "box": "script_msg"}
+        over_dash = "sorts of people{dash_l}{dash_mid}{dash_r}taking turns, one after"
+        assert width(over_dash, dash_entry) == 228
+        assert any("over the 210 px limit (228 px)" in p for p in width_problems(dash_entry, over_dash))
+        ok_dash = "sorts of people--taking turns, one after"
+        assert width(ok_dash, dash_entry) <= 210 and not width_problems(dash_entry, ok_dash)
+        var_entry = {"id": "var_reg", "jp": "{var:0118}点", "max": 100, "box": "script_msg"}
+        assert width("Score: {var:0118} pts", var_entry) == font.text_width("Score: ０００ pts", _WIDTHS)
+        assert any("over the 100 px limit" in p for p in width_problems(var_entry, "Your Life Score: {var:0118}"))
+        # Printf caller table expansion (pixel width + sprintf byte buffer)
+        (SCRIPT / "tables").mkdir(exist_ok=True)
+        (SCRIPT / "tables/ExamenMember.json").write_text(json.dumps([
+            {"id": "m1", "jp": "西村アクジ", "en": "Akuji Nishimura", "status": "done"},
+        ]), encoding="utf-8")
+        pf_entry = {"id": "arm9.bin:0x0211AB48", "jp": "%s を", "max": 110, "box": "arm9_summon_confirm", "kind": "arm9"}
+        assert width("Summon %s", pf_entry) == 122
+        assert any("122 px with 'Akuji Nishimura'" in p for p in width_problems(pf_entry, "Summon %s"))
+        assert width("%s,", pf_entry) == 81 and not width_problems(pf_entry, "%s,")
+        (SCRIPT / "tables/ExamenMember.json").write_text(json.dumps([
+            {"id": "m1", "jp": "西村アクジ", "en": "A" * 125, "status": "done"},
+        ]), encoding="utf-8")
+        assert any("sprintf buffer holds 127" in p for p in width_problems(pf_entry, "%s, ok"))
     print("selftest ok")
 
 

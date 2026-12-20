@@ -2166,7 +2166,7 @@
   "len": 76,
   "kind": "msg",
   "jp": "もっと大切なことが{dash_l}{dash_mid}{nl}まほの心の中には、{nl}もっと大切な人がいるんだって…。",
-  "en": "That there's something more important{dash_l}{dash_mid}{nl}that in Maho's heart, there's{nl}someone more important...",
+  "en": "That there's something more important--{nl}that in Maho's heart, there's{nl}someone more important...",
   "max": 210,
   "box": "script_msg",
   "speaker": "赤井まほ",

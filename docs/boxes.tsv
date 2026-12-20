@@ -10,15 +10,16 @@ script_choice	px	164	work/qa/shots/box_script_choice.png	Choice bar interior x=4
 menu_caption	px	999	work/qa/shots/box_menu_caption.png	Scrolling horizontal marquee ticker (adv_menu MenuCaption_00 & option MenuCaption_01); native pixel width via 0x020DEE64
 item_caption	px	208	work/qa/shots/box_item_caption.png	adv_item bottom box x=6..214 (clears BACK button at x=221); line 1 {c2}title{c1}, lines 2-3 body
 extra_title	px	154	work/qa/shots/box_extra_title.png	extra_mode episode list bar x=60..218; 1 line
-free_battle_member	px	94	work/qa/shots/box_free_battle_member.png	Summon Room Free Battle list x=118..216; 1 line (also interpolated into arm9_summon_confirm %s)
+free_battle_member	px	94	work/qa/shots/box_free_battle_member.png	Summon Room Free Battle list x=118..216; 1 line (also interpolated into arm9_summon_confirm_fb %s)
 examen_member	px	78	work/qa/shots/box_examen_member.png	Summon Room Free Witch Check list x=135..216 (right of hat icon); 1 line (also in arm9_summon_confirm %s)
 dic_data	px	140	work/qa/shots/box_dic_data.png	witch_check top-screen book header, natively H_CENTER at x=128 between pink ribbons (x=56..200); 1 line
 word_data	px	192	work/qa/shots/box_word_data.png	witch_check top-screen word list x=32..228; 1 line, 127B slot; ASR katakana readings kept Japanese
 arm9_yesno	px	56	work/qa/shots/box_arm9_yesno.png	Yes/No dialog buttons (natively H_CENTER at button center, ~62px interior); 1 line
-arm9_save_slot	px	130	work/qa/shots/box_arm9_save_slot.png	Save slot row 1 (col1 Ch/Final <=44px, col2 Day/Done <=56px, col3 AM/PM/After <=60px, Clear/Corrupt <=130px; per-entry max in arm9.json)
+arm9_save_slot	px	130	work/qa/shots/box_arm9_save_slot.png	Save slot row 1 (D13 0x020396A4/C8: col1 +0x09..+0x45 = 60px span / 57px budget, col2 +0x45..+0x77 = 50px span / 48px budget, col3 AM/PM/After <=60px, Clear/Corrupt <=130px; per-entry max in arm9.json)
 arm9_dialog	px	204	work/qa/shots/box_arm9_dialog.png	Save/Load/Init/Error/Interrupt/Gallery popups (confirm band x=44..248 = 204px; full-width error 240px); up to 3 lines
 arm9_unlock	px	192	work/qa/shots/box_arm9_unlock.png	CProcSystemSave unlock banner (202..250px wide, VWF H_CENTER via 0x0203BFB4/D0 patch); 1 line, 63B buffer
 arm9_choice_hdr	px	180	work/qa/shots/box_arm9_choice_hdr.png	Choice speaker header in adv_backlog (x=14..248); 1 line, 31B CLogMsg name buffer
 arm9_bubble	px	146	work/qa/shots/box_arm9_bubble.png	Kuro speech bubble in extra_mode (x=93..244 = 151px) & trial_select (x=16..210 = 194px); 1 line
 arm9_summon_bubble	px	196	work/qa/shots/box_arm9_summon_bubble.png	Summon Room bottom speech bubble (x=16..216 = 200px); 1 line
-arm9_summon_confirm	px	110	work/qa/shots/box_arm9_summon_confirm.png	Summon Room confirm bubble (line 1 '%s ...' x=135..246 = 111px incl. member name; line 2 x=116..246 = 130px); 1 line
+arm9_summon_confirm	px	110	work/qa/shots/box_arm9_summon_confirm.png	Summon Room Free Witch Check confirm bubble (0x020983C8: line 1 '%s' right of hat icon x=135..246 = 111px interior / 110px budget, ExamenMember; line 2 x=116..246 = 128px; 0x80B sprintf buf)
+arm9_summon_confirm_fb	px	128	work/qa/shots/box_arm9_summon_confirm_fb.png	Summon Room Free Battle confirm bubble (0x020984C8: lines 1-2 x=116..246 = 130px interior / 128px budget, FreeBattleMember; 0x80B sprintf buf)

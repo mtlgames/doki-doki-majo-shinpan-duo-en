@@ -145,7 +145,7 @@ def make_marker_text(entry):
     return (f"{tag} {FILLER}")[:24].rstrip()
 
 
-def _rebuild_single_script(data, pos, limit, file_path, repl_by_off, sub_index=None):
+def _rebuild_single_script(data, pos, limit, file_path, repl_by_off, sub_index=None, applied=None):
     """Rebuild one single script (u16 op_count + opcodes), replacing strings in repl_by_off."""
     what = file_path if sub_index is None else f"{file_path}#{sub_index}"
     out = bytearray()
@@ -168,7 +168,13 @@ def _rebuild_single_script(data, pos, limit, file_path, repl_by_off, sub_index=N
                 noff = pos
                 orig_raw = scriptio._need(data, pos, nlen, limit, what)
                 pos += nlen
-                new_raw = repl_by_off.get((noff, "name"), orig_raw)
+                key = (noff, "name")
+                if key in repl_by_off:
+                    new_raw = repl_by_off[key]
+                    if applied is not None:
+                        applied.add(key)
+                else:
+                    new_raw = orig_raw
                 if len(new_raw) > MAX_NAME_BYTES:
                     raise ValueError(f"{what}@{noff:#x}: speaker name {len(new_raw)}B > {MAX_NAME_BYTES}B")
                 out.append(len(new_raw))
@@ -178,7 +184,13 @@ def _rebuild_single_script(data, pos, limit, file_path, repl_by_off, sub_index=N
             moff = pos
             orig_raw = scriptio._need(data, pos, mlen, limit, what)
             pos += mlen
-            new_raw = repl_by_off.get((moff, "msg"), orig_raw)
+            key = (moff, "msg")
+            if key in repl_by_off:
+                new_raw = repl_by_off[key]
+                if applied is not None:
+                    applied.add(key)
+            else:
+                new_raw = orig_raw
             if len(new_raw) > MAX_MSG_BYTES:
                 raise ValueError(f"{what}@{moff:#x}: message {len(new_raw)}B > {MAX_MSG_BYTES}B")
             out.append(len(new_raw))
@@ -198,7 +210,13 @@ def _rebuild_single_script(data, pos, limit, file_path, repl_by_off, sub_index=N
                 soff = pos
                 orig_raw = scriptio._need(data, pos, slen, limit, what)
                 pos += slen
-                new_raw = repl_by_off.get((soff, f"opt{i}"), orig_raw)
+                key = (soff, f"opt{i}")
+                if key in repl_by_off:
+                    new_raw = repl_by_off[key]
+                    if applied is not None:
+                        applied.add(key)
+                else:
+                    new_raw = orig_raw
                 if len(new_raw) > 125:
                     raise ValueError(f"{what}@{soff:#x}: choice opt{i} {len(new_raw)}B > 125B")
                 total_concat += len(new_raw) + 2 + (2 if i < c - 1 else 0)
@@ -247,10 +265,11 @@ def _rebuild_single_script(data, pos, limit, file_path, repl_by_off, sub_index=N
     return bytes(out), pos
 
 
-def rebuild_script_file(path, orig_data, repl_by_off):
+def rebuild_script_file(path, orig_data, repl_by_off, applied_out=None):
     """Rebuild a plain script or PackScript container with replacements in repl_by_off."""
     if not repl_by_off:
         return orig_data
+    applied = set()
     if path.startswith("_Data/Script/Examen/") or path.startswith("_Data/Script/Trial/"):
         n = struct.unpack_from("<H", orig_data, 0)[0]
         pos = 2
@@ -258,7 +277,9 @@ def rebuild_script_file(path, orig_data, repl_by_off):
         for k in range(n):
             byte_size, script_id = struct.unpack_from("<HH", orig_data, pos)
             pos += 4
-            sub_bytes, end = _rebuild_single_script(orig_data, pos, pos + byte_size, path, repl_by_off, sub_index=k)
+            sub_bytes, end = _rebuild_single_script(
+                orig_data, pos, pos + byte_size, path, repl_by_off, sub_index=k, applied=applied,
+            )
             if len(sub_bytes) > 0xFFFF:
                 raise ValueError(f"{path}#{k}: rebuilt sub-script {len(sub_bytes)}B > 65535B")
             out.extend(struct.pack("<HH", len(sub_bytes), script_id))
@@ -267,18 +288,32 @@ def rebuild_script_file(path, orig_data, repl_by_off):
         # Keep trailing zero padding if rebuilt file fits in original padded size
         if len(out) < len(orig_data) and orig_data[pos:] == b"\x00" * (len(orig_data) - pos):
             out.extend(b"\x00" * (len(orig_data) - len(out)))
-        return bytes(out)
-
-    rebuilt, end = _rebuild_single_script(orig_data, 0, len(orig_data), path, repl_by_off)
-    if len(rebuilt) < len(orig_data) and orig_data[end:] == b"\x00" * (len(orig_data) - end):
-        rebuilt += b"\x00" * (len(orig_data) - len(rebuilt))
+        rebuilt = bytes(out)
+    else:
+        rebuilt, end = _rebuild_single_script(orig_data, 0, len(orig_data), path, repl_by_off, applied=applied)
+        if len(rebuilt) < len(orig_data) and orig_data[end:] == b"\x00" * (len(orig_data) - end):
+            rebuilt += b"\x00" * (len(orig_data) - len(rebuilt))
+    if applied != set(repl_by_off):
+        missed = sorted(set(repl_by_off) - applied)
+        raise ValueError(f"{path}: {len(missed)} requested replacement(s) never matched: {missed[:5]}")
+    if applied_out is not None:
+        applied_out.update(applied)
     return rebuilt
 
 
-def rebuild_table_file(path, orig_data, repl_by_off):
+def rebuild_table_file(path, orig_data, repl_by_off, applied_out=None):
     """Rebuild one non-script text table with replacements in repl_by_off."""
     if not repl_by_off:
         return orig_data
+    applied = set()
+
+    def take(off, kind, orig_raw):
+        key = (off, kind)
+        if key in repl_by_off:
+            applied.add(key)
+            return repl_by_off[key]
+        return orig_raw
+
     out = bytearray()
     p = 0
     if path == "_Data/Talk/CharaName.dat":
@@ -288,7 +323,7 @@ def rebuild_table_file(path, orig_data, repl_by_off):
             off = p
             orig_raw = orig_data[p:p + ln]; p += ln
             meta = orig_data[p:p + 6]; p += 6
-            new_raw = repl_by_off.get((off, "name"), orig_raw)
+            new_raw = take(off, "name", orig_raw)
             if len(new_raw) > MAX_NAME_BYTES:
                 raise ValueError(f"{path}@{off:#x}: name {len(new_raw)}B > {MAX_NAME_BYTES}B")
             out.append(len(new_raw)); out.extend(new_raw); out.extend(meta)
@@ -298,7 +333,7 @@ def rebuild_table_file(path, orig_data, repl_by_off):
             ln = struct.unpack_from("<H", orig_data, p)[0]; p += 2
             off = p
             orig_raw = orig_data[p:p + ln]; p += ln
-            new_raw = repl_by_off.get((off, "caption"), orig_raw)
+            new_raw = take(off, "caption", orig_raw)
             out.extend(struct.pack("<H", len(new_raw))); out.extend(new_raw)
     elif path.startswith("_Data/ItemData/Data/ItemCaption_"):
         n = struct.unpack_from("<I", orig_data, p)[0]; p += 4
@@ -307,7 +342,7 @@ def rebuild_table_file(path, orig_data, repl_by_off):
             item_id, ln = struct.unpack_from("<II", orig_data, p); p += 8
             off = p
             orig_raw = orig_data[p:p + ln]; p += ln
-            new_raw = repl_by_off.get((off, "item"), orig_raw)
+            new_raw = take(off, "item", orig_raw)
             out.extend(struct.pack("<II", item_id, len(new_raw))); out.extend(new_raw)
     elif path == "_Data/ExtraMode/SetExtraData.dat":
         n = orig_data[p]; p += 1; out.append(n)
@@ -316,7 +351,7 @@ def rebuild_table_file(path, orig_data, repl_by_off):
             off = p
             orig_raw = orig_data[p:p + ln]; p += ln
             meta = orig_data[p:p + 8]; p += 8
-            new_raw = repl_by_off.get((off, "title"), orig_raw)
+            new_raw = take(off, "title", orig_raw)
             if len(new_raw) > 255:
                 raise ValueError(f"{path}@{off:#x}: title > 255B")
             out.append(len(new_raw)); out.extend(new_raw); out.extend(meta)
@@ -328,7 +363,7 @@ def rebuild_table_file(path, orig_data, repl_by_off):
             ln = orig_data[p]; p += 1
             off = p
             orig_raw = orig_data[p:p + ln]; p += ln
-            new_raw = repl_by_off.get((off, kind), orig_raw)
+            new_raw = take(off, kind, orig_raw)
             if len(new_raw) > 255:
                 raise ValueError(f"{path}@{off:#x}: entry > 255B")
             out.append(len(new_raw)); out.extend(new_raw)
@@ -338,7 +373,7 @@ def rebuild_table_file(path, orig_data, repl_by_off):
             dl = orig_data[p]; p += 1
             off = p
             orig_raw = orig_data[p:p + dl]; p += dl
-            new_raw = repl_by_off.get((off, "disp"), orig_raw)
+            new_raw = take(off, "disp", orig_raw)
             if len(new_raw) > 127:
                 raise ValueError(f"{path}@{off:#x}: WordData disp {len(new_raw)}B > 127B")
             out.append(len(new_raw)); out.extend(new_raw)
@@ -352,6 +387,11 @@ def rebuild_table_file(path, orig_data, repl_by_off):
     else:
         raise ValueError(f"unknown table file {path}")
     assert p == len(orig_data), f"{path}: consumed {p} != {len(orig_data)}"
+    if applied != set(repl_by_off):
+        missed = sorted(set(repl_by_off) - applied)
+        raise ValueError(f"{path}: {len(missed)} requested table replacement(s) never matched: {missed[:5]}")
+    if applied_out is not None:
+        applied_out.update(applied)
     return bytes(out)
 
 
@@ -373,7 +413,7 @@ def apply_all(rom, lang="en", marker=False, overrides=None, apply_engine=True):
     # Group replacements by file
     by_file = {}
     arm9_repl = {}
-    replaced_count = 0
+    requested_count = 0
     for e in entries:
         if e["status"] == "data" and e["id"] not in overrides:
             continue
@@ -394,7 +434,7 @@ def apply_all(rom, lang="en", marker=False, overrides=None, apply_engine=True):
             arm9_repl[e["va"]] = raw
         else:
             by_file.setdefault(f, {})[(e["offset"], e["kind"])] = raw
-        replaced_count += 1
+        requested_count += 1
 
     # Patch NFTR font
     nftr_patched = False
@@ -403,18 +443,23 @@ def apply_all(rom, lang="en", marker=False, overrides=None, apply_engine=True):
         rom.files[nftr_id] = font.patch_nftr(bytes(rom.files[nftr_id]))
         nftr_patched = True
 
-    # Patch scripts & tables
+    # Patch scripts & tables, counting actual replacements written during binary rebuild
     scripts_patched = 0
     tables_patched = 0
+    per_script_replaced = {}
+    per_table_replaced = {}
     for f, repl_map in sorted(by_file.items()):
         fid = rom.filenames.idOf(f)
         orig_data = bytes(rom.files[fid])
+        applied = set()
         if f.startswith("_Data/Script/"):
-            new_data = rebuild_script_file(f, orig_data, repl_map)
+            new_data = rebuild_script_file(f, orig_data, repl_map, applied_out=applied)
             scripts_patched += 1
+            per_script_replaced[f] = len(applied)
         else:
-            new_data = rebuild_table_file(f, orig_data, repl_map)
+            new_data = rebuild_table_file(f, orig_data, repl_map, applied_out=applied)
             tables_patched += 1
+            per_table_replaced[f] = len(applied)
         rom.files[fid] = new_data
 
     # Patch ARM9 (hooks + Autoload[2] + relocated strings)
@@ -430,6 +475,11 @@ def apply_all(rom, lang="en", marker=False, overrides=None, apply_engine=True):
         new_arm9, arm9_writes, arm9_info = arm9patch.patch_arm9(arm9_orig, reloc)
         rom.arm9 = new_arm9
 
+    arm9_actual = len(arm9_info.get("reloc_map", {}))
+    actual_replaced = sum(per_script_replaced.values()) + sum(per_table_replaced.values()) + arm9_actual
+    if actual_replaced != requested_count:
+        raise ValueError(f"actual applied replacements {actual_replaced} != requested {requested_count}")
+
     # Graphics text redrawn in English (gfx/out/**/*.json manifests + PNGs, tools/gfx.py)
     import gfx
     gfx_files = 0 if marker else gfx.apply_all(rom)
@@ -439,10 +489,12 @@ def apply_all(rom, lang="en", marker=False, overrides=None, apply_engine=True):
 
     return {
         "gfx_files_patched": gfx_files,
-        "replaced_entries": replaced_count,
+        "replaced_entries": actual_replaced,
         "scripts_patched": scripts_patched,
         "tables_patched": tables_patched,
-        "arm9_strings_relocated": len(arm9_repl),
+        "per_script_replaced": per_script_replaced,
+        "per_table_replaced": per_table_replaced,
+        "arm9_strings_relocated": arm9_actual,
         "nftr_patched": nftr_patched,
         "arm9_writes": arm9_writes,
         "arm9_info": arm9_info,

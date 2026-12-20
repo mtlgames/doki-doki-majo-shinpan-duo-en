@@ -1762,7 +1762,7 @@
   "len": 70,
   "kind": "msg",
   "jp": "図書室通信：新刊入荷のお知らせ。{nl}先日いただいたアンケートの中から{dash_l}{dash_mid}",
-  "en": "Library News: New Arrivals.{nl}From the survey we recently received{dash_l}{dash_mid}",
+  "en": "Library News: New Arrivals.{nl}From the survey we recently{nl}received{dash_l}{dash_mid}",
   "max": 210,
   "box": "script_msg",
   "speaker": "",

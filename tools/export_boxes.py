@@ -13,28 +13,27 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
+import batches  # noqa: E402
 import font  # noqa: E402
 import ndspy.rom  # noqa: E402
 import scriptio  # noqa: E402
 
-CTRL_STRIP = re.compile(r"\{(?:c[1-3]|speed:[0-9A-Fa-f]+)\}")
-DASH_RE = re.compile(r"\{dash_[a-z]+\}")
-VAR_RE = re.compile(r"\{var:[0-9A-Fa-f]+\}")
+_WIDTHS = font.char_widths()
 
 
-def as_drawn(text, box):
-    """Strip non-printing control codes and expand variables to their widest drawn form."""
+def as_drawn(text, entry):
+    """Strip non-printing control codes and expand dashes/vars/printf to their widest drawn form."""
     if not text:
         return ""
-    s = CTRL_STRIP.sub("", text)
-    s = DASH_RE.sub("―", s)
-    s = VAR_RE.sub("９９", s)
-    if box == "arm9_save_slot":
-        s = s.replace("%s", "９")
-    elif box == "arm9_summon_confirm":
-        s = s.replace("%s", "WWWWWWWWWW")  # ~80px placeholder for longest member name
-    s = s.replace("{nl}", "\\n").replace("\n", "\\n").replace("\t", " ")
-    return s
+    out_lines = []
+    for ln in batches.raw_lines(text):
+        s = batches._expand_drawn_tokens(ln)
+        if batches.PRINTF.search(s):
+            vals, _ = batches.printf_values(entry)
+            widest = max(vals, key=lambda v: font.text_width(batches.PRINTF.sub(lambda _, v=v: v, s), _WIDTHS))
+            s = batches.PRINTF.sub(lambda _, v=widest: v, s)
+        out_lines.append(s.replace("\t", " "))
+    return "\\n".join(out_lines)
 
 
 def export(text_out=ROOT / "work/qa/text.tsv", widths_out=ROOT / "work/qa/widths.tsv", lang="en"):
@@ -49,8 +48,8 @@ def export(text_out=ROOT / "work/qa/text.tsv", widths_out=ROOT / "work/qa/widths
             if e["status"] == "data":
                 continue
             box = e["box"]
-            jp = as_drawn(e["jp"], box)
-            en = as_drawn(e.get(lang, ""), box)
+            jp = as_drawn(e["jp"], e)
+            en = as_drawn(e.get(lang, ""), e)
             rows.append(f"{e['id']}\t{box}\t{jp}\t{en}")
     text_out.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
 

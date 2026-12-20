@@ -39886,7 +39886,7 @@
   "len": 98,
   "kind": "msg",
   "jp": "放送もう終わり？　お兄さんの出番は？{nl}お兄さんを今か今かと待っている{nl}全国１億１人のファンたち{dash_l}{dash_mid}",
-  "en": "Show's over already? What about{nl}big bro's turn? Big bro's 100,000,001 fans{nl}nationwide waiting with bated breath{dash_l}{dash_mid}",
+  "en": "Show's over already? What about{nl}big bro's turn? Big bro's 100,000,001 fans{nl}nationwide waiting with bated breath--",
   "max": 210,
   "box": "script_msg",
   "speaker": "○Ｂ",

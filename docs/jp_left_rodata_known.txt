@@ -1,0 +1,47 @@
+# Verified false-positive runs in built arm9.bin .rodata (0x108000..0x122780) + ITCM/DTCM (0x122780..0x123D00)
+# + Autoload[2] hook code (0x123D00..0x123E04) for `jp_left.py --sjis --kanji-runs --min 2`.
+# Every offset was individually inspected; 0 hits exist in relocated Autoload[2] string data.
+0x108098  # .rodata 16-bit trig/filter table bytes 9bf68dfb (symmetric with 0x10809E)
+0x10809E  # .rodata 16-bit trig/filter table bytes 8dfb9bf6 (symmetric with 0x108098)
+0x10B7EA  # .rodata 16-bit trig/sine lookup table bytes 9dfa8af1
+0x10B97A  # .rodata 16-bit trig/sine lookup table bytes e1f9e1f9
+0x10B98A  # .rodata 16-bit trig/sine lookup table bytes e1f9e1f9
+0x10B99A  # .rodata 16-bit trig/sine lookup table bytes e1f9e1f9
+0x10B9AA  # .rodata 16-bit trig/sine lookup table bytes e1f9e1f9
+0x10BA82  # .rodata 16-bit trig/sine lookup table bytes e1fce1fc
+0x10BAA2  # .rodata 16-bit trig/sine lookup table bytes e1fce1fc
+0x10BC92  # .rodata 16-bit trig/sine lookup table bytes e1fce1fc
+0x10BD82  # .rodata 16-bit trig/sine lookup table bytes e1f9e1f9
+0x10BD92  # .rodata 16-bit trig/sine lookup table bytes e1f9e1f9
+0x10BDA2  # .rodata 16-bit trig/sine lookup table bytes e1f9e1f9
+0x10BF3A  # .rodata 16-bit trig/sine lookup table bytes 8af19dfa
+0x10C132  # .rodata 16-bit trig/sine lookup table bytes e4f18af1
+0x119FFE  # .rodata binary constant table bytes 94529c73 (preceded by 00000000, followed by ff7f1042)
+0x12293F  # original ITCM/DTCM autoload ARM code bytes e140e091
+0x122B58  # original ITCM/DTCM autoload ARM code bytes 98709fe5 (ldr r7, [pc, #0x98])
+0x122B75  # original ITCM/DTCM autoload ARM code bytes 94a0e1b7
+0x122CE5  # original ITCM/DTCM autoload ARM code bytes e38ee2b0
+0x122D7F  # original ITCM/DTCM autoload ARM code bytes e1f88fbd
+0x122D91  # original ITCM/DTCM autoload ARM code bytes 90a0e35d
+0x122E03  # original ITCM/DTCM autoload ARM code bytes e1f2e1d7e195
+0x122E25  # original ITCM/DTCM autoload ARM code bytes 9089e295
+0x122F1D  # original ITCM/DTCM autoload ARM code bytes 8fbde868
+0x122F95  # original ITCM/DTCM autoload ARM code bytes e09fe583
+0x122FA1  # original ITCM/DTCM autoload ARM code bytes e0a0e1a4
+0x12327A  # original ITCM/DTCM autoload ARM code bytes 9ce588a088e0
+0x1234AF  # original ITCM/DTCM autoload ARM code bytes e2d893d0
+0x1234CA  # original ITCM/DTCM autoload ARM code bytes 9de5e87293e5
+0x1234FF  # original ITCM/DTCM autoload ARM code bytes e350908d
+0x123557  # original ITCM/DTCM autoload ARM code bytes e2b09296
+0x12359A  # original ITCM/DTCM autoload ARM code bytes 8be29a69
+0x1236DC  # original ITCM/DTCM autoload ARM code bytes 836088e0
+0x1236E7  # original ITCM/DTCM autoload ARM code bytes e2b894c6
+0x123727  # original ITCM/DTCM autoload ARM code bytes e1f290d2
+0x123732  # original ITCM/DTCM autoload ARM code bytes 8ae29978
+0x123873  # original ITCM/DTCM autoload ARM code bytes e2b08cc7
+0x1238BE  # original ITCM/DTCM autoload ARM code bytes 88e297c6
+0x1239E8  # original ITCM/DTCM autoload ARM code bytes 836082e0
+0x123B19  # original ITCM/DTCM autoload ARM code bytes 90a0e189
+0x123BF1  # original ITCM/DTCM autoload ARM code bytes 90a0e189
+0x123D89  # Autoload[2] hook_typewriter_step / hook_nametag_center ARM branch bytes 90f8ea48
+0x123DEB  # Autoload[2] hook_nametag_center ARM branch bytes e26f90f8

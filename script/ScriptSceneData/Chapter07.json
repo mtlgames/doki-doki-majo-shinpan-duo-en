@@ -6411,7 +6411,7 @@
   "len": 56,
   "kind": "msg",
   "jp": "そういえばアイツも仮面{dash_l}{dash_mid}{nl}じゃない、お面つけてたなぁ。",
-  "en": "That reminds me, that guy wore a mask{dash_l}{dash_mid}{nl}no wait, a face mask.",
+  "en": "That reminds me, that guy wore{nl}a mask{dash_l}{dash_mid} no wait, a face mask.",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",
