@@ -869,8 +869,16 @@ def stale(rows, since):
     seen = dict(r[:2] for r in read_tsv(ROOT / f"{since}.hashes"))
     now = {k: v for p in existing() for k, v in read_out(p.stem)}
     now.update((k, e["en"]) for k, e in index().items() if e.get("en"))
-    old = [r for r in rows if r[0] in seen and digest(now.get(r[0], "")) != seen[r[0]]]
+    old = [r for r in rows if r[0] in seen and now.get(r[0], "") != r[1] and digest(now.get(r[0], "")) != seen[r[0]]]
     return old, [r for r in rows if r not in old]
+
+
+def reviewed(name):
+    """The pairs file a fix file's name points to (fix_b012.tsv -> work/review/b012.txt), or None: story, polish and
+    term fixes come from no pairs file and are never held back."""
+    stems = [p.name[:-len(".txt.hashes")] for p in (ROOT / "work/review").glob("*.txt.hashes")]
+    hits = [s for s in stems if re.search(rf"(?<![A-Za-z0-9]){re.escape(s)}(?![A-Za-z0-9-])", Path(name).stem)]
+    return f"work/review/{max(hits, key=len)}.txt" if hits else None
 
 
 def pairs(names, out, lang2=None):
@@ -1025,10 +1033,12 @@ def main(argv):
         if len(names) != 1:
             sys.exit(__doc__)
         rows = [(r[0], "\t".join(r[1:])) for r in read_tsv(ROOT / names[0])]
-        if since:
+        since = since or reviewed(names[0])
+        if since and since != "none":
             old, rows = stale(rows, since)
             if old:
-                print(f"{len(old)} rows skipped, English changed since {since} was reviewed (review them again):")
+                print(f"{len(old)} rows skipped, English changed since {since} was reviewed (review them again; "
+                      "--since none writes them anyway):")
                 print("\n".join(f"  {i}" for i, _ in old))
         entries, terms_ = index(), glossary()
         if not only:  # D12: a fixed line's copies change with it (choices and repeat_keep.txt copies excepted)

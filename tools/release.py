@@ -153,38 +153,7 @@ def audit(scripts, orig, built, patch):
     """patchaudit.py: no original data in the patch, verbatim or moved and re-encrypted; no plain PSP EBOOT."""
     cmd = PY + [f"{scripts}/patchaudit.py", str(ROOT / orig), str(patch), "--built", str(ROOT / built),
                 "--max-carry", str(MAX_CARRY_MB)] + (["--xdelta", xdelta()] if patch.suffix == ".xdelta" else [])
-    if not subprocess.run(cmd, cwd=ROOT).returncode:
-        return None
-    err = lowinfo_only(scripts, orig, built, patch)
-    return err and f"the patch carries original data (patchaudit.py above): {err}"
-
-
-LOWINFO_MAX_DISTINCT = 8   # D17: a flagged block with this few distinct byte values is filler, not game content
-LOWINFO_MAX_BLOCKS = 8
-
-
-def lowinfo_only(scripts, orig, built, patch):
-    """patchaudit also fails on 512-byte blocks that happen to equal some original block. Pass only if every such
-    block is near-empty filler (<= 8 distinct byte values, mostly 0xFF/0x00 tile padding of redrawn graphics, D17),
-    there are few of them, and the carried total is under MAX_CARRY_MB. Returns None (accept) or an error."""
-    sys.path.insert(0, scripts)
-    import patchaudit as pa
-    orig, built = ROOT / orig, ROOT / built
-    with tempfile.TemporaryDirectory() as tmp:
-        per, scratch = pa.carried_xdelta(xdelta(), orig, patch, built, tmp)
-        scratch.unlink()
-        same = pa.verbatim(orig, built, per)
-    if sum(per) > MAX_CARRY_MB << 20:
-        return "carries more than MAX_CARRY_MB"
-    data, bad = built.read_bytes(), []
-    for n, x in enumerate(same):
-        if x and len(set(data[n * 512:(n + 1) * 512])) > LOWINFO_MAX_DISTINCT:
-            bad.append(hex(n * 512))
-    flagged = sum(1 for x in same if x)
-    if bad or flagged > LOWINFO_MAX_BLOCKS:
-        return f"original-equal blocks with real content at {bad} ({flagged} flagged)"
-    print(f"audit: {flagged} flagged 512-byte blocks are low-information filler (<= {LOWINFO_MAX_DISTINCT} distinct bytes), accepted (D17)")
-    return None
+    return subprocess.run(cmd, cwd=ROOT).returncode and "the patch carries original data (patchaudit.py above)"
 
 
 def make_zip(patches, zpath, version):
