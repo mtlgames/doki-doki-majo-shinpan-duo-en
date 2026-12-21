@@ -5,7 +5,7 @@ ChapterTitleObject_01_00_c02.png	0,0,232,88	Rich Witch?{nl}Is the Lady a Witch?	
 ChapterTitleObject_01_00_c03.png	0,0,232,88	-	mask:ChapterTitleObject_01_00_c02.png:255,255,255
 ChapterTitleObject_01_01_c00.png	0,0,112,40	Chapter 2	chapter_cards_num
 ChapterTitleObject_01_01_c01.png	0,0,112,40	-	mask:ChapterTitleObject_01_01_c00.png:255,255,255
-ChapterTitleObject_01_01_c02.png	0,0,232,88	The Witch, the Poetry Book,{nl}and the Beast Tamer	chapter_cards_title
+ChapterTitleObject_01_01_c02.png	0,0,232,88	The Witch, the Poetry Book,{nl}and the Beast Tamer	chapter_cards_title_s
 ChapterTitleObject_01_01_c03.png	0,0,232,88	-	mask:ChapterTitleObject_01_01_c02.png:255,255,255
 ChapterTitleObject_01_02_c00.png	0,0,112,40	Chapter 3	chapter_cards_num
 ChapterTitleObject_01_02_c01.png	0,0,112,40	-	mask:ChapterTitleObject_01_02_c00.png:255,255,255
@@ -17,11 +17,11 @@ ChapterTitleObject_01_03_c02.png	0,0,232,88	A Budding Twin{nl}Witch Uproar	chapt
 ChapterTitleObject_01_03_c03.png	0,0,232,88	-	mask:ChapterTitleObject_01_03_c02.png:255,255,255
 ChapterTitleObject_01_04_c00.png	0,0,112,40	Chapter 5	chapter_cards_num
 ChapterTitleObject_01_04_c01.png	0,0,112,40	-	mask:ChapterTitleObject_01_04_c00.png:255,255,255
-ChapterTitleObject_01_04_c02.png	0,0,232,88	The Witch Swordswoman{nl}of the Red Night	chapter_cards_title
+ChapterTitleObject_01_04_c02.png	0,0,232,88	The Witch Swordswoman{nl}of the Red Night	chapter_cards_title_s
 ChapterTitleObject_01_04_c03.png	0,0,232,88	-	mask:ChapterTitleObject_01_04_c02.png:255,255,255
 ChapterTitleObject_01_05_c00.png	0,0,112,40	Chapter 6	chapter_cards_num
 ChapterTitleObject_01_05_c01.png	0,0,112,40	-	mask:ChapterTitleObject_01_05_c00.png:255,255,255
-ChapterTitleObject_01_05_c02.png	0,0,232,88	Neon's Tune Is{nl}Magic-Colored	chapter_cards_title
+ChapterTitleObject_01_05_c02.png	0,0,232,88	Neon's Tune Is{nl}the Color of Magic	chapter_cards_title
 ChapterTitleObject_01_05_c03.png	0,0,232,88	-	mask:ChapterTitleObject_01_05_c02.png:255,255,255
 ChapterTitleObject_01_06_c00.png	0,0,112,40	Chapter 7	chapter_cards_num
 ChapterTitleObject_01_06_c01.png	0,0,112,40	-	mask:ChapterTitleObject_01_06_c00.png:255,255,255

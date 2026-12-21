@@ -363,7 +363,7 @@ def test_nitrofs_leaf_set_and_allowed_files(built_en):
     assert unexpected == [], f"unexpected NitroFS files modified: {unexpected[:20]}"
     assert "_Data/font/font.NFTR" in changed
     assert gfx_dayinfo.DAT in changed
-    assert stats["gfx_files_patched"] == len(expected_edited_manifests) == 176
+    assert stats["gfx_files_patched"] == len(expected_edited_manifests) == 192
     assert gfx_targets.issubset(set(changed))
     for n in scriptio.LEGACY_UNUSED_SET:
         assert n not in changed
@@ -380,11 +380,11 @@ def test_graphics_manifests_and_final_rom_cells(built_en):
 
     exp_by_group = gfx.expected_outputs()
     total_required = sum(len(v) for v in exp_by_group.values())
-    assert total_required == 306
+    assert total_required == 326
 
     seen_required = {g: set() for g in exp_by_group}
     manifests = sorted((ROOT / "gfx/out").rglob("*.json"))
-    assert len(manifests) == 184
+    assert len(manifests) == 200
 
     mismatches = []
     unchanged_vs_jp = []
@@ -422,7 +422,7 @@ def test_graphics_manifests_and_final_rom_cells(built_en):
         assert req_pngs == seen_required.get(group, set()), f"{group}: unowned expected PNGs"
     assert mismatches == [], f"final ROM cells differ from expected PNGs: {mismatches[:10]}"
     assert unchanged_vs_jp == [], f"required cells unchanged vs JP ROM: {unchanged_vs_jp[:10]}"
-    assert stats["gfx_files_patched"] == 176
+    assert stats["gfx_files_patched"] == 192
 
 
 def test_missing_chapter_art_fails_strict_import(tmp_path):

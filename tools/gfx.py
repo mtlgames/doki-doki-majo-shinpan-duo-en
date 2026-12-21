@@ -150,7 +150,7 @@ class Source:
             for layer, o in enumerate(objs):
                 bpp = 8 if o["bpp8"] else self.char.bpp
                 base = o["tile"] << self.shift
-                row = 0 if bpp == 8 else o["pal"] * 16
+                row = (o["pal"] * 256 if self.man.get("ext_pal") else 0) if bpp == 8 else o["pal"] * 16
                 for yy in range(o["h"]):
                     for xx in range(o["w"]):
                         sx = o["w"] - 1 - xx if o["hf"] else xx
@@ -204,7 +204,9 @@ class Source:
         new = img.load()
         W, H, pts = self.layout(idx)
         topmost = {}
+        all_at = {}
         for x, y, layer, row, transp, addr in pts:
+            all_at.setdefault((x, y), []).append((layer, transp, addr))
             if (x, y) not in topmost or layer < topmost[(x, y)][0]:
                 topmost[(x, y)] = (layer, row, transp, addr)
         writes, inexact, uncovered = {}, 0, 0
@@ -219,7 +221,10 @@ class Source:
                 _, row, transp, addr = topmost[(x, y)]
                 n = 256 if self.char.bpp == 8 else 16
                 if b[3] < 128:
-                    v = 0
+                    for _, ltransp, laddr in all_at[(x, y)]:
+                        if ltransp and laddr not in writes:
+                            writes[laddr] = 0
+                    continue
                 else:
                     cands = range(1 if transp else 0, n)
                     v = min(cands, key=lambda i: sum((p - q) ** 2 for p, q in zip(self.pal[(row + i) % len(self.pal)], b[:3])))
@@ -451,8 +456,8 @@ INTENTIONALLY_UNTOUCHED = {
         for i in range(8)
     },
     ("modes", "Interface_05_00_s"): (
-        set(range(0, 71)),
-        "Game Over animation frames and non-text sprites (cells 71..73 hold comic SFX)",
+        set(range(0, 4)) | set(range(8, 71)),
+        "Game Over animation frames and non-text sprites (cells 4..7 hold giggle SFX, 71..73 hold comic SFX)",
     ),
     ("modes", "Interface_09_02_00_s"): ({1}, "Extra Mode decorative frame (no JP text)"),
     ("modes", "Interface_10_01_01_s"): ({1}, "Doki-Doki Checker decorative frame (no JP text)"),
@@ -485,9 +490,11 @@ def expected_outputs(gfx_dir=None):
     groot = Path(gfx_dir) if gfx_dir is not None else ROOT / "gfx"
     sys.path.insert(0, str(ROOT / "tools"))
     import gfx_boss_sub
+    import gfx_boss_sub_skills
     import gfx_boss_vs
     import gfx_dayinfo
     import gfx_event_cgs
+    import gfx_extra_cards
     import gfx_prologue
 
     exp = {}
@@ -499,11 +506,13 @@ def expected_outputs(gfx_dir=None):
     gen = {
         "adv_hud": {f"{gfx_dayinfo.NAME}.png"},
         "boss_sub": {f"Interface_{fid}_s_c{c:02d}.png" for fid in gfx_boss_sub.HINTS for c in (0, 1)},
+        "boss_sub_skills": {f"Interface_04_03_{i:02d}_s_c00.png" for i in gfx_boss_sub_skills.SKILLS},
         "boss_vs": (
             {f"BossVs_01_{i:02d}_01_m.png" for i in range(8)}
             | {f"BossVs_01_{i:02d}_{k:02d}_m.png" for i in range(8, len(gfx_boss_vs.NAMES)) for k in (0, 1, 2)}
         ),
         "event_cgs": {f"TalkBg_01_{n}_m_c00.png" for n in gfx_event_cgs.ALL},
+        "extra_cards": {f"Interface_09_02_{i:02d}_s_c00.png" for i in gfx_extra_cards.CARDS},
         "prologue": {f"TalkChara_97_{n:02d}_c00.png" for n in gfx_prologue.SLIDES},
         "staff_cards": {"StaffImage_15.png", "TalkChara_99_01_c00.png", "TalkChara_99_26_c00.png"},
         "survival_rank": {"Interface_07_00_01_s.png", "Interface_07_01_01_s_c09.png"},

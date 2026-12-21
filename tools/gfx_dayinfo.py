@@ -40,6 +40,9 @@ GAP_DAY, GAP_TIME, GAP_WORD = 7, 8, 7  # px between "Day" and the digits, digits
 JOIN = 3  # px the second half of a split word (ing, noon) overlaps the first (outline over outline)
 
 
+XSCALES = {"ing": 1.08, "noon": 0.88}
+
+
 def render(word):
     """One word on a fixed canvas, same baseline for every word (gfx.text_layer crops to the ink, losing it)."""
     from PIL import Image, ImageDraw, ImageFont
@@ -50,6 +53,14 @@ def render(word):
     d.fontmode = "1"
     d.text((4, 4), word, font=f, fill=tuple(EDGE), stroke_width=sw, stroke_fill=tuple(EDGE))
     d.text((4, 4), word, font=f, fill=tuple(FILL))
+    xs = XSCALES.get(word, 1.0)
+    if xs != 1.0:
+        x0, y0, x1, y1 = img.getbbox()
+        crop = img.crop((x0, 0, x1, img.height))
+        crop = crop.resize((max(1, round(crop.width * xs)), crop.height), Image.NEAREST)
+        out = Image.new("RGBA", (200, 60), (0, 0, 0, 0))
+        out.paste(crop, (4, 0))
+        img = out
     return img
 
 
@@ -106,7 +117,9 @@ def draw():
         t1w = ink["Morn"] + ink["ing"] if layout == 0 else ink[t1]
         total = ink["Day"] + GAP_DAY + digits_w + GAP_TIME + t1w + gap2 + (ink[t2] if layout else 0)
         if layout == 0:
-            total = ink["Day"] + GAP_DAY + digits_w + GAP_TIME + max(ink["Morn"] + ink["ing"], ink["After"] + ink["noon"])
+            morn_w = ink["Morn"] + ink["ing"] - JOIN
+            aft_w = ink["After"] + ink["noon"] - JOIN
+            total = ink["Day"] + GAP_DAY + digits_w + GAP_TIME + (morn_w + aft_w) // 2
         left = (256 - total) // 2
         day_c = left + width["Day"] / 2
         d1 = left + ink["Day"] + GAP_DAY + 10

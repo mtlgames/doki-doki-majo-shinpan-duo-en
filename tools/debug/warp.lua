@@ -440,6 +440,125 @@ local SCENES = {
       { 6, "a" }, { 60, "-" }, { 6, "a" }, { 60, "-" }, { 6, "a" }, { 60, "-" },
     },
   },
+
+  -- Phase 8 graphics-survey & flow coverage scenes (all 28 redrawn graphics rows)
+  adv_data = {
+    proc = PROC.ADV_MAP_MOVE,
+    writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 0 },
+    fn = function() give_sample_items() end,
+    route = { { 200, "-" }, { 8, "t238,176" }, { 60, "-" }, { 8, "t72,62" }, { 90, "-" } },
+  },
+  trial_item = {
+    proc = PROC.TRIAL,
+    writes = { [SLOT_CHAPTER] = 0, [GD_TRIAL_CHARA] = 0 },
+    fn = function() give_sample_items() end,
+    route = { { 220, "-" }, { 8, "t144,176" }, { 90, "-" } },
+  },
+  adv_map_1 = { proc = PROC.ADV_MAP_MOVE, writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 1 } },
+  adv_map_2 = { proc = PROC.ADV_MAP_MOVE, writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 2 } },
+  adv_map_3 = { proc = PROC.ADV_MAP_MOVE, writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 3 } },
+  adv_map_4 = { proc = PROC.ADV_MAP_MOVE, writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 4 } },
+  adv_map_5 = { proc = PROC.ADV_MAP_MOVE, writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 5 } },
+  adv_map_6 = { proc = PROC.ADV_MAP_MOVE, writes = { [SLOT_CHAPTER] = 0, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MAP_CURSOR] = 6 } },
+  adv_move_a1 = { proc = PROC.ADV_MOVE, writes = { [SLOT_CHAPTER] = 1, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MOVE_AREA] = 1, [GD_MOVE_ROOM] = 0 } },
+  adv_move_a2 = { proc = PROC.ADV_MOVE, writes = { [SLOT_CHAPTER] = 2, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MOVE_AREA] = 2, [GD_MOVE_ROOM] = 0 } },
+  adv_move_a3 = { proc = PROC.ADV_MOVE, writes = { [SLOT_CHAPTER] = 3, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MOVE_AREA] = 3, [GD_MOVE_ROOM] = 0 } },
+  adv_move_a4 = { proc = PROC.ADV_MOVE, writes = { [SLOT_CHAPTER] = 4, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MOVE_AREA] = 4, [GD_MOVE_ROOM] = 0 } },
+  adv_move_a5 = { proc = PROC.ADV_MOVE, writes = { [SLOT_CHAPTER] = 5, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MOVE_AREA] = 5, [GD_MOVE_ROOM] = 0 } },
+  adv_move_a6 = { proc = PROC.ADV_MOVE, writes = { [SLOT_CHAPTER] = 6, [SLOT_DAY] = 1, [SLOT_TIME] = 0, [GD_MOVE_AREA] = 6, [GD_MOVE_ROOM] = 0 } },
+  boss_sophy = {
+    proc = PROC.BOSS,
+    writes = { [SLOT_CHAPTER] = 1, [SLOT_BOSS_ID] = 1 },
+    fn = function() poke16(GD_PREV_PROC, PROC.ADV_TALK) end,
+  },
+  boss_kamome = {
+    proc = PROC.BOSS,
+    writes = { [SLOT_CHAPTER] = 2, [SLOT_BOSS_ID] = 2 },
+    fn = function() poke16(GD_PREV_PROC, PROC.ADV_TALK) end,
+  },
+  boss_nami = {
+    proc = PROC.BOSS,
+    writes = { [SLOT_CHAPTER] = 3, [SLOT_BOSS_ID] = 3 },
+    fn = function() poke16(GD_PREV_PROC, PROC.ADV_TALK) end,
+  },
+  boss_rekka = {
+    proc = PROC.BOSS,
+    writes = { [SLOT_CHAPTER] = 4, [SLOT_BOSS_ID] = 4 },
+    fn = function() poke16(GD_PREV_PROC, PROC.ADV_TALK) end,
+  },
+  cg_53 = {
+    proc = PROC.ADV_TALK,
+    writes = {
+      [SLOT_CHAPTER] = 7, [SLOT_DAY] = 1, [SLOT_TIME] = 0,
+      [GD_SCRIPT_TYPE] = 99, [SLOT_LOC] = 0, [GD_SCRIPT_SUB] = 0,
+    },
+    fn = function()
+      poke32(GD_SCRIPT_DIR, 0); poke32(GD_LOAD_FLAG, 1); poke16(GD_SCRIPT_ID, 32)
+    end,
+    route = { { 180, "-" }, { 6, "a" }, { 60, "-" }, { 6, "a" }, { 60, "-" } },
+  },
+  cg_28 = {
+    proc = PROC.ADV_TALK,
+    writes = {
+      [SLOT_CHAPTER] = 8, [SLOT_DAY] = 1, [SLOT_TIME] = 0,
+      [GD_SCRIPT_TYPE] = 13, [SLOT_LOC] = 0, [GD_SCRIPT_SUB] = 0,
+    },
+    fn = function()
+      poke32(GD_SCRIPT_DIR, 0); poke32(GD_LOAD_FLAG, 1); poke16(GD_SCRIPT_ID, 0)
+    end,
+    route = { { 180, "-" }, { 6, "a" }, { 45, "-" }, { 6, "a" }, { 45, "-" }, { 6, "a" }, { 60, "-" } },
+  },
+  cg_57 = {
+    proc = PROC.ADV_TALK,
+    writes = {
+      [SLOT_CHAPTER] = 4, [SLOT_DAY] = 1, [SLOT_TIME] = 0,
+      [GD_SCRIPT_TYPE] = 0, [SLOT_LOC] = 19, [GD_SCRIPT_SUB] = 3,
+    },
+    fn = function()
+      poke32(GD_SCRIPT_DIR, 0); poke32(GD_LOAD_FLAG, 1); poke16(GD_SCRIPT_ID, 0)
+    end,
+    route = { { 180, "-" }, { 6, "a" }, { 45, "-" }, { 6, "a" }, { 45, "-" }, { 6, "a" }, { 60, "-" } },
+  },
+  cg_33_50 = {
+    proc = PROC.ADV_TALK,
+    writes = {
+      [SLOT_CHAPTER] = 2, [SLOT_DAY] = 1, [SLOT_TIME] = 0,
+      [GD_SCRIPT_TYPE] = 14, [SLOT_LOC] = 1, [GD_SCRIPT_SUB] = 0,
+    },
+    fn = function()
+      poke32(GD_SCRIPT_DIR, 0); poke32(GD_LOAD_FLAG, 1); poke16(GD_SCRIPT_ID, 0)
+    end,
+    route = {
+      { 180, "-" },
+      { 6, "a" }, { 35, "-" }, { 6, "a" }, { 35, "-" }, { 6, "a" }, { 35, "-" },
+      { 6, "a" }, { 35, "-" }, { 6, "a" }, { 35, "-" }, { 6, "a" }, { 35, "-" },
+      { 6, "a" }, { 35, "-" }, { 6, "a" }, { 35, "-" }, { 6, "a" }, { 35, "-" },
+      { 6, "a" }, { 35, "-" }, { 6, "a" }, { 35, "-" }, { 6, "a" }, { 35, "-" },
+      { 6, "a" }, { 60, "-" },
+    },
+  },
+  item_card_99_26 = {
+    proc = PROC.ADV_TALK,
+    writes = {
+      [SLOT_CHAPTER] = 6, [SLOT_DAY] = 1, [SLOT_TIME] = 0,
+      [GD_SCRIPT_TYPE] = 0, [SLOT_LOC] = 12, [GD_SCRIPT_SUB] = 3,
+    },
+    fn = function()
+      poke32(GD_SCRIPT_DIR, 0); poke32(GD_LOAD_FLAG, 1); poke16(GD_SCRIPT_ID, 0)
+    end,
+    route = {
+      { 180, "-" },
+      { 6, "a" }, { 45, "-" }, { 6, "a" }, { 45, "-" },
+      { 6, "a" }, { 45, "-" }, { 6, "a" }, { 60, "-" },
+    },
+  },
+  witch_check_yesno = {
+    proc = PROC.WITCH_CHECK,
+    writes = { [SLOT_CHAPTER] = 0, [GD_WITCH_ID] = 0 },
+    route = {
+      { 220, "-" }, { 6, "a" }, { 90, "-" }, { 6, "a" }, { 90, "-" }, { 6, "a" }, { 90, "-" },
+    },
+  },
 }
 
 -- PROJECT 3: Trigger a clean native CProc transition
@@ -469,6 +588,7 @@ local function cheats()
           end
           poke32(msg + 0x308, src_len)
           poke32(msg + 0x30C, 1)
+          poke32(0x02119FD8, 1) -- force Nitro2D canvas redraw after instant-type completion
         end
       end
     end

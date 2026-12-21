@@ -19,7 +19,7 @@ import gfx  # noqa: E402
 
 OUT = ROOT / "gfx/out/boss_vs"
 NAMES = ["Maho Akai", "Maria Abe", "Renge Oda", "Ayame Mido", "Yuma Mochizuki", "Merry Watabiki", "Eve Seiya",
-         "Noel Seiya", "Kureha Haori", "Sophy Hiro", "Kamome Tomozato", "Nagi & Nami Futaba", "Rekka Nagisa",
+         "Noel Seiya", "Kureha Haori", "Sophy Hiro", "Kamome Tomozato", "Nami & Nagi Futaba", "Rekka Nagisa",
          "Neon Rizumi", "Himeki Sakura", "Koron Seika", "Marlowe-kun"]
 STYLES = json.loads((ROOT / "gfx/styles.json").read_text(encoding="utf-8"))
 

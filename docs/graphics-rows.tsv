@@ -18,6 +18,7 @@ section	element	files	status
 3	Doki-Doki Checker Header & Dict Tabs	_Data/Talk/Interface_10_01_01_s.{NCGR,NCER} & Interface_11_01_s.{NCGR,NCER,NCLR}	redrawn
 3	Witch Check Yes/No Buttons	_Data/WitchCheck/Select/Interface_10_02_m.{NCBR,NCER,NCLR}	redrawn
 3	Extra Mode Header	_Data/ExtraMode/OBJData/Interface_09_02_00_s.{NCGR,NCER,NCLR}	redrawn
+3	Extra Mode Character Preview Cards (8)	_Data/ExtraMode/OBJData/Interface_09_02_01..08_s.{NCGR,NCER}	redrawn
 3	Gallery Header	_Data/Gallery/OBJData/Interface_12_01_s.{NCGR,NCER,NCLR}	redrawn
 3	Free Witch Check Character Plates	_Data/FreeTrial/OBJData/Interface_14_03_s.{NCGR,NCER}	redrawn
 3	Survival Rank Headers & Titles	_Data/SurvivalRank/Interface_07_00_01_s.{NCGR,NSCR,NCLR}, Interface_07_01_00_m.{NCBR,NCLR,dat}, Interface_07_01_00_s.{NCGR,NCER}, Interface_07_01_01_s	redrawn
@@ -26,6 +27,7 @@ section	element	files	status
 4	Boss VS Cut-in Banners	_Data/Boss/BattleDirectMsg/BossVs_01_*_m.{NCBR,NCLR,dat} (43 files; 17 bosses)	redrawn
 4	Boss Sub-Screen Name Plates	_Data/Boss/BossSubObj/Interface_04_00_s.{NCGR,NCER,NCLR,NANR}	redrawn
 4	Boss Sub-Screen Advice Bubbles (9 files)	_Data/Boss/BossSubObj/Interface_04_01_00_s.{NCGR,NCER} & Interface_04_02_00..07_s.{NCGR,NCER}	redrawn
+4	Boss Sub-Screen Partner Skill Cards (8 files)	_Data/Boss/BossSubBg/Interface_04_03_00..07_s.{NCGR,NCER}	redrawn
 5	Staff Roll (Credits)	_Data/StaffRoll/StaffImage_00..16.{NCBR,NCLR} (17 files)	redrawn
 5	Item Close-Up Cards (2)	_Data/CharaBustUp/TalkChara_99_01.{NCBR,NCER,NCLR}, TalkChara_99_26.{NCBR,NCER,NCLR}	redrawn
 5	Story Event CGs with Baked JP Text (12)	_Data/Bg/Talk/Event/Main/TalkBg_01_{28,31,32,33,36,39,41,46,50,53,54,55,57}_m.{NCBR,NCER,NCLR}	redrawn

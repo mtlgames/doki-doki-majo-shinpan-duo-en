@@ -12850,7 +12850,7 @@
   "len": 46,
   "kind": "msg",
   "jp": "…まだ心の準備ができてないな。{nl}あとにしよう。",
-  "en": "...I'm not mentally ready yet.{nl}Later.",
+  "en": "...I'm not mentally ready yet. Later.",
   "max": 210,
   "box": "script_msg",
   "speaker": "西村アクジ",

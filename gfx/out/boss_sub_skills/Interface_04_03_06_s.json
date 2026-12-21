@@ -1,0 +1,8 @@
+{
+ "name": "Interface_04_03_06_s",
+ "char": "_Data/Boss/BossSubBg/Interface_04_03_06_s.NCGR",
+ "nclr": "_Data/Boss/BossSubObj/Interface_04_00_s.NCLR",
+ "mode": "cells",
+ "cells": "_Data/Boss/BossSubBg/Interface_04_03_06_s.NCER",
+ "ext_pal": true
+}

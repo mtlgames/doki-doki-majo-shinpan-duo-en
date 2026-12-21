@@ -3,49 +3,49 @@ Interface_07_01_00_m.png	1,4,67,15	Survival	srs_banner
 Interface_07_01_00_s_c18.png	0,0,32,16	Title	srs_small
 Interface_07_01_00_s_c15.png	0,0,16,16	 	srs_blank
 Interface_04_01_00_m.png	186,0,44,16	Streak	srs_head
-Interface_07_01_01_s_c01.png	0,0,88,16	Worn-Out Kitty	srs_cell
-Interface_07_01_01_s_c02.png	0,0,88,16	Kuro's Servant	srs_cell
-Interface_07_01_01_s_c03.png	0,0,88,16	Witch Seeker	srs_cell
-Interface_07_01_01_s_c04.png	0,0,88,16	Tenoumori Pillar	srs_cell
-Interface_07_01_01_s_c05.png	0,0,88,16	Angel Sword Meister	srs_cell_85
-Interface_07_01_01_s_c06.png	0,0,88,16	Lulu's Servant	srs_cell
-Interface_07_01_01_s_c07.png	0,0,88,16	New World Big Akuji	srs_cell_85
-Interface_07_01_01_s_c08.png	0,0,88,16	Star Hero	srs_cell
-Interface_07_01_01_s_c09.png	0,0,88,32	Makes the Impossible{nl}Possible Bad Boy	srs_cell_85
-Interface_07_01_01_s_c10.png	0,0,88,16	Time-Leap Bad Boy	srs_cell_90
-Interface_07_01_01_s_c11.png	0,0,88,16	Council Officer	srs_cell
-Interface_07_01_01_s_c12.png	0,0,88,16	Lady Master	srs_cell
-Interface_07_01_01_s_c13.png	0,0,88,16	Sophy's Master	srs_cell
-Interface_07_01_01_s_c14.png	0,0,88,16	White Swordsman	srs_cell
-Interface_07_01_01_s_c15.png	0,0,88,16	Mobile Ninja Gandem	srs_cell_85
-Interface_07_01_01_s_c16.png	0,0,88,16	My Name Is Joe	srs_cell
-Interface_07_01_01_s_c17.png	0,0,88,16	Lovely Senpai	srs_cell
-Interface_07_01_01_s_c18.png	0,0,88,16	Snow Wielder	srs_cell
-Interface_07_01_01_s_c19.png	0,0,88,16	1000-Blade User	srs_cell
-Interface_07_01_01_s_c20.png	0,0,88,16	Crimson Judge	srs_cell
-Interface_07_01_01_s_c21.png	0,0,88,16	Stalker King	srs_cell
-Interface_07_01_01_s_c22.png	0,0,88,16	Idol Master	srs_cell
-Interface_07_01_01_s_c23.png	0,0,88,16	Boy Akuji	srs_cell
-Interface_07_01_01_s_c24.png	0,0,88,16	Himeki's Guard	srs_cell
+Interface_07_01_01_s_c01.png	3,0,82,16	Worn-Out Kitty	srs_cell
+Interface_07_01_01_s_c02.png	3,0,82,16	Kuro's Servant	srs_cell
+Interface_07_01_01_s_c03.png	3,0,82,16	Witch Hunter	srs_cell
+Interface_07_01_01_s_c04.png	3,0,82,16	Tenoumori Pillar	srs_cell_90
+Interface_07_01_01_s_c05.png	3,0,82,16	Sword Meister	srs_cell
+Interface_07_01_01_s_c06.png	3,0,82,16	Lulu's Servant	srs_cell
+Interface_07_01_01_s_c07.png	3,0,82,16	New World Akuji	srs_cell_90
+Interface_07_01_01_s_c08.png	3,0,82,16	Star Hero	srs_cell
+Interface_07_01_01_s_c09.png	0,0,88,32	Miracle Bad Boy	srs_cell
+Interface_07_01_01_s_c10.png	3,0,82,16	Time-Leap Boy	srs_cell
+Interface_07_01_01_s_c11.png	3,0,82,16	Council Officer	srs_cell
+Interface_07_01_01_s_c12.png	3,0,82,16	Lady Master	srs_cell
+Interface_07_01_01_s_c13.png	3,0,82,16	Sophy's Master	srs_cell
+Interface_07_01_01_s_c14.png	3,0,82,16	White Blade	srs_cell
+Interface_07_01_01_s_c15.png	3,0,82,16	Ninja Gandem	srs_cell
+Interface_07_01_01_s_c16.png	3,0,82,16	My Name Is Joe	srs_cell
+Interface_07_01_01_s_c17.png	3,0,82,16	Lovely Senpai	srs_cell
+Interface_07_01_01_s_c18.png	3,0,82,16	Snow Wielder	srs_cell
+Interface_07_01_01_s_c19.png	3,0,82,16	1000-Blade Ace	srs_cell_90
+Interface_07_01_01_s_c20.png	3,0,82,16	Crimson Judge	srs_cell
+Interface_07_01_01_s_c21.png	3,0,82,16	Stalker King	srs_cell
+Interface_07_01_01_s_c22.png	3,0,82,16	Idol Master	srs_cell
+Interface_07_01_01_s_c23.png	3,0,82,16	Boy Akuji	srs_cell
+Interface_07_01_01_s_c24.png	3,0,82,16	Himeki's Guard	srs_cell
 Interface_04_01_01_m.png	0,0,128,16	Worn-Out Kitty	srs_row
 Interface_04_01_01_m.png	0,16,128,16	Kuro's Servant	srs_row
-Interface_04_01_01_m.png	0,32,128,17	Witch Seeker	srs_row
+Interface_04_01_01_m.png	0,32,128,17	Witch Hunter	srs_row
 Interface_04_01_01_m.png	0,48,128,16	Tenoumori Pillar	srs_row
-Interface_04_01_01_m.png	0,64,128,16	Angel Sword Meister	srs_row
+Interface_04_01_01_m.png	0,64,128,16	Sword Meister	srs_row
 Interface_04_01_01_m.png	0,80,128,16	Lulu's Servant	srs_row
-Interface_04_01_01_m.png	0,96,128,16	New World Big Akuji	srs_row
+Interface_04_01_01_m.png	0,96,128,16	New World Akuji	srs_row
 Interface_04_01_01_m.png	0,112,128,16	Star Hero	srs_row
-Interface_04_01_01_m.png	0,128,128,16	Impossible-Possible Bad Boy	srs_row_90
-Interface_04_01_01_m.png	0,144,128,16	Time-Leap Bad Boy	srs_row
+Interface_04_01_01_m.png	0,128,128,16	Miracle Bad Boy	srs_row
+Interface_04_01_01_m.png	0,144,128,16	Time-Leap Boy	srs_row
 Interface_04_01_01_m.png	0,160,128,16	Council Officer	srs_row
 Interface_04_01_01_m.png	0,176,128,16	Lady Master	srs_row
 Interface_04_01_01_m.png	0,192,128,16	Sophy's Master	srs_row
-Interface_04_01_01_m.png	0,208,128,16	White Swordsman	srs_row
-Interface_04_01_01_m.png	0,224,128,16	Mobile Ninja Gandem	srs_row
+Interface_04_01_01_m.png	0,208,128,16	White Blade	srs_row
+Interface_04_01_01_m.png	0,224,128,16	Ninja Gandem	srs_row
 Interface_04_01_01_m.png	0,240,128,16	My Name Is Joe	srs_row
 Interface_04_01_02_m.png	0,0,128,16	Lovely Senpai	srs_row
 Interface_04_01_02_m.png	0,16,128,16	Snow Wielder	srs_row
-Interface_04_01_02_m.png	0,32,128,16	1000-Blade User	srs_row
+Interface_04_01_02_m.png	0,32,128,16	1000-Blade Ace	srs_row
 Interface_04_01_02_m.png	0,48,128,16	Crimson Judge	srs_row
 Interface_04_01_02_m.png	0,64,128,16	Stalker King	srs_row
 Interface_04_01_02_m.png	0,80,128,16	Idol Master	srs_row

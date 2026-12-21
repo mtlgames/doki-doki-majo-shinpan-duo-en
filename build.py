@@ -34,7 +34,23 @@ def identity(rom, orig_bytes):
     return ndsrom.save(rom, orig_bytes)
 
 
-def build(out=None, orig=ORIG, lang="en", mode="translate", overrides=None, writes_log=None):
+def write_strings_tsv(path):
+    """Write build/strings.tsv (id<TAB>hex_id) for all non-data entries for textcover.py and qa_gate.py."""
+    rows = []
+    idx = 1
+    for p in sorted((ROOT / "script").rglob("*.json")):
+        for e in json.loads(p.read_text(encoding="utf-8")):
+            if e.get("status") == "data":
+                continue
+            rows.append(f"{e['id']}\t{idx:06X}\n")
+            idx += 1
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(rows), encoding="utf-8", newline="\n")
+    return len(rows)
+
+
+def build(out=None, orig=ORIG, lang="en", mode="translate", overrides=None, writes_log=None, strings_out=None):
     """Rebuild the ROM from orig and write it to out. Returns (new_bytes, stats)."""
     check_rom.check()
     if out is None:
@@ -65,6 +81,8 @@ def build(out=None, orig=ORIG, lang="en", mode="translate", overrides=None, writ
 
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(new)
+    if strings_out and mode == "translate":
+        write_strings_tsv(strings_out)
     return new, stats
 
 
@@ -79,6 +97,8 @@ def main(argv=None):
     ap.add_argument("--overrides-file", help="JSON dict {id: text} of string overrides")
     ap.add_argument("--writes-log", default=str(ROOT / "build" / "arm9_writes.txt"),
                     help="write ARM9 patch log here (default: build/arm9_writes.txt)")
+    ap.add_argument("--strings-out", default=str(ROOT / "build" / "strings.tsv"),
+                    help="write textcover strings.tsv here (default: build/strings.tsv)")
     a = ap.parse_args(argv)
 
     mode = "identity" if a.identity else ("marker" if a.marker else "translate")
@@ -98,6 +118,7 @@ def main(argv=None):
         mode=mode,
         overrides=overrides,
         writes_log=None if mode == "identity" else a.writes_log,
+        strings_out=a.strings_out if mode == "translate" and not overrides else None,
     )
     final_out = out_path or (ROOT / "build" / ("majo_duo_marker.nds" if mode == "marker" else f"majo_duo_{a.lang}.nds"))
     sha = hashlib.sha1(new).hexdigest()

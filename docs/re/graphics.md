@@ -41,6 +41,7 @@ Per Decision D5: translate all Japanese graphics text; keep the main title logo 
 | Doki-Doki Checker Header & Dict Tabs | `_Data/Talk/Interface_10_01_01_s.{NCGR,NCER}` & `Interface_11_01_s.{NCGR,NCER,NCLR}` | NCGR+NCER | `どきどきチェッカー`, `辞書選択`, `言葉選択` | Redraw EN |
 | Witch Check Yes/No Buttons | `_Data/WitchCheck/Select/Interface_10_02_m.{NCBR,NCER,NCLR}` | NCBR+NCER (cells 12..17) | `はい`, `いいえ` (3 states each) | Redraw EN |
 | Extra Mode Header | `_Data/ExtraMode/OBJData/Interface_09_02_00_s.{NCGR,NCER,NCLR}` | NCGR+NCER | `エクストラエピソード` | Redraw EN |
+| Extra Mode Character Preview Cards (8) | `_Data/ExtraMode/OBJData/Interface_09_02_01..08_s.{NCGR,NCER}` + `09_02_00_s.NCLR` | NCGR+NCER (8bpp ext pal) | Character nameplates on filmstrip preview (`聖花ころん`, `羽織くれは`, `比路ソフィ`, `友里かもめ`, `双葉なぎ＆なみ`, `渚烈火`, `理澄ねおん`, `桜ひめき`; added in Phase 8 QA) | Redraw EN |
 | Gallery Header | `_Data/Gallery/OBJData/Interface_12_01_s.{NCGR,NCER,NCLR}` | NCGR+NCER | `ギャラリー` | Redraw EN |
 | Free Witch Check Character Plates | `_Data/FreeTrial/OBJData/Interface_14_03_s.{NCGR,NCER}` | NCGR+NCER (10 cells) | `羽織くれは`, `比路ソフィ`, `友里かもめ`, `双葉なぎ`, `双葉なみ`, `渚烈火`, `理澄ねおん`, `桜ひめき`, `聖花ころん`, `聖夜ノエル` | Redraw EN |
 | Survival Rank Headers & Titles | `_Data/SurvivalRank/Interface_07_00_01_s.{NCGR,NSCR,NCLR}`, `Interface_07_01_00_m.{NCBR,NCLR,dat}`, `Interface_07_01_00_s.{NCGR,NCER}`, `Interface_07_01_01_s.{NCGR,NCER}` | Mixed BG/OBJ/Atlas | `称号一覧`, `サバイバル`, `人`, `称号`, and 24 rank titles (`ぐったりにゃんこ` .. `ひめき親衛隊`) | Redraw EN |
@@ -53,6 +54,7 @@ Per Decision D5: translate all Japanese graphics text; keep the main title logo 
 | Boss VS Cut-in Banners | `_Data/Boss/BattleDirectMsg/BossVs_01_*_m.{NCBR,NCLR,dat}` (43 files; 17 bosses) | NCBR+dat atlas | `VS 赤井まほ`, `VS 安倍マリア`, `VS 羽織くれは`, …, `VS マーローくん` (some bosses span 2–3 files including white silhouette mask) | Redraw EN |
 | Boss Sub-Screen Name Plates | `_Data/Boss/BossSubObj/Interface_04_00_s.{NCGR,NCER,NCLR,NANR}` | NCGR+NCER (cells 24..32) | 9 character name plates (`西村アクジ`..`桜ひめき`) | Redraw EN |
 | Boss Sub-Screen Advice Bubbles (9 files) | `_Data/Boss/BossSubObj/Interface_04_01_00_s.{NCGR,NCER}` & `Interface_04_02_00..07_s.{NCGR,NCER}` | NCGR+NCER (2 tip bubbles each = 18 bubbles) | Claudia's baked-in Japanese boss-fight strategy hints! | Redraw EN |
+| Boss Sub-Screen Partner Skill Cards (8 files) | `_Data/Boss/BossSubBg/Interface_04_03_00..07_s.{NCGR,NCER}` + `BossSubObj/Interface_04_00_s.NCLR` | NCGR+NCER (8bpp ext pal) | Partner ability names & descriptions (`天使剣`, `ネガティブアタック`, `百日紅`, `桜梅桃李`, `ライ太`, `ペロケ`, `雷神の術`, `手裏剣`, `毒手裏剣`, `アイスシュート`, `アイスクラッシュ`, `スノーシーン`, `一閃`, `紅蓮`, `アブソーブワルツ`, `ソニックウェーブ`, `エンジェルブラスター`, `エンジェルスィーパー`; added in Phase 8 QA) | Redraw EN |
 
 ### 5. Story Event CGs, Item Cards, and Credits
 | Screen / Element | Files | Format | Original Japanese / Notes | Action |

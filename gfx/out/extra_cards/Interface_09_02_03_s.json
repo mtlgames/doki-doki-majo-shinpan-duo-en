@@ -1,0 +1,8 @@
+{
+ "name": "Interface_09_02_03_s",
+ "char": "_Data/ExtraMode/OBJData/Interface_09_02_03_s.NCGR",
+ "nclr": "_Data/ExtraMode/OBJData/Interface_09_02_00_s.NCLR",
+ "mode": "cells",
+ "cells": "_Data/ExtraMode/OBJData/Interface_09_02_03_s.NCER",
+ "ext_pal": true
+}

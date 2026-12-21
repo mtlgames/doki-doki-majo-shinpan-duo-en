@@ -61,6 +61,8 @@ if #ITEMS == 0 then
 end
 
 local SETTLE_FRAMES = tonumber(VIEW_SETTLE) or 4
+local NOSHOT = tonumber(VIEW_NOSHOT) or 0
+local SHOT_EVERY = tonumber(VIEW_SHOT_EVERY) or 1
 local state = "boot"
 local title_wait = 0
 local talk_wait = 0
@@ -161,7 +163,9 @@ L.on_frame(function(n)
       local item = ITEMS[cur_idx]
       local safe = item.id:gsub("[^%w_%-]", "_")
       L.log("TEXT " .. item.id)
-      L.shot(string.format("v%05d_%s.png", cur_idx, safe))
+      if NOSHOT == 0 and (SHOT_EVERY <= 1 or ((cur_idx - 1) % SHOT_EVERY == 0)) then
+        L.shot(string.format("v%05d_%s.png", cur_idx, safe))
+      end
       cur_idx = cur_idx + 1
       if cur_idx > #ITEMS then
         L.log("VIEWER_DONE " .. #ITEMS .. " frame " .. n)

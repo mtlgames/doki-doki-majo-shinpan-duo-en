@@ -74,7 +74,20 @@ def title_bar(own):
     print(f"{png}: title bar redrawn ({layer.width}x{layer.height})")
 
 
+def center_c09(own):
+    """Draw c09 cleanly centered in the 16 px orange pill (y=4..19 inside its 88x32 canvas) with all
+    other rows fully transparent so zero remnants of the old 2-line JP text show above/below."""
+    png = "Interface_07_01_01_s_c09.png"
+    src, i = own[png]
+    st = json.loads((ROOT / "gfx/styles.json").read_text(encoding="utf-8"))["srs_cell"]
+    img = Image.new("RGBA", (88, 32), (0, 0, 0, 0))
+    layer, _ = gfx.text_layer("Miracle Bad Boy", st, 82, 16)
+    img.alpha_composite(layer, ((88 - layer.width) // 2, 4 + (16 - layer.height) // 2))
+    src.snap(i, img).save(OUT / png)
+    print(f"{png}: centered 1-line title ({layer.width}x{layer.height})")
+
+
 if __name__ == "__main__":
     own = sources()
-    fix_overlap(own)
+    center_c09(own)
     title_bar(own)

@@ -1,8 +1,8 @@
 # png	rect x,y,w,h	English	style (modes: checker/extras/gallery/free witch check/game over)
 Interface_10_01_01_s_c00.png	0,4,118,15	Doki-Doki Checker	modes_plate
 Interface_11_01_s_c00.png	0,4,118,15	Doki-Doki Checker	modes_plate
-Interface_11_01_s_c13.png	0,0,48,16	Pick{nl}Dictionary	modes_grey
-Interface_11_01_s_c14.png	0,0,48,16	Pick{nl}Word	modes_grey
+Interface_11_01_s_c13.png	0,0,48,16	Topic	modes_grey
+Interface_11_01_s_c14.png	0,0,48,16	Word	modes_grey
 Interface_10_02_m_c12.png	0,0,32,16	Yes	modes_blue
 Interface_10_02_m_c13.png	0,0,32,16	Yes	modes_blue_sel
 Interface_10_02_m_c16.png	0,0,32,16	-	mask:Interface_10_02_m_c13.png:255,255,255
@@ -25,6 +25,10 @@ Interface_05_01_m.png	2,50,60,20	Retry	modes_go1
 Interface_05_01_m.png	66,50,68,20	Title	modes_go1
 Interface_05_01_m.png	2,74,60,20	Retry	modes_go2
 Interface_05_01_m.png	66,74,68,20	Title	modes_go2
+Interface_05_00_s_c04.png	0,0,16,16	He	modes_giggle
+Interface_05_00_s_c05.png	0,0,16,16	he	modes_giggle
+Interface_05_00_s_c06.png	0,0,16,16	Ha	modes_giggle
+Interface_05_00_s_c07.png	0,0,16,16	ha	modes_giggle
 Interface_05_00_s_c71.png	0,0,24,64	N{nl}y{nl}o{nl}o{nl}o{nl}!{nl}!	modes_sfx
 Interface_05_00_s_c72.png	0,0,16,48	N{nl}y{nl}o{nl}o{nl}o{nl}!{nl}!	modes_sfx_s
 Interface_05_00_s_c73.png	0,0,8,32	N{nl}y{nl}o{nl}!	modes_sfx_s
