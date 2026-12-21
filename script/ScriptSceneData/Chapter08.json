@@ -6294,11 +6294,11 @@
   "len": 64,
   "kind": "msg",
   "jp": "………………………………………………{nl}………………………………。",
-  "en": "",
+  "en": "……………………………………………{nl}………………………………",
   "max": 210,
   "box": "script_msg",
   "speaker": "かたる",
-  "status": "todo",
+  "status": "done",
   "notes": "",
   "chara_id": 55,
   "face": -1

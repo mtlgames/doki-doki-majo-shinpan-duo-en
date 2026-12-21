@@ -28,7 +28,7 @@ def as_drawn(text, entry):
     out_lines = []
     for ln in batches.raw_lines(text):
         s = batches._expand_drawn_tokens(ln)
-        if batches.PRINTF.search(s):
+        if batches.is_printf_entry(entry) and batches.PRINTF.search(s):
             vals, _ = batches.printf_values(entry)
             widest = max(vals, key=lambda v: font.text_width(batches.PRINTF.sub(lambda _, v=v: v, s), _WIDTHS))
             s = batches.PRINTF.sub(lambda _, v=widest: v, s)
@@ -49,7 +49,7 @@ def export(text_out=ROOT / "work/qa/text.tsv", widths_out=ROOT / "work/qa/widths
                 continue
             box = e["box"]
             jp = as_drawn(e["jp"], e)
-            en = as_drawn(e.get(lang, ""), e)
+            en = as_drawn(e.get(lang) or e["jp"], e)
             rows.append(f"{e['id']}\t{box}\t{jp}\t{en}")
     text_out.write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
 

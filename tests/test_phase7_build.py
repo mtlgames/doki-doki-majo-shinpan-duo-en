@@ -21,6 +21,7 @@ import sys
 from pathlib import Path
 
 import ndspy.rom
+from ndspy import _common as nds_common
 import numpy as np
 import pytest
 from PIL import Image
@@ -32,6 +33,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import arm9patch  # noqa: E402
 import batches  # noqa: E402
 import build  # noqa: E402
+import export_boxes  # noqa: E402
 import gfx  # noqa: E402
 import gfx_dayinfo  # noqa: E402
 import insert  # noqa: E402
@@ -163,9 +165,159 @@ def test_arm9_romdiff_pointers_and_payloads(built_en):
     assert refs_verified >= 53
 
 
+# Verified NDS header byte ranges (within 0x0000..0x4000) allowed to change when ARM9/NitroFS grow:
+# 0x02C arm9_size, 0x030 arm7_rom_off, 0x040 fnt_off, 0x048 fat_off, 0x068 icon_off, 0x080 used_rom_size, 0x15E hdr_crc16
+ALLOWED_HEADER_DIFF_RANGES = (
+    range(0x02C, 0x030),
+    range(0x030, 0x034),
+    range(0x040, 0x044),
+    range(0x048, 0x04C),
+    range(0x068, 0x06C),
+    range(0x080, 0x084),
+    range(0x15E, 0x160),
+)
+
+
+def check_nds_header(orig_bytes, new_bytes, orig_rom, new_rom):
+    """Compare full 0x0000..0x4000 NDS header region, allowing ONLY verified layout, size, and CRC16 changes."""
+    allowed_offsets = {o for r in ALLOWED_HEADER_DIFF_RANGES for o in r}
+    bad_offs = [o for o in range(0x4000) if orig_bytes[o] != new_bytes[o] and o not in allowed_offsets]
+    if bad_offs:
+        raise AssertionError(
+            f"disallowed NDS header/boot byte changes at offsets {[hex(o) for o in bad_offs[:16]]}"
+        )
+
+    arm9_size = struct.unpack_from("<I", new_bytes, 0x02C)[0]
+    if arm9_size != len(new_rom.arm9):
+        raise AssertionError(f"header arm9_size {arm9_size:#x} != len(arm9) {len(new_rom.arm9):#x}")
+
+    arm7_off = struct.unpack_from("<I", new_bytes, 0x030)[0]
+    arm7_size = struct.unpack_from("<I", new_bytes, 0x03C)[0]
+    if new_bytes[arm7_off:arm7_off + arm7_size] != bytes(orig_rom.arm7):
+        raise AssertionError(f"arm7 slice at {arm7_off:#x}..{arm7_off + arm7_size:#x} does not match orig arm7")
+
+    orig_fnt_off, orig_fnt_size = struct.unpack_from("<2I", orig_bytes, 0x040)
+    fnt_off, fnt_size = struct.unpack_from("<2I", new_bytes, 0x040)
+    if fnt_size != orig_fnt_size or new_bytes[fnt_off:fnt_off + fnt_size] != orig_bytes[orig_fnt_off:orig_fnt_off + orig_fnt_size]:
+        raise AssertionError("FNT bytes changed or fnt_off points to wrong data")
+
+    fat_off, fat_size = struct.unpack_from("<2I", new_bytes, 0x048)
+    fat_words = struct.unpack_from(f"<{fat_size // 4}I", new_bytes, fat_off)
+    max_fat_end = max(fat_words[1::2], default=0)
+    used = struct.unpack_from("<I", new_bytes, 0x080)[0]
+    if used != max_fat_end:
+        raise AssertionError(f"header used size {used:#x} != max FAT end {max_fat_end:#x}")
+    if any(b != 0xFF for b in new_bytes[used:]):
+        raise AssertionError(f"non-0xFF padding after used size {used:#x}")
+
+    icon_off = struct.unpack_from("<I", new_bytes, 0x068)[0]
+    orig_icon = bytes(orig_rom.iconBanner)
+    if new_bytes[icon_off:icon_off + len(orig_icon)] != orig_icon:
+        raise AssertionError(f"icon/banner at {icon_off:#x} does not match orig iconBanner")
+
+    hdr_crc = struct.unpack_from("<H", new_bytes, 0x15E)[0]
+    want_crc = nds_common.crc16(new_bytes[:0x15E])
+    if hdr_crc != want_crc:
+        raise AssertionError(f"header CRC16 {hdr_crc:#06x} != computed {want_crc:#06x}")
+
+
+def _walk_script_skeleton(data, pos, limit, what):
+    """Extract ordered (op, non_text_bytes) command skeleton from one script, ignoring text lengths and payloads."""
+    count = struct.unpack_from("<H", scriptio._need(data, pos, 2, limit, what), 0)[0]
+    pos += 2
+    ops = []
+    for _ in range(count):
+        op_pos = pos
+        op = scriptio._need(data, pos, 1, limit, what)[0]
+        pos += 1
+        if op in (0x03, 0x1E):
+            hdr = scriptio._need(data, pos, 3, limit, what)  # chara_id, face_raw, has_name
+            pos += 3
+            if hdr[2] not in (0, 1):
+                raise ValueError(f"{what}: bad has_name {hdr[2]} at {op_pos:#x}")
+            if hdr[2]:
+                nlen = scriptio._need(data, pos, 1, limit, what)[0]
+                pos += 1
+                scriptio._need(data, pos, nlen, limit, what)
+                pos += nlen
+            mlen = scriptio._need(data, pos, 1, limit, what)[0]
+            pos += 1
+            scriptio._need(data, pos, mlen, limit, what)
+            pos += mlen
+            ops.append((op, hdr))
+        elif op == 0x3A:
+            c = scriptio._need(data, pos, 1, limit, what)[0]
+            pos += 1
+            labels = scriptio._need(data, pos, c, limit, what)
+            pos += c
+            for _i in range(c):
+                slen = scriptio._need(data, pos, 1, limit, what)[0]
+                pos += 1
+                scriptio._need(data, pos, slen, limit, what)
+                pos += slen
+            ops.append((op, bytes([c]) + labels))
+        elif op == 0x02:
+            end = scriptio._skip_if(data, pos + 3, limit, what)
+            ops.append((op, data[pos:end]))
+            pos = end
+        elif op in (0x3C, 0x8D, 0xA2):
+            n = scriptio._need(data, pos, 1, limit, what)[0]
+            end = pos + 1 + n
+            ops.append((op, scriptio._need(data, pos, 1 + n, limit, what)))
+            pos = end
+        elif op == 0x8A:
+            scriptio._need(data, pos, 3, limit, what)
+            n = data[pos + 2]
+            end = pos + 3 + n * 7
+            ops.append((op, scriptio._need(data, pos, end - pos, limit, what)))
+            pos = end
+        elif op == 0x8C:
+            scriptio._need(data, pos, 4, limit, what)
+            n = data[pos + 3]
+            end = pos + 4 + n * 4
+            ops.append((op, scriptio._need(data, pos, end - pos, limit, what)))
+            pos = end
+        elif op in scriptio.FIXED_SIZES:
+            sz = scriptio.FIXED_SIZES[op]
+            ops.append((op, scriptio._need(data, pos, sz, limit, what)))
+            pos += sz
+        else:
+            raise ValueError(f"{what}: invalid opcode {op:#x} at {op_pos:#x}")
+    return count, ops, pos
+
+
+def script_command_skeleton(path, data):
+    """Independent structural fingerprint of all non-text script bytes: pack IDs, op counts, opcodes,
+    speaker/face/custom-name flags, choice destination labels, and all fixed/variable control operands."""
+    if path.startswith("_Data/Script/Examen/") or path.startswith("_Data/Script/Trial/"):
+        n = struct.unpack_from("<H", scriptio._need(data, 0, 2, len(data), path), 0)[0]
+        pos = 2
+        subs = []
+        for k in range(n):
+            byte_size, script_id = struct.unpack_from("<HH", scriptio._need(data, pos, 4, len(data), path), 0)
+            pos += 4
+            if pos + byte_size > len(data):
+                raise ValueError(f"{path}#{k}: sub overruns file")
+            count, ops, end = _walk_script_skeleton(data, pos, pos + byte_size, f"{path}#{k}")
+            if any(data[end:pos + byte_size]):
+                raise ValueError(f"{path}#{k}: nonzero sub padding")
+            subs.append((script_id, count, ops))
+            pos += byte_size
+        if any(data[pos:]):
+            raise ValueError(f"{path}: nonzero pack tail")
+        return ("pack", subs)
+    count, ops, end = _walk_script_skeleton(data, 0, len(data), path)
+    if any(data[end:]):
+        raise ValueError(f"{path}: nonzero script tail")
+    return ("plain", [(None, count, ops)])
+
+
 def test_nitrofs_leaf_set_and_allowed_files(built_en):
     orig_rom, new_rom, orig_bytes, new_bytes, stats, _ = built_en
     assert len(new_bytes) == len(orig_bytes)
+
+    # Full NDS header & boot metadata verification (0x0000..0x4000)
+    check_nds_header(orig_bytes, new_bytes, orig_rom, new_rom)
 
     # ARM7, ARM9 overlays, and icon/banner untouched
     assert bytes(new_rom.arm7) == bytes(orig_rom.arm7)
@@ -339,13 +491,17 @@ def test_rebuilt_scripts_tables_exact_payloads_and_counts(built_en):
         if n.startswith("_Data/Script/") and n not in scriptio.LEGACY_UNUSED_SET:
             orig_spans, _ = scriptio.parse_script_file(n, orig_data)
             new_spans, _ = scriptio.parse_script_file(n, new_data)
+            assert script_command_skeleton(n, new_data) == script_command_skeleton(n, orig_data), (
+                f"{n}: script command/control-flow bytes changed"
+            )
             tbl = script_tbl
         elif scriptio.table_kind(n):
             orig_spans, _ = scriptio.parse_table_file(n, orig_data)
             new_spans, _ = scriptio.parse_table_file(n, new_data)
+            assert [s.meta for s in new_spans] == [s.meta for s in orig_spans], (
+                f"{n}: table metadata changed"
+            )
             tbl = text_tbl
-            if n.startswith("_Data/WitchCheck/ASRWordData/WordData/"):
-                assert [s.meta["readings"] for s in new_spans] == [s.meta["readings"] for s in orig_spans]
         else:
             continue
 
@@ -499,3 +655,75 @@ def test_width_lint_regressions():
     assert batches.width_problems(fb, fb["en"]) == []
     assert any("Kamome Tomozato" in p for p in batches.width_problems(fb, "Challenge %s?"))
     assert any("sprintf buffer holds 127" in p for p in batches.width_problems(fb, "%s " + "x" * 115))
+
+    # Save-slot printf prompts (0x02112254 / 0x0211225C) still expand %s as full-width digit
+    sv1 = arm9_by_id["arm9.bin:0x02112254"]
+    sv2 = arm9_by_id["arm9.bin:0x0211225C"]
+    assert batches.is_printf_entry(sv1) and batches.is_printf_entry(sv2)
+    assert batches.width(sv1["en"], sv1) == batches.font.text_width("Chapter ０", batches._WIDTHS) == 56
+    assert batches.width(sv2["en"], sv2) == batches.font.text_width("Day ００", batches._WIDTHS) == 46
+
+    # Minor 1: literal percentages in ordinary dialogue must NOT expand as printf conversions
+    pct_off_entry = {
+        "id": "Script/ScriptCharaData/Chapter01/37/01_3_020.dat:01A5:msg",
+        "jp": "今日は20％オフ！", "max": 210, "box": "script_msg",
+    }
+    pct_off_line = "20% off. That's why everyone's"
+    assert not batches.is_printf_entry(pct_off_entry)
+    assert batches.width(pct_off_line, pct_off_entry) == 157
+    assert export_boxes.as_drawn(pct_off_line, pct_off_entry) == pct_off_line
+
+    pct_fruit_entry = {
+        "id": "Script/ScriptCharaData/Chapter07/42/01_3_050.dat:030D:msg",
+        "jp": "100％果汁ジュース！", "max": 210, "box": "script_msg",
+    }
+    pct_fruit_line = "Nothing beats 100% fruit juice"
+    assert not batches.is_printf_entry(pct_fruit_entry)
+    assert batches.width(pct_fruit_line, pct_fruit_entry) == batches.font.text_width(pct_fruit_line, batches._WIDTHS)
+    assert export_boxes.as_drawn(pct_fruit_line, pct_fruit_entry) == pct_fruit_line
+
+    # Phase 7 review Important 1: retained line of 18 full-width ellipses (empty en) must fail check_all
+    retained_entries = {
+        "reg:ell18": {"id": "reg:ell18", "jp": "…" * 18, "en": "", "max": 210, "box": "script_msg", "status": "todo"},
+    }
+    assert batches.check_all(retained_entries, [], strict=False) == 1
+
+
+def test_nds_header_and_script_control_flow_mutations_rejected(built_en):
+    """Negative tests for Phase 7 review Important 2: mutating ARM9 entry point in the NDS header,
+    swapping choice destination labels, changing speaker ID, or changing a PackScript ID must all fail."""
+    orig_rom, new_rom, orig_bytes, new_bytes, _, _ = built_en
+
+    # 1. Mutate ARM9 entry point at ROM offset 0x24 from 0x02000800 to 0x02000804 (even with valid recomputed CRC16)
+    bad_hdr = bytearray(new_bytes)
+    assert struct.unpack_from("<I", bad_hdr, 0x24)[0] == 0x02000800
+    struct.pack_into("<I", bad_hdr, 0x24, 0x02000804)
+    struct.pack_into("<H", bad_hdr, 0x15E, nds_common.crc16(bad_hdr[:0x15E]))
+    with pytest.raises(AssertionError, match="0x24"):
+        check_nds_header(orig_bytes, bytes(bad_hdr), orig_rom, new_rom)
+
+    # 2. Swap choice labels 2 and 3 in rebuilt _Data/Script/Logue/Chapter00/00_0_000.dat
+    script_name = "_Data/Script/Logue/Chapter00/00_0_000.dat"
+    orig_script = bytes(orig_rom.files[orig_rom.filenames.idOf(script_name)])
+    new_script = bytearray(new_rom.files[new_rom.filenames.idOf(script_name)])
+    new_spans, _ = scriptio.parse_script_file(script_name, bytes(new_script))
+    choice_op = next(s.meta["op_pos"] for s in new_spans if s.meta["op"] == 0x3A and s.meta["choice_count"] >= 3)
+    assert new_script[choice_op] == 0x3A
+    # Swap labels[1] and labels[2] (choice labels 2 and 3, 1-indexed)
+    a, b = new_script[choice_op + 3], new_script[choice_op + 4]
+    assert a != b
+    new_script[choice_op + 3], new_script[choice_op + 4] = b, a
+    assert script_command_skeleton(script_name, bytes(new_script)) != script_command_skeleton(script_name, orig_script)
+
+    # 3. Mutate speaker chara_id on the first 0x03/0x1E command
+    spk_script = bytearray(new_rom.files[new_rom.filenames.idOf(script_name)])
+    msg_op = next(s.meta["op_pos"] for s in new_spans if s.meta["op"] in (0x03, 0x1E))
+    spk_script[msg_op + 1] ^= 1
+    assert script_command_skeleton(script_name, bytes(spk_script)) != script_command_skeleton(script_name, orig_script)
+
+    # 4. Mutate a PackScript sub-script ID
+    pack_name = "_Data/Script/Examen/PackScript17.dat"
+    orig_pack = bytes(orig_rom.files[orig_rom.filenames.idOf(pack_name)])
+    bad_pack = bytearray(new_rom.files[new_rom.filenames.idOf(pack_name)])
+    bad_pack[4] ^= 1  # sub 0 script_id low byte (header: u16 n, u16 byte_size, u16 script_id)
+    assert script_command_skeleton(pack_name, bytes(bad_pack)) != script_command_skeleton(pack_name, orig_pack)

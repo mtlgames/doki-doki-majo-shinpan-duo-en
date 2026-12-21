@@ -214,6 +214,11 @@ def printf_values(entry):
     return fallback, buf_cap
 
 
+def is_printf_entry(entry):
+    """True only for actual sprintf/printf format callers (in PRINTF_CALLERS or whose original JP has conversions)."""
+    return entry.get("id", "") in PRINTF_CALLERS or bool(PRINTF.search(entry.get("jp") or ""))
+
+
 def _expand_drawn_tokens(line):
     """Replace drawing control tokens with exact-width glyphs (12 px per dash segment, 12 px per var digit),
     then strip non-drawing control codes ({c1..c3}, {speed:XX})."""
@@ -225,7 +230,7 @@ def _expand_drawn_tokens(line):
 def width(line, entry):
     """One line's widest drawn width in pixels (native VWF + drawn dashes + widest numeric vars + widest %s)."""
     s = _expand_drawn_tokens(line)
-    if PRINTF.search(s):
+    if is_printf_entry(entry) and PRINTF.search(s):
         vals, _ = printf_values(entry)
         return max(font.text_width(PRINTF.sub(lambda _, v=v: v, s), _WIDTHS) for v in vals)
     return font.text_width(s, _WIDTHS)
@@ -254,9 +259,9 @@ def width_problems(entry, en):
     """Over the box's measured pixel width, line count, or the engine's byte buffer (including formatted %s)."""
     out = []
     rlines = raw_lines(en)
+    has_pf = is_printf_entry(entry) and bool(PRINTF.search(en))
     if entry.get("max"):
         worst_w, worst_val = 0, None
-        has_pf = bool(PRINTF.search(en))
         vals, _ = printf_values(entry) if has_pf else ([None], None)
         for line in rlines:
             s = _expand_drawn_tokens(line)
@@ -279,7 +284,7 @@ def width_problems(entry, en):
         cap = 125 if entry.get("box") == "script_choice" else box["max_bytes"]
         if (b := encoded_bytes(entry, en)) > cap:
             out.append(f"{b} bytes, engine buffer holds {cap}")
-    if PRINTF.search(en):
+    if has_pf:
         vals, buf_cap = printf_values(entry)
         if buf_cap is not None:
             worst_b, worst_v = 0, None
@@ -809,9 +814,14 @@ def _merge(new, overwrite):
 
 
 def check_all(entries, terms, strict):
-    """All shipped English; strict (lint) also fails JP with no English unless script/keep_jp.txt lists it."""
+    """All shipped text (en falling back to jp for non-data entries); strict (lint) also fails JP with no English
+    unless script/keep_jp.txt lists it."""
     bad = [f"{i}: {p}: {e['en']!r}" for i, e in entries.items() if e.get("en") for p in problems(e, e["en"], terms)]
-    bad += group_problems([(i, e["en"]) for i, e in entries.items() if e.get("en")], entries)
+    bad += [f"{i}: {p}: {e['jp']!r}" for i, e in entries.items()
+            if e.get("status") != "data" and not e.get("en") for p in width_problems(e, e.get("jp", ""))]
+    shipped = [(i, e.get("en") or e.get("jp", "")) for i, e in entries.items()
+               if e.get("status") != "data" and (e.get("en") or e.get("jp"))]
+    bad += group_problems(shipped, entries)
     bad += repeat_problems(entries)
     if strict:
         path = SCRIPT / "keep_jp.txt"
@@ -1045,7 +1055,8 @@ def main(argv):
     entries, terms_ = index(), glossary()
     if over:
         overflow(ROOT / over, [r for b in names for r in read_out(b)] if names else
-                 [(i, e.get("en", "")) for i, e in entries.items()], entries)
+                 [(i, e.get("en") or e.get("jp", "")) for i, e in entries.items() if e.get("status") != "data"],
+                 entries)
     if cmd == "lint" or cmd == "check" and not names:
         return check_all(entries, terms_, cmd == "lint")
     if cmd not in ("check", "merge") or not names:
@@ -1159,6 +1170,18 @@ def _selftest():
             {"id": "m1", "jp": "西村アクジ", "en": "A" * 125, "status": "done"},
         ]), encoding="utf-8")
         assert any("sprintf buffer holds 127" in p for p in width_problems(pf_entry, "%s, ok"))
+        # Retained non-data entry with empty en still gets width/line/byte checked on its shipped jp fallback
+        (SCRIPT / "ellip.json").write_text(json.dumps([
+            {"id": "ell18", "jp": "…" * 18, "en": "", "max": 210, "box": "script_msg", "status": "todo"},
+        ]), encoding="utf-8")
+        assert check_all(index(), [], False) == 1
+        (SCRIPT / "ellip.json").unlink()
+        # Literal percent signs in non-printf dialogue must NOT expand as %o / %f format conversions
+        pct_entry = {"id": "pct:1", "jp": "今日は20％オフ！", "max": 210, "box": "script_msg"}
+        pct_off = "20% off. That's why everyone's"
+        assert width(pct_off, pct_entry) == font.text_width(pct_off, _WIDTHS) == 157
+        pct_fruit = "Nothing beats 100% fruit juice"
+        assert width(pct_fruit, pct_entry) == font.text_width(pct_fruit, _WIDTHS)
     print("selftest ok")
 
 
