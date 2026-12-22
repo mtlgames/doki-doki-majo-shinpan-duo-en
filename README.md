@@ -50,7 +50,7 @@ Apply the `.xdelta` patch to your own dump with xdelta3 or a GUI such as Delta P
 Needs Python 3.12+ and your own dump of the Japanese game.
 
 ```sh
-git clone https://github.com/minhnhattonthat/doki-doki-majo-shinpan-duo-en
+git clone https://github.com/mtlgames/doki-doki-majo-shinpan-duo-en
 cd doki-doki-majo-shinpan-duo-en
 # copy your dump to: rom/Doki Doki Majo Shinpan Duo (Japan).nds
 #   (268,435,456 bytes, SHA-1 e0df176e1d3d126096d536c7ae364bb6bd29c9a1; the build refuses any other dump, see rom.sha1)
